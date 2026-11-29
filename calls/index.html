@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>LRC · חלוקת שיחות לערב VIP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Rubik:wght@300;400;500;600&display=swap">
+<style>
+:root{--night:#16151E;--gold:#C9AD78;--gold-soft:#E6D6B3;--paper:#F5F1EA;--card:#fff;--ink:#262433;--muted:#6A6577;--line:#E3DCCF;--ok:#2F7A46;--okbg:#E3F1E6;--wait:#FFF5DB;--waitink:#8A6514;--err:#A8321F;--errbg:#FBE9E5;--serif:'Frank Ruhl Libre',Georgia,serif;--sans:'Rubik',Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+button{font:inherit;cursor:pointer}
+.col{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:var(--night);color:#F3EEE6;padding:20px 0 30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:inline-flex;align-items:center;gap:8px;direction:ltr}.logo svg{width:24px;height:28px}.logo b{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:.08em;color:#fff}
+.me{display:flex;align-items:center;gap:6px;font-size:13px;color:#BDB6C8}
+.me select{font:inherit;font-size:14px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(201,173,120,.5);border-radius:8px;padding:5px 8px}
+.me select option{color:var(--ink)}
+h1{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.2;margin:18px 0 2px;color:#fff}
+.sub{color:#BDB6C8;font-size:14px;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.st{background:rgba(255,255,255,.06);border:1px solid rgba(201,173,120,.35);border-radius:10px;padding:10px 4px;text-align:center}
+.st b{display:block;font-size:24px;font-weight:600;color:#fff;line-height:1.1}.st span{font-size:12px;color:#CFC8D8}
+.st.g b{color:var(--gold-soft)}
+.bar{height:6px;background:rgba(255,255,255,.12);border-radius:3px;margin-top:14px;overflow:hidden;display:flex}.bar i{display:block;height:100%;transition:width .4s}.bar .r{background:#7FC28F}.bar .v{background:var(--gold)}
+.legend{display:flex;gap:14px;font-size:12px;color:#BDB6C8;margin-top:7px;flex-wrap:wrap}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-left:5px;vertical-align:middle}
+.callers{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.cl{flex:1;min-width:120px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;font-size:13px;color:#DCD6E4;display:flex;justify-content:space-between;align-items:center}
+.cl b{color:#fff;font-weight:500;font-size:15px}.cl small{color:#A9A2B6}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:-16px;position:relative;box-shadow:0 4px 18px rgba(22,21,30,.08)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:#FCFAF6;color:var(--ink);border-radius:20px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.tab b{font-weight:500;color:var(--muted);margin-right:4px}
+.tab.on{background:var(--night);border-color:var(--night);color:#fff}.tab.on b{color:var(--gold-soft)}
+.tools{display:flex;gap:8px;margin-top:10px}
+.tools input{flex:1;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#FCFAF6;color:var(--ink);min-width:0}
+.tools input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.tools select{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:9px;background:#FCFAF6;padding:0 8px;color:var(--ink)}
+.hint{font-size:13px;color:var(--muted);margin:14px 2px 8px}
+.list{display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card.reg{border-color:#BFDCC6}
+.row1{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.nm{font-size:17px;font-weight:500;line-height:1.3}
+.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.badge{flex:none;font-size:12.5px;border-radius:20px;padding:3px 10px;white-space:nowrap;font-weight:500}
+.b-no{background:var(--errbg);color:var(--err)}.b-inv{background:var(--wait);color:var(--waitink)}.b-reg{background:var(--okbg);color:var(--ok)}.b-out{background:#EEEBF2;color:var(--muted)}
+.contact{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.contact a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:14px;background:#FCFAF6;direction:ltr}
+.contact a.wa{color:#1E7A43;border-color:#C7E5D1;background:#F1FAF4}
+.contact .nophone{font-size:13px;color:var(--err)}
+.act{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.act .lbl{font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:#FCFAF6;padding:7px 14px;font-size:14px;color:var(--ink);border-left:1px solid var(--line)}
+.seg button:last-child{border-left:0}
+.seg button.on{background:var(--night);color:#fff}
+.inv{border:1px solid var(--gold);background:#FBF6EC;color:var(--ink);border-radius:9px;padding:7px 12px;font-size:14px;margin-right:auto}
+.inv:disabled{opacity:.5;cursor:default}
+.pot{border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:9px;padding:6px 10px;font-size:13px}
+.note{width:100%;margin-top:10px;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#FCFAF6;color:var(--ink);resize:vertical;min-height:38px}
+.note:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.saving{opacity:.6;pointer-events:none}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;background:var(--card);border:1px dashed var(--line);border-radius:12px}
+.toast{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--night);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:9}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+#pinView{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--night);padding:20px}
+.pinbox{width:100%;max-width:340px;text-align:center;color:#F3EEE6}
+.pinbox h2{font-family:var(--serif);font-weight:500;font-size:26px;margin:16px 0 4px}
+.pinbox p{color:#BDB6C8;font-size:14px;margin:0 0 18px}
+.pinbox input{width:100%;font:inherit;font-size:22px;letter-spacing:.3em;text-align:center;padding:12px;border-radius:10px;border:1px solid rgba(201,173,120,.5);background:rgba(255,255,255,.06);color:#fff}
+.pinbox button{width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;background:var(--gold);color:var(--night);font-weight:600;font-size:16px}
+.pinbox .e{color:#F2A797;font-size:14px;margin-top:10px}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:24px}.inv{margin-right:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="lf" viewBox="170 60 240 275"><path fill="#fff" d="M300,70 C 300,150 330,220 395,265 C 405,190 380,110 300,70 Z"/><path fill="#C9AD78" d="M175,240 C 260,215 340,245 380,305 C 300,335 220,310 175,240 Z"/></symbol></svg>
+
+<div id="pinView">
+  <form class="pinbox" id="pinForm" autocomplete="off">
+    <div class="logo"><svg><use href="#lf"/></svg><b>LRC</b></div>
+    <h2>חלוקת שיחות</h2>
+    <p>ערב VIP · יקב בנימינה · 17.12</p>
+    <input id="pin" inputmode="numeric" maxlength="8" placeholder="קוד כניסה" aria-label="קוד כניסה">
+    <button type="submit">כניסה</button>
+    <div class="e" id="pinErr" hidden>הקוד לא נכון</div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <div class="col">
+      <div class="top">
+        <div class="logo"><svg><use href="#lf"/></svg><b>LRC</b></div>
+        <label class="me">אני
+          <select id="me"><option value="">בחר/י</option><option>רום</option><option>רועי</option><option>יואב</option></select>
+        </label>
+      </div>
+      <h1>חלוקת שיחות · ערב VIP</h1>
+      <p class="sub">17.12 · יקב בנימינה · הרשימה של יואב מתוך תוכי</p>
+      <div class="stats">
+        <div class="st"><b id="sPot">–</b><span>ברשימה</span></div>
+        <div class="st"><b id="sInv">–</b><span>הוזמנו</span></div>
+        <div class="st g"><b id="sReg">–</b><span>נרשמו (אנשים)</span></div>
+        <div class="st"><b id="sFree">–</b><span>לא שובצו</span></div>
+      </div>
+      <div class="bar"><i class="r" id="barR"></i><i class="v" id="barV"></i></div>
+      <div class="legend"><span><i style="background:#7FC28F"></i>נרשמו</span><span><i style="background:var(--gold)"></i>הוזמנו, עוד לא נרשמו</span><span id="leftTxt"></span></div>
+      <div class="callers" id="callers"></div>
+    </div>
+  </header>
+
+  <main class="col">
+    <div class="panel">
+      <div class="tabs" id="tabs"></div>
+      <div class="tools">
+        <input id="q" type="search" placeholder="חיפוש שם או טלפון" aria-label="חיפוש">
+        <select id="st" aria-label="סינון סטטוס"><option value="">כל הסטטוסים</option></select>
+      </div>
+    </div>
+    <p class="hint" id="hint"></p>
+    <div class="list" id="list"></div>
+    <p class="foot" id="foot"></p>
+  </main>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbztbhk3SdXdAMg2FH3XzDy31uJCX5M5ZHO1Q1BmmPXXaE3uNX2lu3usv7Ir0-8Dc8p6ag/exec';
+var PEOPLE = ['רום', 'רועי', 'יואב'];
+var ST_ORDER = ['נקבע זום (יואב ורועי)', 'טיפול בעדיפות', 'בדרך לתוכנית', 'לקוחות עסקה בודדת'];
+var TABS = [
+  { k: 'free', t: 'לא שובצו', h: 'ברשימה, עוד לא הוזמנו ואין להם אחראי. בחרו מי מתקשר.' },
+  { k: 'mine', t: 'השיחות שלי', h: 'מי שמשובץ אליך ועוד לא נרשם. אחרי ששלחת הזמנה לחץ "שלחתי הזמנה".' },
+  { k: 'todo', t: 'לא הוזמנו', h: 'כל מי שברשימה ועוד לא קיבל הזמנה, משובצים ולא משובצים.' },
+  { k: 'remind', t: 'תזכורת', h: 'קיבלו הזמנה ועוד לא נרשמו בטופס. שיחת תזכורת.' },
+  { k: 'reg', t: 'נרשמו', h: 'נרשמו בטופס ההרשמה.' },
+  { k: 'all', t: 'כל הלידים', h: 'כל הלידים מזום ומעלה, כולל מי שלא ברשימה של יואב. אפשר להוסיף לרשימה.' }
+];
+var S = { pin: '', list: [], tab: 'free', q: '', st: '', me: '', busy: {} };
+
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function toast(t) { var x = $('toast'); x.textContent = t; x.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { x.hidden = true; }, 2600); }
+
+function api(body) {
+  body.pin = S.pin;
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow', credentials: 'omit' })
+    .then(function (r) { return r.json(); });
+}
+
+function load(silent) {
+  return api({ type: 'call_list' }).then(function (r) {
+    if (r.status === 'pin') { logout(); return; }
+    if (r.status !== 'ok') throw new Error('x');
+    S.list = r.list; render();
+    $('foot').textContent = 'עודכן ' + new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) + ' · מתעדכן לבד כל דקה';
+  }).catch(function () { if (!silent) toast('אין חיבור כרגע, מנסה שוב…'); });
+}
+
+function logout() { ls('lrc_calls_pin', ''); S.pin = ''; $('app').hidden = true; $('pinView').hidden = false; }
+
+function state(p) { return p.heads > 0 ? 'reg' : (p.invited ? 'inv' : 'no'); }
+function inTab(p, k) {
+  var s = state(p);
+  if (k === 'all') return true;
+  if (!p.pot) return false;
+  if (k === 'free') return s === 'no' && !p.caller;
+  if (k === 'mine') return !!S.me && p.caller === S.me && s !== 'reg';
+  if (k === 'todo') return s === 'no';
+  if (k === 'remind') return s === 'inv';
+  if (k === 'reg') return s === 'reg';
+  return false;
+}
+
+function digits(ph) { return String(ph || '').replace(/\D/g, ''); }
+function waLink(ph) { var d = digits(ph); if (!d) return ''; if (d.charAt(0) === '0') d = '972' + d.slice(1); return 'https://wa.me/' + d; }
+
+function render() {
+  var P = S.list.filter(function (p) { return p.pot; });
+  var inv = P.filter(function (p) { return p.invited; }).length;
+  var regP = P.filter(function (p) { return p.heads > 0; });
+  var heads = regP.reduce(function (a, p) { return a + p.heads; }, 0);
+  var free = P.filter(function (p) { return inTab(p, 'free'); }).length;
+  $('sPot').textContent = P.length; $('sInv').textContent = inv; $('sReg').textContent = heads; $('sFree').textContent = free;
+  $('barR').style.width = (P.length ? regP.length / P.length * 100 : 0) + '%';
+  $('barV').style.width = (P.length ? (inv - regP.length) / P.length * 100 : 0) + '%';
+  $('leftTxt').textContent = (P.length - inv) + ' עוד לא הוזמנו';
+
+  var cw = $('callers'); cw.textContent = '';
+  PEOPLE.forEach(function (n) {
+    var mine = P.filter(function (p) { return p.caller === n; });
+    var open = mine.filter(function (p) { return state(p) === 'no'; }).length;
+    var c = el('div', 'cl'); var a = el('div'); a.appendChild(el('b', '', n)); var s = el('small', '', ' · ' + mine.length + ' משובצים'); a.appendChild(s);
+    c.appendChild(a); c.appendChild(el('span', '', open + ' להזמין'));
+    cw.appendChild(c);
+  });
+
+  var tb = $('tabs'); tb.textContent = '';
+  TABS.forEach(function (t) {
+    if (t.k === 'mine' && !S.me) return;
+    var n = S.list.filter(function (p) { return inTab(p, t.k); }).length;
+    var b = el('button', 'tab' + (S.tab === t.k ? ' on' : '')); b.type = 'button';
+    b.appendChild(document.createTextNode(t.t)); b.appendChild(el('b', '', n));
+    b.onclick = function () { S.tab = t.k; ls('lrc_calls_tab', t.k); render(); window.scrollTo({ top: $('tabs').getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); };
+    tb.appendChild(b);
+  });
+  var cur = TABS.filter(function (t) { return t.k === S.tab; })[0];
+  $('hint').textContent = cur ? cur.h : '';
+
+  var q = S.q.trim(), qd = digits(q);
+  var rows = S.list.filter(function (p) {
+    if (!inTab(p, S.tab)) return false;
+    if (S.st && p.status !== S.st) return false;
+    if (q && p.name.indexOf(q) < 0 && !(qd.length >= 3 && digits(p.phone).indexOf(qd) > -1)) return false;
+    return true;
+  }).sort(function (a, b) {
+    var x = ST_ORDER.indexOf(a.status), y = ST_ORDER.indexOf(b.status);
+    return (x < 0 ? 9 : x) - (y < 0 ? 9 : y) || a.name.localeCompare(b.name, 'he');
+  });
+
+  var L = $('list'); L.textContent = '';
+  if (!rows.length) { L.appendChild(el('div', 'empty', S.tab === 'free' ? 'כולם שובצו 👌' : 'אין כאן אף אחד')); return; }
+  rows.forEach(function (p) { L.appendChild(card(p)); });
+}
+
+function card(p) {
+  var s = state(p);
+  var c = el('div', 'card' + (s === 'reg' ? ' reg' : '') + (S.busy[p.row] ? ' saving' : ''));
+  var r1 = el('div', 'row1'); var info = el('div');
+  info.appendChild(el('div', 'nm', p.name));
+  var meta = [p.status, p.src, p.owner ? 'שיוך: ' + p.owner : ''].filter(Boolean).join(' · ');
+  info.appendChild(el('div', 'meta', meta));
+  r1.appendChild(info);
+  var bt = !p.pot && s === 'no' ? ['b-out', 'לא ברשימה'] : s === 'reg' ? ['b-reg', 'נרשם' + (p.heads > 1 ? ' · ' + p.heads + ' אנשים' : '')] : s === 'inv' ? ['b-inv', 'הוזמן' + (p.by ? ' ע״י ' + p.by : '')] : ['b-no', 'לא הוזמן'];
+  r1.appendChild(el('span', 'badge ' + bt[0], bt[1]));
+  c.appendChild(r1);
+
+  var ct = el('div', 'contact');
+  if (digits(p.phone)) {
+    var t = el('a', '', '📞 ' + p.phone); t.href = 'tel:' + digits(p.phone); ct.appendChild(t);
+    var w = el('a', 'wa', 'וואטסאפ'); w.href = waLink(p.phone); w.target = '_blank'; w.rel = 'noopener'; ct.appendChild(w);
+  } else ct.appendChild(el('span', 'nophone', 'אין טלפון בתוכי'));
+  c.appendChild(ct);
+
+  var act = el('div', 'act');
+  if (p.pot || s !== 'no') {
+    act.appendChild(el('span', 'lbl', 'מי מתקשר:'));
+    var seg = el('div', 'seg');
+    PEOPLE.forEach(function (n) {
+      var b = el('button', p.caller === n ? 'on' : '', n); b.type = 'button';
+      b.onclick = function () { save(p, { type: 'call_set', field: 'caller', value: p.caller === n ? '' : n }, function () { p.caller = p.caller === n ? '' : n; }); };
+      seg.appendChild(b);
+    });
+    act.appendChild(seg);
+  }
+  if (s === 'no' && p.pot) {
+    var ib = el('button', 'inv', 'שלחתי הזמנה ✓'); ib.type = 'button';
+    ib.onclick = function () {
+      var by = p.caller || S.me;
+      if (!by) { toast('בחר/י קודם מי מתקשר, או מי את/ה למעלה'); return; }
+      save(p, { type: 'call_invite', by: by }, function () { p.invited = true; p.by = by; if (!p.caller) p.caller = by; });
+    };
+    act.appendChild(ib);
+  }
+  if (!p.pot) {
+    var pb = el('button', 'pot', '+ הוספה לרשימה'); pb.type = 'button';
+    pb.onclick = function () { save(p, { type: 'call_set', field: 'pot', value: true }, function () { p.pot = true; }); };
+    act.appendChild(pb);
+  }
+  if (act.childNodes.length) c.appendChild(act);
+
+  var nt = el('textarea', 'note'); nt.rows = 1; nt.placeholder = 'הערה (למשל: לא ענה, לחזור ביום ג׳)'; nt.value = p.note || '';
+  nt.onchange = function () { var v = nt.value.trim(); save(p, { type: 'call_set', field: 'note', value: v }, function () { p.note = v; }, true); };
+  c.appendChild(nt);
+  return c;
+}
+
+function save(p, body, optimistic, quiet) {
+  if (S.busy[p.row]) return;
+  body.row = p.row; body.name = p.name;
+  optimistic(); S.busy[p.row] = 1; render();
+  api(body).then(function (r) {
+    delete S.busy[p.row];
+    if (r.status === 'pin') { logout(); return; }
+    if (r.status === 'stale') { toast('הרשימה השתנתה, מרענן…'); return load(true); }
+    if (r.status !== 'ok') throw new Error('x');
+    S.list = r.list; render();
+    if (!quiet) toast(body.type === 'call_invite' ? 'נרשם בדף המעקב ✓' : 'נשמר ✓');
+  }).catch(function () { delete S.busy[p.row]; toast('לא נשמר, נסה/י שוב'); load(true); });
+}
+
+$('pinForm').onsubmit = function (e) {
+  e.preventDefault(); S.pin = $('pin').value.trim(); $('pinErr').hidden = true;
+  api({ type: 'call_list' }).then(function (r) {
+    if (r.status !== 'ok') { $('pinErr').hidden = false; return; }
+    ls('lrc_calls_pin', S.pin); start(r.list);
+  }).catch(function () { $('pinErr').textContent = 'אין חיבור, נסה/י שוב'; $('pinErr').hidden = false; });
+};
+$('me').onchange = function () { S.me = this.value; ls('lrc_calls_me', S.me); if (S.me && S.tab === 'free') { } render(); };
+$('q').oninput = function () { S.q = this.value; render(); };
+$('st').onchange = function () { S.st = this.value; render(); };
+ST_ORDER.forEach(function (s) { var o = el('option', '', s); o.value = s; $('st').appendChild(o); });
+
+function start(list) {
+  $('pinView').hidden = true; $('app').hidden = false;
+  S.me = ls('lrc_calls_me'); $('me').value = S.me;
+  S.tab = ls('lrc_calls_tab') || 'free'; if (S.tab === 'mine' && !S.me) S.tab = 'free';
+  if (list) { S.list = list; render(); $('foot').textContent = 'מתעדכן לבד כל דקה'; } else load();
+  setInterval(function () { if (!document.hidden && !Object.keys(S.busy).length && document.activeElement.tagName !== 'TEXTAREA') load(true); }, 60000);
+}
+
+(function init() {
+  var u = new URLSearchParams(location.search).get('pin');
+  S.pin = u || ls('lrc_calls_pin');
+  if (S.pin) { ls('lrc_calls_pin', S.pin); start(); } else $('pin').focus();
+})();
+</script>
+</body>
+</html>
