@@ -61,7 +61,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.2;margi
 .seg button.on{background:var(--night);color:#fff}
 .inv{border:1px solid var(--gold);background:#FBF6EC;color:var(--ink);border-radius:9px;padding:7px 12px;font-size:14px;margin-right:auto}
 .inv:disabled{opacity:.5;cursor:default}
-.pot{border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:9px;padding:6px 10px;font-size:13px}
+.pot{border:1px dashed #CFC6B6;background:transparent;color:var(--muted);border-radius:9px;padding:6px 10px;font-size:13px}
 .note{width:100%;margin-top:10px;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#FCFAF6;color:var(--ink);resize:vertical;min-height:38px}
 .note:focus{outline:2px solid var(--gold);border-color:var(--gold)}
 .saving{opacity:.6;pointer-events:none}
@@ -140,6 +140,7 @@ var TABS = [
   { k: 'todo', t: 'לא הוזמנו', h: 'כל מי שברשימה ועוד לא קיבל הזמנה, משובצים ולא משובצים.' },
   { k: 'remind', t: 'תזכורת', h: 'קיבלו הזמנה ועוד לא נרשמו בטופס. שיחת תזכורת.' },
   { k: 'reg', t: 'נרשמו', h: 'נרשמו בטופס ההרשמה.' },
+  { k: 'skip', t: 'לא רלוונטי', h: 'סומנו כלא רלוונטיים לכנס. אפשר להחזיר לרשימה.' },
   { k: 'all', t: 'כל הלידים', h: 'כל הלידים מזום ומעלה, כולל מי שלא ברשימה של יואב. אפשר להוסיף לרשימה.' }
 ];
 var S = { pin: '', list: [], tab: 'free', q: '', st: '', me: '', busy: {} };
@@ -170,7 +171,10 @@ function state(p) { return p.heads > 0 ? 'reg' : (p.invited ? 'inv' : 'no'); }
 function inTab(p, k) {
   var s = state(p);
   if (k === 'all') return true;
+  if (k === 'skip') return !!p.skip;
   if (!p.pot) return false;
+  if (k === 'reg') return s === 'reg';
+  if (p.skip) return false;
   if (k === 'free') return s === 'no' && !p.caller;
   if (k === 'mine') return !!S.me && p.caller === S.me && s !== 'reg';
   if (k === 'todo') return s === 'no';
@@ -183,7 +187,8 @@ function digits(ph) { return String(ph || '').replace(/\D/g, ''); }
 function waLink(ph) { var d = digits(ph); if (!d) return ''; if (d.charAt(0) === '0') d = '972' + d.slice(1); return 'https://wa.me/' + d; }
 
 function render() {
-  var P = S.list.filter(function (p) { return p.pot; });
+  var P = S.list.filter(function (p) { return p.pot && (!p.skip || p.heads > 0); });
+  var nSkip = S.list.filter(function (p) { return p.skip; }).length;
   var inv = P.filter(function (p) { return p.invited; }).length;
   var regP = P.filter(function (p) { return p.heads > 0; });
   var heads = regP.reduce(function (a, p) { return a + p.heads; }, 0);
@@ -191,7 +196,7 @@ function render() {
   $('sPot').textContent = P.length; $('sInv').textContent = inv; $('sReg').textContent = heads; $('sFree').textContent = free;
   $('barR').style.width = (P.length ? regP.length / P.length * 100 : 0) + '%';
   $('barV').style.width = (P.length ? (inv - regP.length) / P.length * 100 : 0) + '%';
-  $('leftTxt').textContent = (P.length - inv) + ' עוד לא הוזמנו';
+  $('leftTxt').textContent = (P.length - inv) + ' עוד לא הוזמנו' + (nSkip ? ' · ' + nSkip + ' לא רלוונטיים' : '');
 
   var cw = $('callers'); cw.textContent = '';
   PEOPLE.forEach(function (n) {
@@ -238,7 +243,7 @@ function card(p) {
   var meta = [p.status, p.src, p.owner ? 'שיוך: ' + p.owner : ''].filter(Boolean).join(' · ');
   info.appendChild(el('div', 'meta', meta));
   r1.appendChild(info);
-  var bt = !p.pot && s === 'no' ? ['b-out', 'לא ברשימה'] : s === 'reg' ? ['b-reg', 'נרשם' + (p.heads > 1 ? ' · ' + p.heads + ' אנשים' : '')] : s === 'inv' ? ['b-inv', 'הוזמן' + (p.by ? ' ע״י ' + p.by : '')] : ['b-no', 'לא הוזמן'];
+  var bt = p.skip && s !== 'reg' ? ['b-out', 'לא רלוונטי לכנס'] : !p.pot && s === 'no' ? ['b-out', 'לא ברשימה'] : s === 'reg' ? ['b-reg', 'נרשם' + (p.heads > 1 ? ' · ' + p.heads + ' אנשים' : '')] : s === 'inv' ? ['b-inv', 'הוזמן' + (p.by ? ' ע״י ' + p.by : '')] : ['b-no', 'לא הוזמן'];
   r1.appendChild(el('span', 'badge ' + bt[0], bt[1]));
   c.appendChild(r1);
 
@@ -250,7 +255,7 @@ function card(p) {
   c.appendChild(ct);
 
   var act = el('div', 'act');
-  if (p.pot || s !== 'no') {
+  if (!p.skip && (p.pot || s !== 'no')) {
     act.appendChild(el('span', 'lbl', 'מי מתקשר:'));
     var seg = el('div', 'seg');
     PEOPLE.forEach(function (n) {
@@ -260,7 +265,7 @@ function card(p) {
     });
     act.appendChild(seg);
   }
-  if (s === 'no' && p.pot) {
+  if (s === 'no' && p.pot && !p.skip) {
     var ib = el('button', 'inv', 'שלחתי הזמנה ✓'); ib.type = 'button';
     ib.onclick = function () {
       var by = p.caller || S.me;
@@ -269,7 +274,12 @@ function card(p) {
     };
     act.appendChild(ib);
   }
-  if (!p.pot) {
+  if (s !== 'reg' && (p.pot || p.skip)) {
+    var sk = el('button', 'pot', p.skip ? '↩ החזרה לרשימה' : 'לא רלוונטי לכנס'); sk.type = 'button';
+    sk.onclick = function () { var v = !p.skip; save(p, { type: 'call_set', field: 'skip', value: v }, function () { p.skip = v; if (v) p.pot = true; }); };
+    act.appendChild(sk);
+  }
+  if (!p.pot && !p.skip) {
     var pb = el('button', 'pot', '+ הוספה לרשימה'); pb.type = 'button';
     pb.onclick = function () { save(p, { type: 'call_set', field: 'pot', value: true }, function () { p.pot = true; }); };
     act.appendChild(pb);
