@@ -46,6 +46,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.2;margi
 .card.reg{border-color:#BFDCC6}
 .row1{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .nm{font-size:17px;font-weight:500;line-height:1.3}
+.prio{display:inline-block;margin-right:8px;font-size:12px;font-weight:500;color:#8A6514;background:#FBF1D9;border:1px solid #EAD7A6;border-radius:20px;padding:1px 8px;vertical-align:2px}
 .meta{font-size:13px;color:var(--muted);margin-top:2px}
 .badge{flex:none;font-size:12.5px;border-radius:20px;padding:3px 10px;white-space:nowrap;font-weight:500}
 .b-no{background:var(--errbg);color:var(--err)}.b-inv{background:var(--wait);color:var(--waitink)}.b-reg{background:var(--okbg);color:var(--ok)}.b-out{background:#EEEBF2;color:var(--muted)}
@@ -227,7 +228,7 @@ function render() {
     return true;
   }).sort(function (a, b) {
     var x = ST_ORDER.indexOf(a.status), y = ST_ORDER.indexOf(b.status);
-    return (x < 0 ? 9 : x) - (y < 0 ? 9 : y) || a.name.localeCompare(b.name, 'he');
+    return (b.prio ? 1 : 0) - (a.prio ? 1 : 0) || (x < 0 ? 9 : x) - (y < 0 ? 9 : y) || a.name.localeCompare(b.name, 'he');
   });
 
   var L = $('list'); L.textContent = '';
@@ -239,7 +240,7 @@ function card(p) {
   var s = state(p);
   var c = el('div', 'card' + (s === 'reg' ? ' reg' : '') + (S.busy[p.row] ? ' saving' : ''));
   var r1 = el('div', 'row1'); var info = el('div');
-  info.appendChild(el('div', 'nm', p.name));
+  var nmEl = el('div', 'nm', p.name); if (p.prio) { var star = el('span', 'prio', '★ בעדיפות'); nmEl.appendChild(star); } info.appendChild(nmEl);
   var meta = [p.status, p.src, p.owner ? 'שיוך: ' + p.owner : ''].filter(Boolean).join(' · ');
   info.appendChild(el('div', 'meta', meta));
   r1.appendChild(info);
