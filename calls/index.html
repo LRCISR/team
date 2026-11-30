@@ -207,8 +207,8 @@ function load(silent) {
 function logout() { ls('lrc_calls_pin', ''); S.pin = ''; $('app').hidden = true; $('whoView').hidden = true; $('pinView').hidden = false; }
 
 function state(p) { if (p.heads > 0) return 'reg'; if (p.skip) return 'skip'; return p.invited ? 'inv' : 'no'; }
-function inScope(p) {
-  if (S.all) return true;
+function inScope(p, raw) {
+  if (S.all && !raw) return true;
   if (!p.pot && !p.skip) return false;
   return S.scope === 'all' || !S.me || p.caller === S.me;
 }
@@ -226,7 +226,7 @@ function render() {
 
   var tb = $('tabs'); tb.textContent = '';
   TABS.forEach(function (t) {
-    var n = S.list.filter(function (p) { return inScope(p) && state(p) === t.k; }).length;
+    var n = S.list.filter(function (p) { return inScope(p, true) && state(p) === t.k; }).length;
     var b = el('button', 'tab t-' + t.k + (S.tab === t.k && !S.all ? ' on' : '')); b.type = 'button';
     b.appendChild(el('b', '', n)); b.appendChild(document.createTextNode(t.t));
     b.onclick = function () { S.tab = t.k; S.all = false; render(); };
