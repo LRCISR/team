@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>LRC · חלוקת שיחות לערב VIP</title>
+<title>LRC · שיחות לערב VIP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Rubik:wght@300;400;500;600&display=swap">
 <style>
@@ -12,104 +12,122 @@
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:max(28px,env(safe-area-inset-bottom))}
-button{font:inherit;cursor:pointer}
+button{font:inherit;cursor:pointer;color:inherit}
 .col{max-width:760px;margin:0 auto;padding:0 16px}
-header{background:var(--night);color:#F3EEE6;padding:20px 0 30px}
+.logo{display:inline-flex;align-items:center;gap:8px;direction:ltr}.logo svg{width:22px;height:26px}.logo b{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:.08em;color:#fff}
+
+/* header */
+header{background:var(--night);color:#F3EEE6;padding:16px 0 34px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{display:inline-flex;align-items:center;gap:8px;direction:ltr}.logo svg{width:24px;height:28px}.logo b{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:.08em;color:#fff}
-.me{display:flex;align-items:center;gap:6px;font-size:13px;color:#BDB6C8}
-.me select{font:inherit;font-size:14px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(201,173,120,.5);border-radius:8px;padding:5px 8px}
-.me select option{color:var(--ink)}
-h1{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.2;margin:18px 0 2px;color:#fff}
-.sub{color:#BDB6C8;font-size:14px;margin:0 0 16px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.st{background:rgba(255,255,255,.06);border:1px solid rgba(201,173,120,.35);border-radius:10px;padding:10px 4px;text-align:center}
-.st b{display:block;font-size:24px;font-weight:600;color:#fff;line-height:1.1}.st span{font-size:12px;color:#CFC8D8}
-.st.g b{color:var(--gold-soft)}
-.bar{height:6px;background:rgba(255,255,255,.12);border-radius:3px;margin-top:14px;overflow:hidden;display:flex}.bar i{display:block;height:100%;transition:width .4s}.bar .r{background:#7FC28F}.bar .v{background:var(--gold)}
-.legend{display:flex;gap:14px;font-size:12px;color:#BDB6C8;margin-top:7px;flex-wrap:wrap}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-left:5px;vertical-align:middle}
-.callers{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.cl{flex:1;min-width:120px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;font-size:13px;color:#DCD6E4;display:flex;justify-content:space-between;align-items:center}
-.cl b{color:#fff;font-weight:500;font-size:15px}.cl small{color:#A9A2B6}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;position:relative;box-shadow:0 4px 18px rgba(22,21,30,.08)}
-.snap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:-16px;position:relative;box-shadow:0 4px 18px rgba(22,21,30,.08)}
-.snap h2{font-family:var(--serif);font-weight:500;font-size:21px;margin:0 0 12px}
-.snap h3{font-size:14px;font-weight:500;color:var(--muted);margin:18px 0 8px}
-.snapgrid{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center}
+.mepill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(201,173,120,.5);color:#fff;border-radius:20px;padding:5px 12px;font-size:14px}
+.mepill b{font-weight:500;color:var(--gold-soft)}
+h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margin:16px 0 0;color:#fff}
+.sub{color:#BDB6C8;font-size:14px;margin:2px 0 0}
+
+/* snapshot */
+.snap{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:-22px;position:relative;box-shadow:0 4px 18px rgba(22,21,30,.08)}
+.snap summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.snap summary::-webkit-details-marker{display:none}
+.snap summary h2{font-family:var(--serif);font-weight:500;font-size:20px;margin:0}
+.snap summary .quick{font-size:14px;color:var(--muted)}.snap summary .quick b{color:var(--ink);font-weight:600}
+.snap summary .chev{font-size:13px;color:var(--muted);transition:transform .2s}.snap[open] .chev{transform:rotate(180deg)}
+.snapbody{padding:0 16px 16px}
+.snapgrid{display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:center}
 .cap{position:relative;text-align:center}
-.ring{width:150px;height:150px;transform:rotate(-90deg)}
+.ring{width:140px;height:140px;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:14}.ring .trk{stroke:#EFEAE1}.ring .seg1{stroke:#2F7A46}.ring .seg2{stroke:#7FC28F}
-.capt{position:absolute;top:0;left:0;right:0;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.capt b{font-size:34px;font-weight:600;line-height:1}.capt span{font-size:12px;color:var(--muted);max-width:90px;line-height:1.3;margin-top:3px}
-.capl{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.6}.capl i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-left:5px;vertical-align:middle}
+.capt{position:absolute;top:0;left:0;right:0;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.capt b{font-size:32px;font-weight:600;line-height:1}.capt span{font-size:12px;color:var(--muted);max-width:90px;line-height:1.3;margin-top:3px}
+.capl{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.7}.capl i,.lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-left:5px;vertical-align:middle}
 .fun{display:grid;gap:9px}
 .fr .ft{display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px}.fr .ft b{font-weight:600}.fr .ft small{color:var(--muted);font-size:12.5px}
-.fr .fb{height:22px;background:#F2EEE6;border-radius:6px;overflow:hidden}.fr .fb i{display:block;height:100%;border-radius:6px;transition:width .5s}
-.byc{display:grid;grid-template-columns:52px 1fr 64px;gap:8px;align-items:center;margin-bottom:8px;font-size:14px}
-.byc .sb{display:flex;height:20px;border-radius:6px;overflow:hidden;background:#F2EEE6}.byc .sb i{display:block;height:100%}
+.fr .fb{height:20px;background:#F2EEE6;border-radius:6px;overflow:hidden}.fr .fb i{display:block;height:100%;border-radius:6px;transition:width .5s}
+.snap h3{font-size:14px;font-weight:500;color:var(--muted);margin:16px 0 8px}
+.byc{display:grid;grid-template-columns:56px 1fr 70px;gap:8px;align-items:center;margin-bottom:8px;font-size:14px}
+.byc .sb{display:flex;height:18px;border-radius:6px;overflow:hidden;background:#F2EEE6}.byc .sb i{display:block;height:100%}
 .byc small{color:var(--muted);font-size:12.5px;text-align:left}
 .c-r{background:#2F7A46}.c-v{background:var(--gold)}.c-n{background:#E9B4A8}
-.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:4px}.lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-left:5px;vertical-align:middle}
-@media (max-width:560px){.snapgrid{grid-template-columns:1fr}.cap{margin:0 auto}}
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;border:1px solid var(--line);background:#FCFAF6;color:var(--ink);border-radius:20px;padding:6px 12px;font-size:14px;white-space:nowrap}
-.tab b{font-weight:500;color:var(--muted);margin-right:4px}
-.tab.on{background:var(--night);border-color:var(--night);color:#fff}.tab.on b{color:var(--gold-soft)}
-.tools{display:flex;gap:8px;margin-top:10px}
-.tools input{flex:1;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#FCFAF6;color:var(--ink);min-width:0}
-.tools input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
-.tools select{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:9px;background:#FCFAF6;padding:0 8px;color:var(--ink)}
-.hint{font-size:13px;color:var(--muted);margin:14px 2px 8px}
-.list{display:grid;gap:10px}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:4px}
+
+/* controls */
+.ctrl{position:sticky;top:0;z-index:5;background:var(--paper);padding:12px 0 8px;margin-top:6px}
+.scope{display:flex;gap:6px;margin-bottom:10px}
+.scope button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-size:15px}
+.scope button.on{background:var(--night);border-color:var(--night);color:#fff}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 4px;font-size:13.5px;line-height:1.25;text-align:center}
+.tab b{display:block;font-size:20px;font-weight:600}
+.tab.on{border-color:var(--gold);background:#FBF6EC;box-shadow:inset 0 0 0 1px var(--gold)}
+.tab.t-no b{color:var(--err)}.tab.t-inv b{color:var(--waitink)}.tab.t-reg b{color:var(--ok)}.tab.t-skip b{color:var(--muted)}
+.hint{font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-right:3px solid var(--gold);border-radius:8px;padding:8px 12px;margin:10px 0 0}
+.search{display:flex;gap:8px;margin-top:8px}
+.search input{flex:1;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+.search input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.more-link{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:0 4px}
+
+/* cards */
+.list{display:grid;gap:10px;margin-top:6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.card.reg{border-color:#BFDCC6}
+.card.prio{border-right:3px solid var(--gold)}
 .row1{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .nm{font-size:17px;font-weight:500;line-height:1.3}
-.prio{display:inline-block;margin-right:8px;font-size:12px;font-weight:500;color:#8A6514;background:#FBF1D9;border:1px solid #EAD7A6;border-radius:20px;padding:1px 8px;vertical-align:2px}
-.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.star{color:#B8892F;margin-left:4px}
+.meta{font-size:13px;color:var(--muted);margin-top:1px}
 .badge{flex:none;font-size:12.5px;border-radius:20px;padding:3px 10px;white-space:nowrap;font-weight:500}
 .b-no{background:var(--errbg);color:var(--err)}.b-inv{background:var(--wait);color:var(--waitink)}.b-reg{background:var(--okbg);color:var(--ok)}.b-out{background:#EEEBF2;color:var(--muted)}
-.contact{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.contact a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:14px;background:#FCFAF6;direction:ltr}
-.contact a.wa{color:#1E7A43;border-color:#C7E5D1;background:#F1FAF4}
-.contact .nophone{font-size:13px;color:var(--err)}
-.act{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
-.act .lbl{font-size:13px;color:var(--muted)}
+.notev{font-size:13.5px;background:#FAF7F1;border-radius:8px;padding:5px 10px;margin-top:8px;color:var(--ink)}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:14.5px;background:#FCFAF6;color:var(--ink)}
+.btn.wa{color:#1E7A43;border-color:#C7E5D1;background:#F1FAF4}
+.btn.main{background:var(--night);border-color:var(--night);color:#fff;font-weight:500;flex:1;min-width:150px}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted);padding:8px 6px}
+.nophone{font-size:13px;color:var(--err)}
+.extra{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:grid;gap:10px}
+.erow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.erow .lbl{font-size:13px;color:var(--muted);min-width:70px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-.seg button{border:0;background:#FCFAF6;padding:7px 14px;font-size:14px;color:var(--ink);border-left:1px solid var(--line)}
-.seg button:last-child{border-left:0}
-.seg button.on{background:var(--night);color:#fff}
-.inv{border:1px solid var(--gold);background:#FBF6EC;color:var(--ink);border-radius:9px;padding:7px 12px;font-size:14px;margin-right:auto}
-.inv:disabled{opacity:.5;cursor:default}
-.pot{border:1px dashed #CFC6B6;background:transparent;color:var(--muted);border-radius:9px;padding:6px 10px;font-size:13px}
-.note{width:100%;margin-top:10px;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#FCFAF6;color:var(--ink);resize:vertical;min-height:38px}
+.seg button{border:0;background:#FCFAF6;padding:6px 14px;font-size:14px;border-left:1px solid var(--line)}
+.seg button:last-child{border-left:0}.seg button.on{background:var(--night);color:#fff}
+.note{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#FCFAF6;color:var(--ink);resize:vertical;min-height:40px}
 .note:focus{outline:2px solid var(--gold);border-color:var(--gold)}
-.saving{opacity:.6;pointer-events:none}
+.saving{opacity:.55;pointer-events:none}
 .empty{text-align:center;color:var(--muted);padding:30px 10px;background:var(--card);border:1px dashed var(--line);border-radius:12px}
-.toast{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--night);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:9}
+.toast{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--night);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:20}
 .foot{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
-#pinView{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--night);padding:20px}
-.pinbox{width:100%;max-width:340px;text-align:center;color:#F3EEE6}
-.pinbox h2{font-family:var(--serif);font-weight:500;font-size:26px;margin:16px 0 4px}
-.pinbox p{color:#BDB6C8;font-size:14px;margin:0 0 18px}
-.pinbox input{width:100%;font:inherit;font-size:22px;letter-spacing:.3em;text-align:center;padding:12px;border-radius:10px;border:1px solid rgba(201,173,120,.5);background:rgba(255,255,255,.06);color:#fff}
-.pinbox button{width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;background:var(--gold);color:var(--night);font-weight:600;font-size:16px}
-.pinbox .e{color:#F2A797;font-size:14px;margin-top:10px}
-@media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:24px}.inv{margin-right:0}}
+
+/* gates */
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--night);padding:20px}
+.gbox{width:100%;max-width:360px;text-align:center;color:#F3EEE6}
+.gbox h2{font-family:var(--serif);font-weight:500;font-size:26px;margin:16px 0 4px}
+.gbox p{color:#BDB6C8;font-size:14px;margin:0 0 18px}
+.gbox input{width:100%;font:inherit;font-size:22px;letter-spacing:.3em;text-align:center;padding:12px;border-radius:10px;border:1px solid rgba(201,173,120,.5);background:rgba(255,255,255,.06);color:#fff}
+.gbtn{width:100%;margin-top:10px;padding:13px;border:0;border-radius:10px;background:var(--gold);color:var(--night)!important;font-weight:600;font-size:17px}
+.gbtn.alt{background:transparent;border:1px solid rgba(255,255,255,.25);color:#DCD6E4!important;font-weight:400;font-size:15px}
+.gbox .e{color:#F2A797;font-size:14px;margin-top:10px}
+@media (max-width:560px){.snapgrid{grid-template-columns:1fr}.cap{margin:0 auto}h1{font-size:23px}.snap summary .quick{font-size:12.5px}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><symbol id="lf" viewBox="170 60 240 275"><path fill="#fff" d="M300,70 C 300,150 330,220 395,265 C 405,190 380,110 300,70 Z"/><path fill="#C9AD78" d="M175,240 C 260,215 340,245 380,305 C 300,335 220,310 175,240 Z"/></symbol></svg>
 
-<div id="pinView">
-  <form class="pinbox" id="pinForm" autocomplete="off">
+<div class="gate" id="pinView">
+  <form class="gbox" id="pinForm" autocomplete="off">
     <div class="logo"><svg><use href="#lf"/></svg><b>LRC</b></div>
-    <h2>חלוקת שיחות</h2>
-    <p>ערב VIP · יקב בנימינה · 17.12</p>
+    <h2>שיחות לערב ה-VIP</h2>
+    <p>יקב בנימינה · 17.12</p>
     <input id="pin" inputmode="numeric" maxlength="8" placeholder="קוד כניסה" aria-label="קוד כניסה">
-    <button type="submit">כניסה</button>
+    <button class="gbtn" type="submit">כניסה</button>
     <div class="e" id="pinErr" hidden>הקוד לא נכון</div>
   </form>
+</div>
+
+<div class="gate" id="whoView" hidden>
+  <div class="gbox">
+    <div class="logo"><svg><use href="#lf"/></svg><b>LRC</b></div>
+    <h2>מי מתקשר?</h2>
+    <p>תראה/י רק את האנשים שלך</p>
+    <div id="whoBtns"></div>
+    <button class="gbtn alt" type="button" id="whoAll">צפייה בכל הרשימה</button>
+  </div>
 </div>
 
 <div id="app" hidden>
@@ -117,47 +135,37 @@ h1{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.2;margi
     <div class="col">
       <div class="top">
         <div class="logo"><svg><use href="#lf"/></svg><b>LRC</b></div>
-        <label class="me">אני
-          <select id="me"><option value="">בחר/י</option><option>רום</option><option>רועי</option><option>יואב</option></select>
-        </label>
+        <button class="mepill" type="button" id="mePill">אני: <b id="meName">–</b> ▾</button>
       </div>
-      <h1>חלוקת שיחות · ערב VIP</h1>
-      <p class="sub">17.12 · יקב בנימינה · הרשימה של יואב מתוך תוכי</p>
-      <div class="stats">
-        <div class="st"><b id="sPot">–</b><span>ברשימה</span></div>
-        <div class="st"><b id="sInv">–</b><span>הוזמנו</span></div>
-        <div class="st g"><b id="sReg">–</b><span>מגיעים לכנס (אנשים)</span></div>
-        <div class="st"><b id="sFree">–</b><span>עוד להזמין</span></div>
-      </div>
-      <div class="bar"><i class="r" id="barR"></i><i class="v" id="barV"></i></div>
-      <div class="legend"><span><i style="background:#7FC28F"></i>נרשמו</span><span><i style="background:var(--gold)"></i>הוזמנו, עוד לא נרשמו</span><span id="leftTxt"></span></div>
-      <div class="callers" id="callers"></div>
+      <h1>שיחות לערב ה-VIP</h1>
+      <p class="sub">17.12 · יקב בנימינה</p>
     </div>
   </header>
 
   <main class="col">
-    <section class="snap" id="snap">
-      <h2>תמונת מצב</h2>
-      <div class="snapgrid">
-        <div class="cap">
-          <svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle cx="60" cy="60" r="50" class="trk"/><circle cx="60" cy="60" r="50" class="seg1" id="ring1"/><circle cx="60" cy="60" r="50" class="seg2" id="ring2"/></svg>
-          <div class="capt"><b id="capN">–</b><span id="capOf">מתוך –</span></div>
-          <div class="capl" id="capL"></div>
+    <details class="snap" id="snap" open>
+      <summary><h2>תמונת מצב</h2><span class="quick" id="quick"></span><span class="chev">▾</span></summary>
+      <div class="snapbody">
+        <div class="snapgrid">
+          <div class="cap">
+            <svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle cx="60" cy="60" r="50" class="trk"/><circle cx="60" cy="60" r="50" class="seg1" id="ring1"/><circle cx="60" cy="60" r="50" class="seg2" id="ring2"/></svg>
+            <div class="capt"><b id="capN">–</b><span id="capOf"></span></div>
+            <div class="capl" id="capL"></div>
+          </div>
+          <div class="fun" id="fun"></div>
         </div>
-        <div class="fun" id="fun"></div>
+        <h3>לפי מי מזמין</h3>
+        <div id="byc"></div>
+        <div class="lg"><span><i class="c-r"></i>נרשמו</span><span><i class="c-v"></i>הוזמנו, עוד לא נרשמו</span><span><i class="c-n"></i>עוד להזמין</span></div>
       </div>
-      <h3>לפי מי מזמין</h3>
-      <div id="byc"></div>
-      <div class="lg"><span><i class="c-r"></i>נרשמו</span><span><i class="c-v"></i>הוזמנו, עוד לא נרשמו</span><span><i class="c-n"></i>עוד להזמין</span></div>
-    </section>
-    <div class="panel">
+    </details>
+
+    <div class="ctrl">
+      <div class="scope" id="scope"></div>
       <div class="tabs" id="tabs"></div>
-      <div class="tools">
-        <input id="q" type="search" placeholder="חיפוש שם או טלפון" aria-label="חיפוש">
-        <select id="st" aria-label="סינון סטטוס"><option value="">כל הסטטוסים</option></select>
-      </div>
+      <div class="hint" id="hint"></div>
+      <div class="search"><input id="q" type="search" placeholder="חיפוש שם או טלפון" aria-label="חיפוש"><button class="more-link" type="button" id="allLeads">כל הלידים</button></div>
     </div>
-    <p class="hint" id="hint"></p>
     <div class="list" id="list"></div>
     <p class="foot" id="foot"></p>
   </main>
@@ -169,27 +177,25 @@ var API = 'https://script.google.com/macros/s/AKfycbztbhk3SdXdAMg2FH3XzDy31uJCX5
 var PEOPLE = ['רום', 'רועי', 'יואב'];
 var ST_ORDER = ['נקבע זום (יואב ורועי)', 'טיפול בעדיפות', 'בדרך לתוכנית', 'לקוחות עסקה בודדת'];
 var TABS = [
-  { k: 'free', t: 'לא שובצו', h: 'ברשימה, עוד לא הוזמנו ואין להם אחראי. בחרו מי מתקשר.' },
-  { k: 'mine', t: 'השיחות שלי', h: 'מי שמשובץ אליך ועוד לא נרשם. אחרי ששלחת הזמנה לחץ "שלחתי הזמנה".' },
-  { k: 'todo', t: 'לא הוזמנו', h: 'כל מי שברשימה ועוד לא קיבל הזמנה, משובצים ולא משובצים.' },
-  { k: 'remind', t: 'תזכורת', h: 'קיבלו הזמנה ועוד לא נרשמו בטופס. שיחת תזכורת.' },
-  { k: 'reg', t: 'נרשמו', h: 'נרשמו בטופס ההרשמה.' },
-  { k: 'skip', t: 'לא רלוונטי', h: 'סומנו כלא רלוונטיים לכנס. אפשר להחזיר לרשימה.' },
-  { k: 'all', t: 'כל הלידים', h: 'כל הלידים מזום ומעלה, כולל מי שלא ברשימה של יואב. אפשר להוסיף לרשימה.' }
+  { k: 'no', t: 'להזמין', h: 'עוד לא קיבלו הזמנה. מתקשרים או שולחים וואטסאפ, ואז לוחצים "שלחתי הזמנה ✓".' },
+  { k: 'inv', t: 'תזכורת', h: 'קיבלו הזמנה ועוד לא נרשמו בטופס. שיחת תזכורת קצרה. כשהם נרשמים הם עוברים ל"נרשמו" לבד.' },
+  { k: 'reg', t: 'נרשמו', h: 'נרשמו בטופס ההרשמה. אין צורך לעשות כלום.' },
+  { k: 'skip', t: 'לא רלוונטי', h: 'סומנו כלא רלוונטיים לכנס. אפשר להחזיר מכאן.' }
 ];
-var S = { tot: null, pin: '', list: [], tab: 'free', q: '', st: '', me: '', busy: {} };
+var S = { tot: null, pin: '', list: [], tab: 'no', scope: 'me', q: '', me: '', busy: {}, open: {}, all: false };
 
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
 function $(id) { return document.getElementById(id); }
 function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 function toast(t) { var x = $('toast'); x.textContent = t; x.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { x.hidden = true; }, 2600); }
+function digits(ph) { return String(ph || '').replace(/\D/g, ''); }
+function waLink(ph) { var d = digits(ph); if (d.charAt(0) === '0') d = '972' + d.slice(1); return 'https://wa.me/' + d; }
 
 function api(body) {
   body.pin = S.pin;
   return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow', credentials: 'omit' })
     .then(function (r) { return r.json(); });
 }
-
 function load(silent) {
   return api({ type: 'call_list' }).then(function (r) {
     if (r.status === 'pin') { logout(); return; }
@@ -198,87 +204,66 @@ function load(silent) {
     $('foot').textContent = 'עודכן ' + new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) + ' · מתעדכן לבד כל דקה';
   }).catch(function () { if (!silent) toast('אין חיבור כרגע, מנסה שוב…'); });
 }
+function logout() { ls('lrc_calls_pin', ''); S.pin = ''; $('app').hidden = true; $('whoView').hidden = true; $('pinView').hidden = false; }
 
-function logout() { ls('lrc_calls_pin', ''); S.pin = ''; $('app').hidden = true; $('pinView').hidden = false; }
-
-function state(p) { return p.heads > 0 ? 'reg' : (p.invited ? 'inv' : 'no'); }
-function inTab(p, k) {
-  var s = state(p);
-  if (k === 'all') return true;
-  if (k === 'skip') return !!p.skip;
-  if (!p.pot) return false;
-  if (k === 'reg') return s === 'reg';
-  if (p.skip) return false;
-  if (k === 'free') return s === 'no' && !p.caller;
-  if (k === 'mine') return !!S.me && p.caller === S.me && s !== 'reg';
-  if (k === 'todo') return s === 'no';
-  if (k === 'remind') return s === 'inv';
-  if (k === 'reg') return s === 'reg';
-  return false;
+function state(p) { if (p.heads > 0) return 'reg'; if (p.skip) return 'skip'; return p.invited ? 'inv' : 'no'; }
+function inScope(p) {
+  if (S.all) return true;
+  if (!p.pot && !p.skip) return false;
+  return S.scope === 'all' || !S.me || p.caller === S.me;
 }
-
-function digits(ph) { return String(ph || '').replace(/\D/g, ''); }
-function waLink(ph) { var d = digits(ph); if (!d) return ''; if (d.charAt(0) === '0') d = '972' + d.slice(1); return 'https://wa.me/' + d; }
+function inTab(p, k) { if (S.all) return true; return inScope(p) && state(p) === k; }
 
 function render() {
-  var P = S.list.filter(function (p) { return p.pot && (!p.skip || p.heads > 0); });
-  var nSkip = S.list.filter(function (p) { return p.skip; }).length;
-  var inv = P.filter(function (p) { return p.invited; }).length;
-  var regP = P.filter(function (p) { return p.heads > 0; });
-  var heads = regP.reduce(function (a, p) { return a + p.heads; }, 0);
-  var free = P.filter(function (p) { return inTab(p, 'free'); }).length;
-  $('sPot').textContent = P.length; $('sInv').textContent = inv; $('sReg').textContent = S.tot ? S.tot.heads : heads; $('sFree').textContent = P.length - inv;
-  snap(P, inv, regP, heads);
-  $('barR').style.width = (P.length ? regP.length / P.length * 100 : 0) + '%';
-  $('barV').style.width = (P.length ? (inv - regP.length) / P.length * 100 : 0) + '%';
-  $('leftTxt').textContent = (P.length - inv) + ' עוד לא הוזמנו' + (nSkip ? ' · ' + nSkip + ' לא רלוונטיים' : '');
-
-  var cw = $('callers'); cw.textContent = '';
-  PEOPLE.forEach(function (n) {
-    var mine = P.filter(function (p) { return p.caller === n; });
-    var open = mine.filter(function (p) { return state(p) === 'no'; }).length;
-    var c = el('div', 'cl'); var a = el('div'); a.appendChild(el('b', '', n)); var s = el('small', '', ' · ' + mine.length + ' משובצים'); a.appendChild(s);
-    c.appendChild(a); c.appendChild(el('span', '', open + ' להזמין'));
-    cw.appendChild(c);
+  $('meName').textContent = S.me || 'צפייה';
+  var sc = $('scope'); sc.textContent = '';
+  if (S.me) [['me', 'השיחות של ' + S.me], ['all', 'כל הרשימה']].forEach(function (x) {
+    var b = el('button', S.scope === x[0] && !S.all ? 'on' : '', x[1]); b.type = 'button';
+    b.onclick = function () { S.scope = x[0]; S.all = false; ls('lrc_calls_scope', x[0]); render(); };
+    sc.appendChild(b);
   });
+  sc.hidden = !S.me;
 
   var tb = $('tabs'); tb.textContent = '';
   TABS.forEach(function (t) {
-    if (t.k === 'mine' && !S.me) return;
-    var n = S.list.filter(function (p) { return inTab(p, t.k); }).length;
-    var b = el('button', 'tab' + (S.tab === t.k ? ' on' : '')); b.type = 'button';
-    b.appendChild(document.createTextNode(t.t)); b.appendChild(el('b', '', n));
-    b.onclick = function () { S.tab = t.k; ls('lrc_calls_tab', t.k); render(); window.scrollTo({ top: $('tabs').getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); };
+    var n = S.list.filter(function (p) { return inScope(p) && state(p) === t.k; }).length;
+    var b = el('button', 'tab t-' + t.k + (S.tab === t.k && !S.all ? ' on' : '')); b.type = 'button';
+    b.appendChild(el('b', '', n)); b.appendChild(document.createTextNode(t.t));
+    b.onclick = function () { S.tab = t.k; S.all = false; render(); };
     tb.appendChild(b);
   });
   var cur = TABS.filter(function (t) { return t.k === S.tab; })[0];
-  $('hint').textContent = cur ? cur.h : '';
+  $('hint').textContent = S.all ? 'כל 199 הלידים מזום ומעלה, כולל מי שלא ברשימה של יואב. בכרטיס אפשר "+ הוספה לרשימה".' : cur.h;
+  $('allLeads').textContent = S.all ? 'חזרה' : 'כל הלידים';
+
+  var P = S.list.filter(function (p) { return p.pot && !p.skip || p.heads > 0 && p.pot; });
+  var inv = P.filter(function (p) { return p.invited; }).length;
+  var regP = P.filter(function (p) { return p.heads > 0; });
+  var heads = regP.reduce(function (a, p) { return a + p.heads; }, 0);
+  snap(P, inv, regP, heads);
 
   var q = S.q.trim(), qd = digits(q);
   var rows = S.list.filter(function (p) {
     if (!inTab(p, S.tab)) return false;
-    if (S.st && p.status !== S.st) return false;
     if (q && p.name.indexOf(q) < 0 && !(qd.length >= 3 && digits(p.phone).indexOf(qd) > -1)) return false;
     return true;
   }).sort(function (a, b) {
     var x = ST_ORDER.indexOf(a.status), y = ST_ORDER.indexOf(b.status);
     return (b.prio ? 1 : 0) - (a.prio ? 1 : 0) || (x < 0 ? 9 : x) - (y < 0 ? 9 : y) || a.name.localeCompare(b.name, 'he');
   });
-
   var L = $('list'); L.textContent = '';
-  if (!rows.length) { L.appendChild(el('div', 'empty', S.tab === 'free' ? 'כולם שובצו 👌' : 'אין כאן אף אחד')); return; }
+  if (!rows.length) { L.appendChild(el('div', 'empty', S.tab === 'no' && !S.all ? 'אין כאן אף אחד. כל הכבוד 👌' : 'אין כאן אף אחד')); return; }
   rows.forEach(function (p) { L.appendChild(card(p)); });
 }
-
 
 function bar(w, cls) { var i = el('i', cls); i.style.width = Math.max(0, w) + '%'; return i; }
 function snap(P, inv, regP, heads) {
   var T = S.tot || { heads: heads, regs: regP.length, cap: 100 };
   var C = 2 * Math.PI * 50, inL = Math.min(heads, T.heads), outL = Math.max(0, T.heads - heads);
-  var r1 = $('ring1'), r2 = $('ring2');
-  r1.setAttribute('stroke-dasharray', (inL / T.cap * C) + ' ' + C);
-  r2.setAttribute('stroke-dasharray', (outL / T.cap * C) + ' ' + C); r2.setAttribute('stroke-dashoffset', -(inL / T.cap * C));
+  $('ring1').setAttribute('stroke-dasharray', (inL / T.cap * C) + ' ' + C);
+  $('ring2').setAttribute('stroke-dasharray', (outL / T.cap * C) + ' ' + C); $('ring2').setAttribute('stroke-dashoffset', -(inL / T.cap * C));
   $('capN').textContent = T.heads; $('capOf').textContent = 'מגיעים מתוך ' + T.cap;
+  $('quick').textContent = ''; var qb = el('b', '', T.heads + '/' + T.cap); $('quick').appendChild(qb); $('quick').appendChild(document.createTextNode(' מגיעים · ' + (P.length - inv) + ' עוד להזמין'));
   var L = $('capL'); L.textContent = '';
   [['#2F7A46', inL + ' מהרשימה של יואב'], ['#7FC28F', outL + ' נרשמו מחוץ לרשימה'], ['#EFEAE1', Math.max(0, T.cap - T.heads) + ' מקומות פנויים']].forEach(function (x) {
     var d = el('div'); var i = el('i'); i.style.background = x[0]; d.appendChild(i); d.appendChild(document.createTextNode(x[1])); L.appendChild(d);
@@ -300,70 +285,77 @@ function snap(P, inv, regP, heads) {
     var row = el('div', 'byc'); row.appendChild(el('span', '', p || 'לא שובץ'));
     var sb = el('div', 'sb'); sb.style.width = (M.length / mx * 100) + '%';
     sb.appendChild(bar(rg / M.length * 100, 'c-r')); sb.appendChild(bar(iv / M.length * 100, 'c-v')); sb.appendChild(bar(no / M.length * 100, 'c-n'));
-    var w = el('div'); w.appendChild(sb); row.appendChild(w);
-    row.appendChild(el('small', '', no + ' להזמין'));
+    var w = el('div'); w.appendChild(sb); row.appendChild(w); row.appendChild(el('small', '', no + ' להזמין'));
     row.title = rg + ' נרשמו · ' + iv + ' הוזמנו · ' + no + ' להזמין'; B.appendChild(row);
   });
 }
 
 function card(p) {
   var s = state(p);
-  var c = el('div', 'card' + (s === 'reg' ? ' reg' : '') + (S.busy[p.row] ? ' saving' : ''));
+  var c = el('div', 'card' + (p.prio ? ' prio' : '') + (S.busy[p.row] ? ' saving' : ''));
   var r1 = el('div', 'row1'); var info = el('div');
-  var nmEl = el('div', 'nm', p.name); if (p.prio) { var star = el('span', 'prio', '★ בעדיפות'); nmEl.appendChild(star); } info.appendChild(nmEl);
-  var meta = [p.status, p.src, p.owner ? 'שיוך: ' + p.owner : ''].filter(Boolean).join(' · ');
+  var nm = el('div', 'nm'); if (p.prio) nm.appendChild(el('span', 'star', '★')); nm.appendChild(document.createTextNode(p.name)); info.appendChild(nm);
+  var meta = [p.status, p.prio ? 'בעדיפות' : '', (S.scope === 'all' || S.all || !S.me) && p.caller ? 'מתקשר: ' + p.caller : ''].filter(Boolean).join(' · ');
   info.appendChild(el('div', 'meta', meta));
   r1.appendChild(info);
-  var bt = p.skip && s !== 'reg' ? ['b-out', 'לא רלוונטי לכנס'] : !p.pot && s === 'no' ? ['b-out', 'לא ברשימה'] : s === 'reg' ? ['b-reg', 'נרשם' + (p.heads > 1 ? ' · ' + p.heads + ' אנשים' : '')] : s === 'inv' ? ['b-inv', 'הוזמן' + (p.by ? ' ע״י ' + p.by : '')] : ['b-no', 'לא הוזמן'];
+  var bt = s === 'reg' ? ['b-reg', 'נרשם' + (p.heads > 1 ? ' · ' + p.heads : '')] : s === 'skip' ? ['b-out', 'לא רלוונטי'] : !p.pot ? ['b-out', 'לא ברשימה'] : s === 'inv' ? ['b-inv', 'הוזמן' + (p.by ? ' ע״י ' + p.by : '')] : ['b-no', 'לא הוזמן'];
   r1.appendChild(el('span', 'badge ' + bt[0], bt[1]));
   c.appendChild(r1);
+  if (p.note) c.appendChild(el('div', 'notev', '📝 ' + p.note));
 
-  var ct = el('div', 'contact');
+  var a = el('div', 'acts');
   if (digits(p.phone)) {
-    var t = el('a', '', '📞 ' + p.phone); t.href = 'tel:' + digits(p.phone); ct.appendChild(t);
-    var w = el('a', 'wa', 'וואטסאפ'); w.href = waLink(p.phone); w.target = '_blank'; w.rel = 'noopener'; ct.appendChild(w);
-  } else ct.appendChild(el('span', 'nophone', 'אין טלפון בתוכי'));
-  c.appendChild(ct);
-
-  var act = el('div', 'act');
-  if (!p.skip && (p.pot || s !== 'no')) {
-    act.appendChild(el('span', 'lbl', 'מי מתקשר:'));
-    var seg = el('div', 'seg');
-    PEOPLE.forEach(function (n) {
-      var b = el('button', p.caller === n ? 'on' : '', n); b.type = 'button';
-      b.onclick = function () { save(p, { type: 'call_set', field: 'caller', value: p.caller === n ? '' : n }, function () { p.caller = p.caller === n ? '' : n; }); };
-      seg.appendChild(b);
-    });
-    act.appendChild(seg);
-  }
-  if (s === 'no' && p.pot && !p.skip) {
-    var ib = el('button', 'inv', 'שלחתי הזמנה ✓'); ib.type = 'button';
+    var t = el('a', 'btn', '📞 חיוג'); t.href = 'tel:' + digits(p.phone); a.appendChild(t);
+    var w = el('a', 'btn wa', 'וואטסאפ'); w.href = waLink(p.phone); w.target = '_blank'; w.rel = 'noopener'; a.appendChild(w);
+  } else a.appendChild(el('span', 'nophone', 'אין טלפון בתוכי'));
+  if (s === 'no' && p.pot) {
+    var ib = el('button', 'btn main', 'שלחתי הזמנה ✓'); ib.type = 'button';
     ib.onclick = function () {
       var by = p.caller || S.me;
-      if (!by) { toast('בחר/י קודם מי מתקשר, או מי את/ה למעלה'); return; }
-      save(p, { type: 'call_invite', by: by }, function () { p.invited = true; p.by = by; if (!p.caller) p.caller = by; });
+      if (!by) { S.open[p.row] = 1; render(); toast('בחר/י קודם מי מתקשר'); return; }
+      save(p, { type: 'call_invite', by: by }, function () { p.invited = true; p.by = by; if (!p.caller) p.caller = by; }, false, 'נרשם כמוזמן ✓ עבר ל"תזכורת"');
     };
-    act.appendChild(ib);
-  }
-  if (s !== 'reg' && (p.pot || p.skip)) {
-    var sk = el('button', 'pot', p.skip ? '↩ החזרה לרשימה' : 'לא רלוונטי לכנס'); sk.type = 'button';
-    sk.onclick = function () { var v = !p.skip; save(p, { type: 'call_set', field: 'skip', value: v }, function () { p.skip = v; if (v) p.pot = true; }); };
-    act.appendChild(sk);
+    a.appendChild(ib);
   }
   if (!p.pot && !p.skip) {
-    var pb = el('button', 'pot', '+ הוספה לרשימה'); pb.type = 'button';
+    var pb = el('button', 'btn', '+ הוספה לרשימה'); pb.type = 'button';
     pb.onclick = function () { save(p, { type: 'call_set', field: 'pot', value: true }, function () { p.pot = true; }); };
-    act.appendChild(pb);
+    a.appendChild(pb);
   }
-  if (act.childNodes.length) c.appendChild(act);
+  var mb = el('button', 'btn ghost', S.open[p.row] ? 'סגירה ▴' : 'עוד ▾'); mb.type = 'button';
+  mb.onclick = function () { if (S.open[p.row]) delete S.open[p.row]; else S.open[p.row] = 1; render(); };
+  a.appendChild(mb);
+  c.appendChild(a);
 
-  var nt = el('textarea', 'note'); nt.rows = 1; nt.placeholder = 'הערה (למשל: לא ענה, לחזור ביום ג׳)'; nt.value = p.note || '';
-  nt.onchange = function () { var v = nt.value.trim(); save(p, { type: 'call_set', field: 'note', value: v }, function () { p.note = v; }, true); };
-  c.appendChild(nt);
+  if (S.open[p.row]) {
+    var ex = el('div', 'extra');
+    if (s !== 'reg') {
+      var r = el('div', 'erow'); r.appendChild(el('span', 'lbl', 'מי מתקשר'));
+      var seg = el('div', 'seg');
+      PEOPLE.forEach(function (n) {
+        var b = el('button', p.caller === n ? 'on' : '', n); b.type = 'button';
+        b.onclick = function () { var v = p.caller === n ? '' : n; save(p, { type: 'call_set', field: 'caller', value: v }, function () { p.caller = v; }, false, v ? 'הועבר ל' + v : 'השיבוץ בוטל'); };
+        seg.appendChild(b);
+      });
+      r.appendChild(seg); ex.appendChild(r);
+      if (p.pot || p.skip) {
+        var r2 = el('div', 'erow'); r2.appendChild(el('span', 'lbl', 'לכנס'));
+        var sk = el('button', 'btn', p.skip ? '↩ החזרה לרשימה' : '✕ לא רלוונטי לכנס'); sk.type = 'button';
+        sk.onclick = function () { var v = !p.skip; save(p, { type: 'call_set', field: 'skip', value: v }, function () { p.skip = v; if (v) p.pot = true; }); };
+        r2.appendChild(sk); ex.appendChild(r2);
+      }
+    }
+    var nt = el('textarea', 'note'); nt.rows = 2; nt.placeholder = 'הערה: לא ענה, לחזור ביום ג׳, מגיע עם אשתו…'; nt.value = p.note || '';
+    nt.onchange = function () { var v = nt.value.trim(); save(p, { type: 'call_set', field: 'note', value: v }, function () { p.note = v; }, false, 'ההערה נשמרה'); };
+    ex.appendChild(nt);
+    var meta2 = [p.phone, p.src, p.owner ? 'שיוך בתוכי: ' + p.owner : '', p.id ? 'ליד ' + p.id : ''].filter(Boolean).join(' · ');
+    ex.appendChild(el('div', 'meta', meta2));
+    c.appendChild(ex);
+  }
   return c;
 }
 
-function save(p, body, optimistic, quiet) {
+function save(p, body, optimistic, quiet, msg) {
   if (S.busy[p.row]) return;
   body.row = p.row; body.name = p.name;
   optimistic(); S.busy[p.row] = 1; render();
@@ -373,9 +365,16 @@ function save(p, body, optimistic, quiet) {
     if (r.status === 'stale') { toast('הרשימה השתנתה, מרענן…'); return load(true); }
     if (r.status !== 'ok') throw new Error('x');
     S.list = r.list; S.tot = r.totals || S.tot; render();
-    if (!quiet) toast(body.type === 'call_invite' ? 'נרשם בדף המעקב ✓' : 'נשמר ✓');
+    if (!quiet) toast(msg || 'נשמר ✓');
   }).catch(function () { delete S.busy[p.row]; toast('לא נשמר, נסה/י שוב'); load(true); });
 }
+
+function setMe(v) { S.me = v; ls('lrc_calls_me', v); S.scope = v ? 'me' : 'all'; S.tab = 'no'; S.all = false; $('whoView').hidden = true; $('app').hidden = false; render(); }
+PEOPLE.forEach(function (n) { var b = el('button', 'gbtn', n); b.type = 'button'; b.onclick = function () { setMe(n); }; $('whoBtns').appendChild(b); });
+$('whoAll').onclick = function () { setMe(''); ls('lrc_calls_me', '-'); };
+$('mePill').onclick = function () { $('app').hidden = true; $('whoView').hidden = false; };
+$('allLeads').onclick = function () { S.all = !S.all; render(); };
+$('q').oninput = function () { S.q = this.value; render(); };
 
 $('pinForm').onsubmit = function (e) {
   e.preventDefault(); S.pin = $('pin').value.trim(); $('pinErr').hidden = true;
@@ -384,19 +383,15 @@ $('pinForm').onsubmit = function (e) {
     ls('lrc_calls_pin', S.pin); S.tot = r.totals; start(r.list);
   }).catch(function () { $('pinErr').textContent = 'אין חיבור, נסה/י שוב'; $('pinErr').hidden = false; });
 };
-$('me').onchange = function () { S.me = this.value; ls('lrc_calls_me', S.me); if (S.me && S.tab === 'free') { } render(); };
-$('q').oninput = function () { S.q = this.value; render(); };
-$('st').onchange = function () { S.st = this.value; render(); };
-ST_ORDER.forEach(function (s) { var o = el('option', '', s); o.value = s; $('st').appendChild(o); });
 
 function start(list) {
-  $('pinView').hidden = true; $('app').hidden = false;
-  S.me = ls('lrc_calls_me'); $('me').value = S.me;
-  S.tab = ls('lrc_calls_tab') || 'free'; if (S.tab === 'mine' && !S.me) S.tab = 'free';
+  $('pinView').hidden = true;
+  var m = ls('lrc_calls_me');
+  if (!m) { $('whoView').hidden = false; } else { S.me = m === '-' ? '' : m; S.scope = S.me ? (ls('lrc_calls_scope') || 'me') : 'all'; $('app').hidden = false; }
+  if (window.innerWidth < 560) $('snap').open = false;
   if (list) { S.list = list; render(); $('foot').textContent = 'מתעדכן לבד כל דקה'; } else load();
   setInterval(function () { if (!document.hidden && !Object.keys(S.busy).length && document.activeElement.tagName !== 'TEXTAREA') load(true); }, 60000);
 }
-
 (function init() {
   var u = new URLSearchParams(location.search).get('pin');
   S.pin = u || ls('lrc_calls_pin');
