@@ -204,7 +204,7 @@ var ST_ORDER = ['נקבע זום (יואב ורועי)', 'טיפול בעדיפ�
 var TABS = [
   { k: 'no', t: 'להזמין', h: 'עוד לא קיבלו הזמנה. מתקשרים או שולחים וואטסאפ, ואז לוחצים "שלחתי הזמנה ✓".' },
   { k: 'inv', t: 'תזכורת', h: 'קיבלו הזמנה ועוד לא נרשמו בטופס. שיחת תזכורת קצרה. כשהם נרשמים הם עוברים ל"נרשמו" לבד.' },
-  { k: 'reg', t: 'נרשמו', h: 'נרשמו בטופס ההרשמה. אין צורך לעשות כלום.' },
+  { k: 'reg', t: 'נרשמו', h: 'נרשמו בטופס ההרשמה. כל כרטיס הוא הרשמה אחת, ויכול לכלול גם בן/בת זוג. אין צורך לעשות כלום.' },
   { k: 'skip', t: 'לא רלוונטי', h: 'סומנו כלא רלוונטיים לכנס. אפשר להחזיר מכאן.' }
 ];
 var S = { tot: null, pin: '', list: [], tab: 'no', scope: 'me', q: '', me: '', busy: {}, open: {}, all: false };
@@ -253,7 +253,7 @@ function render() {
   TABS.forEach(function (t) {
     var n = S.list.filter(function (p) { return inScope(p, true) && state(p) === t.k; }).length;
     var b = el('button', 'tab t-' + t.k + (S.tab === t.k && !S.all ? ' on' : '')); b.type = 'button';
-    b.appendChild(el('b', '', n)); b.appendChild(document.createTextNode(t.t));
+    b.appendChild(el('b', '', n)); var hs = t.k === 'reg' ? S.list.filter(function (p) { return inScope(p, true) && state(p) === 'reg'; }).reduce(function (x, p) { return x + p.heads; }, 0) : 0; b.appendChild(document.createTextNode(t.k === 'reg' ? 'הרשמות · ' + hs + ' אנשים' : t.t));
     b.onclick = function () { S.tab = t.k; S.all = false; render(); };
     tb.appendChild(b);
   });
