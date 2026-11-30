@@ -92,6 +92,18 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .saving{opacity:.55;pointer-events:none}
 .empty{text-align:center;color:var(--muted);padding:30px 10px;background:var(--card);border:1px dashed var(--line);border-radius:12px}
 .toast{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--night);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:20}
+.addbtn{margin-right:auto;white-space:nowrap;border-color:var(--gold);background:#FBF6EC;font-weight:500}
+.modal{position:fixed;inset:0;background:rgba(22,21,30,.55);z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+@media (min-width:560px){.modal{align-items:center}}
+.mbox{width:100%;max-width:440px;background:#fff;border-radius:14px;padding:18px;display:grid;gap:12px;max-height:92vh;overflow:auto}
+.mbox h2{font-family:var(--serif);font-weight:500;font-size:22px;margin:0}
+.mbox label{display:grid;gap:4px;font-size:13.5px;color:var(--muted)}
+.mbox input:not([type=checkbox]){font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#FCFAF6;color:var(--ink)}
+.mbox input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.mbox .flbl{font-size:13.5px;color:var(--muted);margin-bottom:-6px}
+.mbox .chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}.mbox .chk input{width:18px;height:18px}
+.mbox .e{color:var(--err);font-size:14px}
+.mact{display:flex;gap:8px}
 .foot{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
 
 /* gates */
@@ -164,11 +176,24 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
       <div class="scope" id="scope"></div>
       <div class="tabs" id="tabs"></div>
       <div class="hint" id="hint"></div>
-      <div class="search"><input id="q" type="search" placeholder="חיפוש שם או טלפון" aria-label="חיפוש"><button class="more-link" type="button" id="allLeads">כל הלידים</button></div>
+      <div class="search"><input id="q" type="search" placeholder="חיפוש שם או טלפון" aria-label="חיפוש"><button class="more-link" type="button" id="allLeads">כל הלידים</button><button class="btn addbtn" type="button" id="addOpen">+ לקוח חדש</button></div>
     </div>
     <div class="list" id="list"></div>
     <p class="foot" id="foot"></p>
   </main>
+</div>
+<div class="modal" id="addView" hidden>
+  <form class="mbox" id="addForm" autocomplete="off">
+    <h2>לקוח חדש לכנס</h2>
+    <label>שם מלא<input id="aName" required minlength="2" placeholder="שם פרטי ושם משפחה"></label>
+    <label>טלפון<input id="aPhone" inputmode="tel" placeholder="050-0000000"></label>
+    <div class="flbl">מי מתקשר</div>
+    <div class="seg" id="aCaller"></div>
+    <label class="chk"><input type="checkbox" id="aInv"> כבר שלחתי לו הזמנה</label>
+    <label>הערה<textarea id="aNote" class="note" rows="2" placeholder="לא חובה"></textarea></label>
+    <div class="e" id="aErr" hidden></div>
+    <div class="mact"><button class="btn main" type="submit" id="aSave">הוספה</button><button class="btn" type="button" id="aCancel">ביטול</button></div>
+  </form>
 </div>
 <div class="toast" id="toast" hidden></div>
 
@@ -375,6 +400,28 @@ $('whoAll').onclick = function () { setMe(''); ls('lrc_calls_me', '-'); };
 $('mePill').onclick = function () { $('app').hidden = true; $('whoView').hidden = false; };
 $('allLeads').onclick = function () { S.all = !S.all; render(); };
 $('q').oninput = function () { S.q = this.value; render(); };
+var A = { caller: '' };
+function drawCaller() { var w = $('aCaller'); w.textContent = ''; PEOPLE.forEach(function (n) { var b = el('button', A.caller === n ? 'on' : '', n); b.type = 'button'; b.onclick = function () { A.caller = A.caller === n ? '' : n; drawCaller(); }; w.appendChild(b); }); }
+$('addOpen').onclick = function () { A.caller = S.me || ''; $('aName').value = S.q && !digits(S.q) ? S.q.trim() : ''; $('aPhone').value = digits(S.q).length >= 9 ? S.q.trim() : ''; $('aNote').value = ''; $('aInv').checked = false; $('aErr').hidden = true; drawCaller(); $('addView').hidden = false; setTimeout(function () { $('aName').focus(); }, 50); };
+$('aCancel').onclick = function () { $('addView').hidden = true; };
+$('addView').onclick = function (e) { if (e.target === this) this.hidden = true; };
+$('addForm').onsubmit = function (e) {
+  e.preventDefault();
+  var name = $('aName').value.trim(), phone = $('aPhone').value.trim(), err = $('aErr');
+  err.hidden = true;
+  if (name.split(/\s+/).length < 2) { err.textContent = 'צריך שם פרטי ושם משפחה'; err.hidden = false; return; }
+  if (phone && digits(phone).length < 9) { err.textContent = 'מספר הטלפון לא תקין'; err.hidden = false; return; }
+  if ($('aInv').checked && !A.caller) { err.textContent = 'בחר/י מי מתקשר, כדי שנדע מי הזמין'; err.hidden = false; return; }
+  $('aSave').disabled = true; $('aSave').textContent = 'שומר…';
+  api({ type: 'call_add', name: name, phone: phone, caller: A.caller, note: $('aNote').value.trim(), invited: $('aInv').checked }).then(function (r) {
+    $('aSave').disabled = false; $('aSave').textContent = 'הוספה';
+    if (r.status === 'dup') { err.textContent = 'כבר קיים ברשימה: ' + r.name; err.hidden = false; return; }
+    if (r.status !== 'ok') throw new Error('x');
+    S.list = r.list; S.tot = r.totals || S.tot; $('addView').hidden = true;
+    S.all = false; S.q = ''; $('q').value = ''; S.tab = $('aInv').checked ? 'inv' : 'no'; if (S.me && A.caller !== S.me) S.scope = 'all';
+    render(); toast(name + ' נוסף לרשימה ✓');
+  }).catch(function () { $('aSave').disabled = false; $('aSave').textContent = 'הוספה'; err.textContent = 'לא נשמר, נסה/י שוב'; err.hidden = false; });
+};
 
 $('pinForm').onsubmit = function (e) {
   e.preventDefault(); S.pin = $('pin').value.trim(); $('pinErr').hidden = true;
