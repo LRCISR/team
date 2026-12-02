@@ -54,11 +54,12 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .scope{display:flex;gap:6px;margin-bottom:10px}
 .scope button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-size:15px}
 .scope button.on{background:var(--night);border-color:var(--night);color:#fff}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 4px;font-size:13.5px;line-height:1.25;text-align:center}
 .tab b{display:block;font-size:20px;font-weight:600}
 .tab.on{border-color:var(--gold);background:#FBF6EC;box-shadow:inset 0 0 0 1px var(--gold)}
-.tab.t-imp,.tab.t-fam{grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:8px;background:#EAF1FB;border-color:#B9CDEA;color:#1F4E8C;font-weight:500;padding:8px}.tab.t-imp b{display:inline;font-size:18px;color:#1F4E8C}.tab.t-imp.on{background:#D6E4F7;border-color:#2F5FA8;box-shadow:inset 0 0 0 1px #2F5FA8}
+.tab.t-imp{background:#EAF1FB;border-color:#B9CDEA;color:#1F4E8C}.tab.t-imp b{color:#1F4E8C}.tab.t-imp.on{background:#D6E4F7;border-color:#2F5FA8;box-shadow:inset 0 0 0 1px #2F5FA8}
+.tab.t-fam{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;background:#F1ECF8;border-color:#CFC2E6;color:#6B4FA0;font-weight:500;padding:8px}
 .tab.t-fam{display:flex;align-items:center;justify-content:center;gap:8px;background:#F1ECF8;border-color:#CFC2E6;color:#6B4FA0;font-weight:500;padding:8px}.tab.t-fam b{display:inline;font-size:18px;color:#6B4FA0}.tab.t-fam.on{background:#E4DAF3;border-color:#6B4FA0;box-shadow:inset 0 0 0 1px #6B4FA0}
 .tab.t-no b{color:var(--err)}.tab.t-inv b{color:var(--waitink)}.tab.t-reg b{color:var(--ok)}.tab.t-skip b{color:var(--muted)}
 .hint{font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-right:3px solid var(--gold);border-radius:8px;padding:8px 12px;margin:10px 0 0}
@@ -73,6 +74,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .card.prio{border-right:3px solid var(--gold)}
 .card.fam{background:#F1ECF8;border-color:#CFC2E6;border-right:4px solid #6B4FA0}
 .famt{display:inline-block;font-size:12px;font-weight:500;color:#fff;background:#6B4FA0;border-radius:20px;padding:2px 9px;margin-top:4px;margin-left:4px}
+.btn.tobl{background:#EAF1FB;border-color:#B9CDEA;color:#1F4E8C}
 .card.imp{background:#EAF1FB;border-color:#B9CDEA;border-right:4px solid #2F5FA8}
 .impt{display:inline-block;font-size:12px;font-weight:500;color:#fff;background:#2F5FA8;border-radius:20px;padding:2px 9px;margin-top:4px}
 .row1{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -210,10 +212,10 @@ var ST_ORDER = ['נקבע זום (יואב ורועי)', 'טיפול בעדיפ�
 var TABS = [
   { k: 'no', t: 'להזמין', h: 'עוד לא קיבלו הזמנה. מתקשרים או שולחים וואטסאפ, ואז לוחצים "שלחתי הזמנה ✓".' },
   { k: 'inv', t: 'תזכורת', h: 'קיבלו הזמנה ועוד לא נרשמו בטופס. שיחת תזכורת קצרה. כשהם נרשמים הם עוברים ל"נרשמו" לבד.' },
+  { k: 'imp', t: 'תזכורת חשובה', h: 'אנשים שחשוב לוודא שמגיעים. מכל כרטיס ב"תזכורת" אפשר להעביר לכאן. כל כרטיס מראה איפה הוא עומד: להזמין, הוזמן או נרשם.' },
   { k: 'reg', t: 'נרשמו', h: 'נרשמו בטופס ההרשמה. כל כרטיס הוא הרשמה אחת, ויכול לכלול גם בן/בת זוג. אין צורך לעשות כלום.' },
   { k: 'skip', t: 'לא רלוונטי', h: 'סומנו כלא רלוונטיים לכנס. אפשר להחזיר מכאן.' },
-  { k: 'fam', t: '👪 משפחה', h: 'בני משפחה. רשומים ונספרים במגיעים, אין צורך להתקשר.' },
-  { k: 'imp', t: '🔔 תזכורת חשובה', h: 'אנשים שחשוב לוודא שמגיעים. כל כרטיס מראה איפה הוא עומד: להזמין, תזכורת או נרשם.' }
+  { k: 'fam', t: '👪 משפחה', h: 'בני משפחה. רשומים ונספרים במגיעים, אין צורך להתקשר.' }
 ];
 var S = { tot: null, pin: '', list: [], tab: 'no', scope: 'me', q: '', me: '', busy: {}, open: {}, all: false };
 
@@ -246,7 +248,7 @@ function inScope(p, raw) {
   if (!p.pot && !p.skip) return false;
   return S.scope === 'all' || !S.me || p.caller === S.me;
 }
-function inTab(p, k) { if (S.all) return true; if (k === 'imp') return inScope(p) && p.imp; if (k === 'fam') return p.fam; return inScope(p) && state(p) === k; }
+function inTab(p, k) { if (S.all) return true; if (k === 'imp') return inScope(p) && p.imp; if (k === 'fam') return p.fam; if (k === 'inv' && p.imp) return false; return inScope(p) && state(p) === k; }
 
 function render() {
   $('meName').textContent = S.me || 'צפייה';
@@ -260,7 +262,7 @@ function render() {
 
   var tb = $('tabs'); tb.textContent = '';
   TABS.forEach(function (t) {
-    var n = S.list.filter(function (p) { return inScope(p, true) && (t.k === 'imp' ? p.imp : t.k === 'fam' ? p.fam : state(p) === t.k); }).length;
+    var n = S.list.filter(function (p) { return inScope(p, true) && (t.k === 'imp' ? p.imp : t.k === 'fam' ? p.fam : t.k === 'inv' ? state(p) === 'inv' && !p.imp : state(p) === t.k); }).length;
     var b = el('button', 'tab t-' + t.k + (S.tab === t.k && !S.all ? ' on' : '')); b.type = 'button';
     b.appendChild(el('b', '', n)); var hs = t.k === 'reg' ? S.list.filter(function (p) { return inScope(p, true) && state(p) === 'reg'; }).reduce(function (x, p) { return x + p.heads; }, 0) : 0; b.appendChild(document.createTextNode(t.k === 'reg' ? 'הרשמות · ' + hs + ' אנשים' : t.t));
     b.onclick = function () { S.tab = t.k; S.all = false; render(); };
@@ -354,6 +356,11 @@ function card(p) {
       save(p, { type: 'call_invite', by: by }, function () { p.invited = true; p.by = by; if (!p.caller) p.caller = by; }, false, 'נרשם כמוזמן ✓ עבר ל"תזכורת"');
     };
     a.appendChild(ib);
+  }
+  if (s === 'inv' && !p.imp) {
+    var mv = el('button', 'btn tobl', '🔔 להעביר לחשובה'); mv.type = 'button';
+    mv.onclick = function () { save(p, { type: 'call_set', field: 'imp', value: true }, function () { p.imp = true; }, false, 'הועבר ל"תזכורת חשובה"'); };
+    a.appendChild(mv);
   }
   if (!p.pot && !p.skip) {
     var pb = el('button', 'btn', '+ הוספה לרשימה'); pb.type = 'button';
