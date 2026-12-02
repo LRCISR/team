@@ -58,6 +58,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 4px;font-size:13.5px;line-height:1.25;text-align:center}
 .tab b{display:block;font-size:20px;font-weight:600}
 .tab.on{border-color:var(--gold);background:#FBF6EC;box-shadow:inset 0 0 0 1px var(--gold)}
+.tab.t-imp{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;background:#EAF1FB;border-color:#B9CDEA;color:#1F4E8C;font-weight:500;padding:8px}.tab.t-imp b{display:inline;font-size:18px;color:#1F4E8C}.tab.t-imp.on{background:#D6E4F7;border-color:#2F5FA8;box-shadow:inset 0 0 0 1px #2F5FA8}
 .tab.t-no b{color:var(--err)}.tab.t-inv b{color:var(--waitink)}.tab.t-reg b{color:var(--ok)}.tab.t-skip b{color:var(--muted)}
 .hint{font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-right:3px solid var(--gold);border-radius:8px;padding:8px 12px;margin:10px 0 0}
 .search{display:flex;gap:8px;margin-top:8px}
@@ -69,6 +70,8 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .list{display:grid;gap:10px;margin-top:6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .card.prio{border-right:3px solid var(--gold)}
+.card.imp{background:#EAF1FB;border-color:#B9CDEA;border-right:4px solid #2F5FA8}
+.impt{display:inline-block;font-size:12px;font-weight:500;color:#fff;background:#2F5FA8;border-radius:20px;padding:2px 9px;margin-top:4px}
 .row1{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .nm{font-size:17px;font-weight:500;line-height:1.3}
 .star{color:#B8892F;margin-left:4px}
@@ -205,7 +208,8 @@ var TABS = [
   { k: 'no', t: 'להזמין', h: 'עוד לא קיבלו הזמנה. מתקשרים או שולחים וואטסאפ, ואז לוחצים "שלחתי הזמנה ✓".' },
   { k: 'inv', t: 'תזכורת', h: 'קיבלו הזמנה ועוד לא נרשמו בטופס. שיחת תזכורת קצרה. כשהם נרשמים הם עוברים ל"נרשמו" לבד.' },
   { k: 'reg', t: 'נרשמו', h: 'נרשמו בטופס ההרשמה. כל כרטיס הוא הרשמה אחת, ויכול לכלול גם בן/בת זוג. אין צורך לעשות כלום.' },
-  { k: 'skip', t: 'לא רלוונטי', h: 'סומנו כלא רלוונטיים לכנס. אפשר להחזיר מכאן.' }
+  { k: 'skip', t: 'לא רלוונטי', h: 'סומנו כלא רלוונטיים לכנס. אפשר להחזיר מכאן.' },
+  { k: 'imp', t: '🔔 תזכורת חשובה', h: 'אנשים שחשוב לוודא שמגיעים. כל כרטיס מראה איפה הוא עומד: להזמין, תזכורת או נרשם.' }
 ];
 var S = { tot: null, pin: '', list: [], tab: 'no', scope: 'me', q: '', me: '', busy: {}, open: {}, all: false };
 
@@ -237,7 +241,7 @@ function inScope(p, raw) {
   if (!p.pot && !p.skip) return false;
   return S.scope === 'all' || !S.me || p.caller === S.me;
 }
-function inTab(p, k) { if (S.all) return true; return inScope(p) && state(p) === k; }
+function inTab(p, k) { if (S.all) return true; if (k === 'imp') return inScope(p) && p.imp; return inScope(p) && state(p) === k; }
 
 function render() {
   $('meName').textContent = S.me || 'צפייה';
@@ -251,7 +255,7 @@ function render() {
 
   var tb = $('tabs'); tb.textContent = '';
   TABS.forEach(function (t) {
-    var n = S.list.filter(function (p) { return inScope(p, true) && state(p) === t.k; }).length;
+    var n = S.list.filter(function (p) { return inScope(p, true) && (t.k === 'imp' ? p.imp : state(p) === t.k); }).length;
     var b = el('button', 'tab t-' + t.k + (S.tab === t.k && !S.all ? ' on' : '')); b.type = 'button';
     b.appendChild(el('b', '', n)); var hs = t.k === 'reg' ? S.list.filter(function (p) { return inScope(p, true) && state(p) === 'reg'; }).reduce(function (x, p) { return x + p.heads; }, 0) : 0; b.appendChild(document.createTextNode(t.k === 'reg' ? 'הרשמות · ' + hs + ' אנשים' : t.t));
     b.onclick = function () { S.tab = t.k; S.all = false; render(); };
@@ -274,7 +278,7 @@ function render() {
     return true;
   }).sort(function (a, b) {
     var x = ST_ORDER.indexOf(a.status), y = ST_ORDER.indexOf(b.status);
-    return (b.prio ? 1 : 0) - (a.prio ? 1 : 0) || (x < 0 ? 9 : x) - (y < 0 ? 9 : y) || a.name.localeCompare(b.name, 'he');
+    return (b.imp ? 1 : 0) - (a.imp ? 1 : 0) || (b.prio ? 1 : 0) - (a.prio ? 1 : 0) || (x < 0 ? 9 : x) - (y < 0 ? 9 : y) || a.name.localeCompare(b.name, 'he');
   });
   var L = $('list'); L.textContent = '';
   if (!rows.length) { L.appendChild(el('div', 'empty', S.tab === 'no' && !S.all ? 'אין כאן אף אחד. כל הכבוד 👌' : 'אין כאן אף אחד')); return; }
@@ -317,11 +321,12 @@ function snap(P, inv, regP, heads) {
 
 function card(p) {
   var s = state(p);
-  var c = el('div', 'card' + (p.prio ? ' prio' : '') + (S.busy[p.row] ? ' saving' : ''));
+  var c = el('div', 'card' + (p.prio ? ' prio' : '') + (p.imp ? ' imp' : '') + (S.busy[p.row] ? ' saving' : ''));
   var r1 = el('div', 'row1'); var info = el('div');
   var nm = el('div', 'nm'); if (p.prio) nm.appendChild(el('span', 'star', '★')); nm.appendChild(document.createTextNode(p.name)); info.appendChild(nm);
   var meta = [p.status, p.prio ? 'בעדיפות' : '', (S.scope === 'all' || S.all || !S.me) && p.caller ? 'מתקשר: ' + p.caller : ''].filter(Boolean).join(' · ');
   info.appendChild(el('div', 'meta', meta));
+  if (p.imp) info.appendChild(el('span', 'impt', '🔔 תזכורת חשובה'));
   r1.appendChild(info);
   var bt = s === 'reg' ? ['b-reg', 'נרשם' + (p.heads > 1 ? ' · ' + p.heads : '')] : s === 'skip' ? ['b-out', 'לא רלוונטי'] : !p.pot ? ['b-out', 'לא ברשימה'] : s === 'inv' ? ['b-inv', 'הוזמן' + (p.by ? ' ע״י ' + p.by : '')] : ['b-no', 'לא הוזמן'];
   r1.appendChild(el('span', 'badge ' + bt[0], bt[1]));
@@ -363,6 +368,10 @@ function card(p) {
         seg.appendChild(b);
       });
       r.appendChild(seg); ex.appendChild(r);
+      var ri = el('div', 'erow'); ri.appendChild(el('span', 'lbl', 'חשיבות'));
+      var ib2 = el('button', 'btn', p.imp ? '✕ הסרה מתזכורת חשובה' : '🔔 תזכורת חשובה'); ib2.type = 'button';
+      ib2.onclick = function () { var v = !p.imp; save(p, { type: 'call_set', field: 'imp', value: v }, function () { p.imp = v; }, false, v ? 'סומן כתזכורת חשובה' : 'הוסר מתזכורת חשובה'); };
+      ri.appendChild(ib2); ex.appendChild(ri);
       if (p.pot || p.skip) {
         var r2 = el('div', 'erow'); r2.appendChild(el('span', 'lbl', 'לכנס'));
         var sk = el('button', 'btn', p.skip ? '↩ החזרה לרשימה' : '✕ לא רלוונטי לכנס'); sk.type = 'button';
