@@ -212,7 +212,7 @@ var ST_ORDER = ['נקבע זום (יואב ורועי)', 'טיפול בעדיפ�
 var TABS = [
   { k: 'no', t: 'להזמין', h: 'עוד לא קיבלו הזמנה. מתקשרים או שולחים וואטסאפ, ואז לוחצים "שלחתי הזמנה ✓".' },
   { k: 'inv', t: 'תזכורת', h: 'קיבלו הזמנה ועוד לא נרשמו בטופס. שיחת תזכורת קצרה. כשהם נרשמים הם עוברים ל"נרשמו" לבד.' },
-  { k: 'imp', t: 'תזכורת חשובה', h: 'אנשים שחשוב לוודא שמגיעים. מכל כרטיס ב"תזכורת" אפשר להעביר לכאן. כל כרטיס מראה איפה הוא עומד: להזמין, הוזמן או נרשם.' },
+  { k: 'imp', t: 'תזכורת חשובה', h: 'אנשים שחשוב לוודא שמגיעים. מכל כרטיס ב"תזכורת" אפשר להעביר לכאן. מי שנרשם עובר אוטומטית ל"נרשמו".' },
   { k: 'reg', t: 'נרשמו', h: 'נרשמו בטופס ההרשמה. כל כרטיס הוא הרשמה אחת, ויכול לכלול גם בן/בת זוג. אין צורך לעשות כלום.' },
   { k: 'skip', t: 'לא רלוונטי', h: 'סומנו כלא רלוונטיים לכנס. אפשר להחזיר מכאן.' },
   { k: 'fam', t: '👪 משפחה', h: 'בני משפחה. רשומים ונספרים במגיעים, אין צורך להתקשר.' }
@@ -248,7 +248,7 @@ function inScope(p, raw) {
   if (!p.pot && !p.skip) return false;
   return S.scope === 'all' || !S.me || p.caller === S.me;
 }
-function inTab(p, k) { if (S.all) return true; if (k === 'imp') return inScope(p) && p.imp; if (k === 'fam') return p.fam; if (k === 'inv' && p.imp) return false; return inScope(p) && state(p) === k; }
+function inTab(p, k) { if (S.all) return true; if (k === 'imp') return inScope(p) && p.imp && state(p) !== 'reg'; if (k === 'fam') return p.fam; if (k === 'inv' && p.imp) return false; return inScope(p) && state(p) === k; }
 
 function render() {
   $('meName').textContent = S.me || 'צפייה';
@@ -262,7 +262,7 @@ function render() {
 
   var tb = $('tabs'); tb.textContent = '';
   TABS.forEach(function (t) {
-    var n = S.list.filter(function (p) { return inScope(p, true) && (t.k === 'imp' ? p.imp : t.k === 'fam' ? p.fam : t.k === 'inv' ? state(p) === 'inv' && !p.imp : state(p) === t.k); }).length;
+    var n = S.list.filter(function (p) { return inScope(p, true) && (t.k === 'imp' ? p.imp && state(p) !== 'reg' : t.k === 'fam' ? p.fam : t.k === 'inv' ? state(p) === 'inv' && !p.imp : state(p) === t.k); }).length;
     var b = el('button', 'tab t-' + t.k + (S.tab === t.k && !S.all ? ' on' : '')); b.type = 'button';
     b.appendChild(el('b', '', n)); var hs = t.k === 'reg' ? S.list.filter(function (p) { return inScope(p, true) && state(p) === 'reg'; }).reduce(function (x, p) { return x + p.heads; }, 0) : 0; b.appendChild(document.createTextNode(t.k === 'reg' ? 'הרשמות · ' + hs + ' אנשים' : t.t));
     b.onclick = function () { S.tab = t.k; S.all = false; render(); };
