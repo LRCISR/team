@@ -42,6 +42,14 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .fun{display:grid;gap:9px}
 .fr .ft{display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px}.fr .ft b{font-weight:600}.fr .ft small{color:var(--muted);font-size:12.5px}
 .fr .fb{height:20px;background:#F2EEE6;border-radius:6px;overflow:hidden}.fr .fb i{display:block;height:100%;border-radius:6px;transition:width .5s}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kp>div{background:#F8F5EF;border-radius:12px;padding:10px 8px;text-align:center}
+.kp b{display:block;font-size:28px;font-weight:600;line-height:1.1}.kp span{font-size:13px;color:var(--muted);line-height:1.35}.kp em{font-style:normal;font-weight:600;color:var(--ink)}
+.kp .warn{background:#FBEDEC}.kp .warn b{color:#A03A2E}
+.k3 .g b{color:#2F7A46}.k3 .y b{color:#9A7A3A}.k3 .r b{color:#B4533F}
+.stk{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#EFEAE1;margin:12px 0 6px}.stk i{display:block;height:100%}
+.who{width:100%;border-collapse:collapse;font-size:14.5px}.who th{font-weight:500;color:var(--muted);font-size:12.5px;padding:4px 6px;text-align:center}.who th:first-child{text-align:right}
+.who td{padding:7px 6px;border-top:1px solid var(--line);text-align:center}.who td:first-child{text-align:right;font-weight:500}.who td.z{color:#C8C0B2}
 .snap h3{font-size:14px;font-weight:500;color:var(--muted);margin:16px 0 8px}
 .byc{display:grid;grid-template-columns:56px 1fr 70px;gap:8px;align-items:center;margin-bottom:8px;font-size:14px}
 .byc .sb{display:flex;height:18px;border-radius:6px;overflow:hidden;background:#F2EEE6}.byc .sb i{display:block;height:100%}
@@ -167,17 +175,24 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
     <details class="snap" id="snap" open>
       <summary><h2>תמונת מצב</h2><span class="quick" id="quick"></span><span class="chev">▾</span></summary>
       <div class="snapbody">
-        <div class="snapgrid">
-          <div class="cap">
-            <svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle cx="60" cy="60" r="50" class="trk"/><circle cx="60" cy="60" r="50" class="seg1" id="ring1"/><circle cx="60" cy="60" r="50" class="seg2" id="ring2"/><circle cx="60" cy="60" r="50" class="seg2" id="ring3" style="stroke:#6B4FA0"/></svg>
-            <div class="capt"><b id="capN">–</b><span id="capOf"></span></div>
-            <div class="capl" id="capL"></div>
-          </div>
-          <div class="fun" id="fun"></div>
+        <h3>כמה מגיעים</h3>
+        <div class="kp">
+          <div><b id="kTot">–</b><span>מגיעים</span></div>
+          <div><b id="kCap">–</b><span>מקומות ביקב</span></div>
+          <div id="kOverW"><b id="kOver">–</b><span id="kOverL">מקומות פנויים</span></div>
         </div>
-        <h3>לפי מי מזמין</h3>
-        <div id="byc"></div>
-        <div class="lg"><span><i class="c-r"></i>נרשמו</span><span><i class="c-v"></i>הוזמנו, עוד לא נרשמו</span><span><i class="c-n"></i>עוד להזמין</span></div>
+        <div class="stk" id="stk"></div>
+        <div class="lg" id="stkL"></div>
+
+        <h3 id="lstH">הרשימה של יואב</h3>
+        <div class="kp k3">
+          <div class="g"><b id="lReg">–</b><span>נרשמו ✓</span></div>
+          <div class="y"><b id="lInv">–</b><span>הוזמנו, עוד לא נרשמו<br><em>לחזור אליהם</em></span></div>
+          <div class="r"><b id="lNo">–</b><span>עוד לא הוזמנו<br><em>להזמין</em></span></div>
+        </div>
+
+        <h3>מי מטפל במה</h3>
+        <table class="who"><thead><tr><th></th><th>נרשמו</th><th>לחזור אליהם</th><th>להזמין</th></tr></thead><tbody id="byc"></tbody></table>
       </div>
     </details>
 
@@ -265,7 +280,7 @@ function render() {
   TABS.forEach(function (t) {
     var n = S.list.filter(function (p) { return inScope(p, true) && (t.k === 'imp' ? p.imp && state(p) !== 'reg' : t.k === 'fam' ? p.fam : t.k === 'inv' ? state(p) === 'inv' && !p.imp : state(p) === t.k); }).length;
     var b = el('button', 'tab t-' + t.k + (S.tab === t.k && !S.all ? ' on' : '')); b.type = 'button';
-    b.appendChild(el('b', '', n)); var hs = t.k === 'reg' ? S.list.filter(function (p) { return inScope(p, true) && state(p) === 'reg'; }).reduce(function (x, p) { return x + p.heads; }, 0) : 0; b.appendChild(document.createTextNode(t.k === 'reg' ? 'הרשמות · ' + hs + ' אנשים' : t.t));
+    b.appendChild(el('b', '', n)); var hs = t.k === 'reg' ? S.list.filter(function (p) { return inScope(p, true) && state(p) === 'reg'; }).reduce(function (x, p) { return x + p.heads; }, 0) : 0; b.appendChild(document.createTextNode(t.t));
     b.onclick = function () { S.tab = t.k; S.all = false; render(); };
     tb.appendChild(b);
   });
@@ -296,35 +311,29 @@ function render() {
 function bar(w, cls) { var i = el('i', cls); i.style.width = Math.max(0, w) + '%'; return i; }
 function snap(P, inv, regP, heads) {
   var T = S.tot || { heads: heads, regs: regP.length, cap: 100 };
-  var C = 2 * Math.PI * 50, famH = T.fam || 0, inL = Math.min(regP.reduce(function (a, p) { return a + (p.fam ? 0 : p.heads); }, 0), T.heads), outL = Math.max(0, T.heads - inL - famH);
-  $('ring1').setAttribute('stroke-dasharray', (inL / T.cap * C) + ' ' + C);
-  $('ring2').setAttribute('stroke-dasharray', (outL / T.cap * C) + ' ' + C); $('ring2').setAttribute('stroke-dashoffset', -(inL / T.cap * C));
-  $('ring3').setAttribute('stroke-dasharray', (famH / T.cap * C) + ' ' + C); $('ring3').setAttribute('stroke-dashoffset', -((inL + outL) / T.cap * C));
-  $('capN').textContent = T.heads; $('capOf').textContent = 'מגיעים מתוך ' + T.cap;
-  $('quick').textContent = ''; var qb = el('b', '', T.heads + '/' + T.cap); $('quick').appendChild(qb); $('quick').appendChild(document.createTextNode(' מגיעים · ' + (P.length - inv) + ' עוד להזמין'));
-  var L = $('capL'); L.textContent = '';
-  [['#2F7A46', inL + ' מהרשימה של יואב'], ['#7FC28F', outL + ' נרשמו מחוץ לרשימה'], ['#6B4FA0', famH + ' משפחה'], ['#EFEAE1', Math.max(0, T.cap - T.heads) + ' מקומות פנויים']].forEach(function (x) {
-    var d = el('div'); var i = el('i'); i.style.background = x[0]; d.appendChild(i); d.appendChild(document.createTextNode(x[1])); L.appendChild(d);
-  });
-  var F = $('fun'); F.textContent = ''; var n = P.length || 1;
-  [['ברשימה', P.length, '', 100, '#16151E'],
-   ['קיבלו הזמנה', inv, Math.round(inv / n * 100) + '% מהרשימה', inv / n * 100, '#C9AD78'],
-   ['נרשמו מהרשימה', regP.length, (inv ? Math.round(regP.length / inv * 100) : 0) + '% מהמוזמנים · ' + heads + ' אנשים', regP.length / n * 100, '#2F7A46'],
-   ['עוד להזמין', P.length - inv, Math.round((P.length - inv) / n * 100) + '% מהרשימה', (P.length - inv) / n * 100, '#E9B4A8']
-  ].forEach(function (x) {
-    var r = el('div', 'fr'); var t = el('div', 'ft'); var a = el('span'); a.appendChild(el('b', '', x[1] + ' ')); a.appendChild(document.createTextNode(x[0])); t.appendChild(a); t.appendChild(el('small', '', x[2]));
-    var b = el('div', 'fb'); var i = bar(x[3]); i.style.background = x[4]; b.appendChild(i); r.appendChild(t); r.appendChild(b); F.appendChild(r);
-  });
+  var famH = T.fam || 0;
+  var inL = Math.min(regP.reduce(function (a, p) { return a + (p.fam ? 0 : p.heads); }, 0), T.heads);
+  var outL = Math.max(0, T.heads - inL - famH);
+  var free = T.cap - T.heads;
+  $('kTot').textContent = T.heads; $('kCap').textContent = T.cap;
+  $('kOver').textContent = Math.abs(free); $('kOverL').textContent = free < 0 ? 'מעל המקומות ⚠️' : 'מקומות פנויים';
+  $('kOverW').className = free < 0 ? 'warn' : '';
+  var tot = Math.max(T.heads, T.cap), K = $('stk'); K.textContent = '';
+  var segs = [['#2F7A46', inL, 'מהרשימה של יואב'], ['#7FC28F', outL, 'נרשמו לבד (לא מהרשימה)'], ['#6B4FA0', famH, 'משפחה']];
+  segs.forEach(function (x) { var i = el('i'); i.style.width = (x[1] / tot * 100) + '%'; i.style.background = x[0]; K.appendChild(i); });
+  var L = $('stkL'); L.textContent = '';
+  segs.forEach(function (x) { var d = el('span'); var i = el('i'); i.style.background = x[0]; d.appendChild(i); d.appendChild(el('b', '', x[1] + ' ')); d.appendChild(document.createTextNode(x[2])); L.appendChild(d); });
+  var invOnly = inv - regP.length, no = P.length - inv;
+  $('lstH').textContent = 'הרשימה של יואב · ' + P.length + ' אנשים';
+  $('lReg').textContent = regP.length; $('lInv').textContent = Math.max(0, invOnly); $('lNo').textContent = no;
+  $('quick').textContent = ''; $('quick').appendChild(el('b', '', T.heads + '/' + T.cap)); $('quick').appendChild(document.createTextNode(' מגיעים · ' + Math.max(0, invOnly) + ' לחזור · ' + no + ' להזמין'));
   var B = $('byc'); B.textContent = '';
-  var mx = Math.max.apply(null, PEOPLE.map(function (p) { return P.filter(function (x) { return x.caller === p; }).length; }).concat([1]));
-  PEOPLE.concat(['']).forEach(function (p) {
-    var M = P.filter(function (x) { return (x.caller || '') === p; }); if (!M.length) return;
-    var rg = M.filter(function (x) { return x.heads > 0; }).length, iv = M.filter(function (x) { return x.invited && !(x.heads > 0); }).length, no = M.length - rg - iv;
-    var row = el('div', 'byc'); row.appendChild(el('span', '', p || 'לא שובץ'));
-    var sb = el('div', 'sb'); sb.style.width = (M.length / mx * 100) + '%';
-    sb.appendChild(bar(rg / M.length * 100, 'c-r')); sb.appendChild(bar(iv / M.length * 100, 'c-v')); sb.appendChild(bar(no / M.length * 100, 'c-n'));
-    var w = el('div'); w.appendChild(sb); row.appendChild(w); row.appendChild(el('small', '', no + ' להזמין'));
-    row.title = rg + ' נרשמו · ' + iv + ' הוזמנו · ' + no + ' להזמין'; B.appendChild(row);
+  PEOPLE.concat(['']).forEach(function (pp) {
+    var M = P.filter(function (x) { return (x.caller || '') === pp; }); if (!M.length) return;
+    var rg = M.filter(function (x) { return x.heads > 0; }).length, iv = M.filter(function (x) { return x.invited && !(x.heads > 0); }).length, n0 = M.length - rg - iv;
+    var tr = el('tr'); tr.appendChild(el('td', '', pp || 'לא שובץ'));
+    [rg, iv, n0].forEach(function (v) { tr.appendChild(el('td', v ? '' : 'z', String(v))); });
+    B.appendChild(tr);
   });
 }
 
