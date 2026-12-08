@@ -26,6 +26,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:36px;line-height:1.2;margi
 .box{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 34px rgba(22,21,30,.10);margin-top:-56px;position:relative;padding:28px 24px 24px}
 .q{padding:18px 0;border-top:1px solid #EEE8DD}
 .q:first-of-type{border-top:0;padding-top:4px}
+.qh{font-size:14px;color:var(--muted);margin:-4px 0 10px 0;padding-right:36px;line-height:1.5}
 .ql{display:flex;gap:10px;font-weight:500;font-size:17.5px;margin-bottom:10px}
 .ql .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--night);color:var(--gold);font-family:var(--serif);font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
@@ -72,35 +73,33 @@ footer{color:#8F889C;font-size:12.5px;text-align:center;padding:26px 20px 34px;m
 <main class="wrap">
   <div class="box">
     <form id="f" novalidate>
+      <div class="sec" style="margin-top:4px"><b>חמש שאלות קצרות</b>, כדי שנדע שזה מתאים לכם ונגיע לזום מוכנים 📝 כדאי לענות יחד, כי זו תוכנית של המשפחה.</div>
+      <div class="q" data-q="home" style="border-top:0">
+        <div class="ql"><span class="n">1</span>יש לכם דירה בישראל?</div>
+        <div class="opts"><label class="opt"><input type="radio" name="home" value="יש"><span>יש</span></label><label class="opt"><input type="radio" name="home" value="אין"><span>אין</span></label></div>
+      </div>
+      <div class="q" data-q="save">
+        <div class="ql"><span class="n">2</span>אתם חוסכים מעל 3,000 ₪ בחודש?</div>
+        <div class="opts"><label class="opt"><input type="radio" name="save" value="כן"><span>כן</span></label><label class="opt"><input type="radio" name="save" value="לא"><span>לא</span></label></div>
+      </div>
+      <div class="q" data-q="cap">
+        <div class="ql"><span class="n">3</span>יש לכם הון עצמי של מעל 700,000 ₪?</div>
+        <div class="qh">כולל תיק מסחר, קרן השתלמות, גמל להשקעה, קרן כספית, עו״ש ו/או פוליסת חיסכון</div>
+        <div class="opts"><label class="opt"><input type="radio" name="cap" value="כן"><span>כן</span></label><label class="opt"><input type="radio" name="cap" value="לא"><span>לא</span></label></div>
+      </div>
+      <div class="q" data-q="seen">
+        <div class="ql"><span class="n">4</span>האם אי פעם הסתכלו עליכם ככה?</div>
+        <div class="opts"><label class="opt"><input type="radio" name="seen" value="כן"><span>כן</span></label><label class="opt"><input type="radio" name="seen" value="לא"><span>לא</span></label></div>
+      </div>
+      <div class="q" data-q="ready">
+        <div class="ql"><span class="n">5</span>אתם מוכנים להתמסר לתהליך כדי להגיע ליעד?</div>
+        <div class="opts"><label class="opt"><input type="radio" name="ready" value="כן"><span>כן</span></label><label class="opt"><input type="radio" name="ready" value="לא"><span>לא</span></label></div>
+      </div>
+      <div class="sec"><b>כמעט סיימנו</b>, לאן לחזור אליכם?</div>
       <div class="fields" style="padding-bottom:6px">
         <div data-q="name"><label for="name">שם מלא</label><input id="name" name="name" type="text" autocomplete="name"></div>
         <div data-q="phone"><label for="phone">טלפון</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" dir="ltr" style="text-align:right"></div>
         <div data-q="email"><label for="email">מייל</label><input id="email" name="email" type="email" autocomplete="email" dir="ltr" style="text-align:right"></div>
-      </div>
-      <div class="q" data-q="cap" style="border-top:0;padding-top:12px">
-        <div class="ql">מה ההון העצמי שפנוי להשקעות?</div>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="cap" value="עד 700,000 ₪"><span>עד 700,000 ₪</span></label>
-          <label class="opt"><input type="radio" name="cap" value="700,000 ₪ עד מיליון"><span>700,000 ₪ עד מיליון</span></label>
-          <label class="opt"><input type="radio" name="cap" value="מעל מיליון ₪"><span>מעל מיליון ₪</span></label>
-        </div>
-      </div>
-      <div class="sec"><b>עוד ארבע שאלות קצרות</b>, כדי שנדע שזה מתאים לכם ונגיע לזום מוכנים 📝 כדאי לענות יחד, כי זו תוכנית של המשפחה.</div>
-      <div class="q" data-q="home">
-        <div class="ql"><span class="n">1</span>יש לכם דירה בישראל?</div>
-        <div class="opts"><label class="opt"><input type="radio" name="home" value="כן"><span>כן</span></label><label class="opt"><input type="radio" name="home" value="לא"><span>לא</span></label></div>
-      </div>
-      <div class="q" data-q="save">
-        <div class="ql"><span class="n">2</span>אתם חוסכים מעל 4,000 ₪ בחודש?</div>
-        <div class="opts"><label class="opt"><input type="radio" name="save" value="כן"><span>כן</span></label><label class="opt"><input type="radio" name="save" value="לא"><span>לא</span></label></div>
-      </div>
-      <div class="q" data-q="goal">
-        <div class="ql"><span class="n">3</span>לאן אתם רוצים להגיע, ומתי?</div>
-        <textarea name="goal" rows="2" maxlength="500" placeholder="למשל, דירה לכל ילד בעוד 15 שנה, או לעבוד פחות מגיל 55"></textarea>
-      </div>
-      <div class="q" data-q="both">
-        <div class="ql"><span class="n">4</span>שניכם תוכלו להיות בזום?</div>
-        <div class="opts"><label class="opt"><input type="radio" name="both" value="כן, שנינו"><span>כן, שנינו</span></label><label class="opt"><input type="radio" name="both" value="רק אחד מאיתנו"><span>רק אחד מאיתנו</span></label></div>
       </div>
       <label class="consent" data-q="consent"><input type="checkbox" name="consent"><span>אני מאשר/ת לקבל מ-LRC הודעות בוואטסאפ, במייל ובטלפון, לפי <a href="#pv" id="pvLink">מדיניות הפרטיות</a></span></label>
       <details class="privacy" id="pv"><summary>מדיניות הפרטיות בקצרה</summary>
@@ -141,9 +140,9 @@ var COMMUNITY = 'https://pod.link/1795302568';
   f.addEventListener('input', function (e) { var q = e.target.closest('[data-q]'); if (q) q.classList.remove('bad'); });
   f.onsubmit = function (e) {
     e.preventDefault(); err.hidden = true;
-    var d = { type: 'apply', home: val('home'), save: val('save'), cap: val('cap'), goal: val('goal'), both: val('both'), name: val('name'), phone: val('phone').replace(/\D/g, '').replace(/^972/, '0'), email: val('email'), consent: val('consent') === true, src: location.search.replace(/^\?/, '').slice(0, 120) || document.referrer.slice(0, 120) };
+    var d = { type: 'apply', v: 2, home: val('home'), save: val('save'), cap: val('cap'), seen: val('seen'), ready: val('ready'), name: val('name'), phone: val('phone').replace(/\D/g, '').replace(/^972/, '0'), email: val('email'), consent: val('consent') === true, src: location.search.replace(/^\?/, '').slice(0, 120) || document.referrer.slice(0, 120) };
     var bad = [];
-    if (!d.home) bad.push('home'); if (!d.save) bad.push('save'); if (!d.cap) bad.push('cap'); if (!d.both) bad.push('both');
+    ['home', 'save', 'cap', 'seen', 'ready'].forEach(function (k) { if (!d[k]) bad.push(k); });
     if (d.name.length < 2) bad.push('name'); if (!/^05\d{8}$/.test(d.phone)) bad.push('phone'); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) bad.push('email'); if (!d.consent) bad.push('consent');
     document.querySelectorAll('[data-q]').forEach(function (q) { q.classList.toggle('bad', bad.indexOf(q.getAttribute('data-q')) > -1); });
     if (bad.length) {
