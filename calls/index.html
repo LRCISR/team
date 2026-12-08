@@ -74,6 +74,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .card.prio{border-right:3px solid var(--gold)}
 .card.fam{background:#F1ECF8;border-color:#CFC2E6;border-right:4px solid #6B4FA0}
 .famt{display:inline-block;font-size:12px;font-weight:500;color:#fff;background:#6B4FA0;border-radius:20px;padding:2px 9px;margin-top:4px;margin-left:4px}
+.btn.cxl{background:#FBEDEC;border-color:#E9C3BF;color:#A03A2E}.cxbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;padding:10px;border:1px dashed #E9C3BF;border-radius:10px;background:#FFF8F7;font-size:14px}.cxbox b{width:100%;font-weight:600;color:#A03A2E}
 .btn.tobl{background:#EAF1FB;border-color:#B9CDEA;color:#1F4E8C}
 .card.imp{background:#EAF1FB;border-color:#B9CDEA;border-right:4px solid #2F5FA8}
 .impt{display:inline-block;font-size:12px;font-weight:500;color:#fff;background:#2F5FA8;border-radius:20px;padding:2px 9px;margin-top:4px}
@@ -342,6 +343,23 @@ function card(p) {
   c.appendChild(r1);
   if (p.note) c.appendChild(el('div', 'notev', '📝 ' + p.note));
 
+  if (s === 'reg') {
+    var cx = el('div', 'acts');
+    var cb = el('button', 'btn cxl', S.cx === p.row ? 'סגירה' : '✕ לא מגיע'); cb.type = 'button';
+    cb.onclick = function () { S.cx = S.cx === p.row ? null : p.row; render(); };
+    if (p.row < 0) { cx.appendChild(cb); c.appendChild(cx); }
+    if (S.cx === p.row) {
+      var bx = el('div', 'cxbox'); bx.appendChild(el('b', '', p.heads > 1 ? 'כמה לא מגיעים? (נרשמו ' + p.heads + ')' : 'לבטל את ההגעה של ' + p.name + '?'));
+      var opts = []; for (var k = 1; k < p.heads; k++) opts.push(k); opts.push(p.heads);
+      opts.forEach(function (k) {
+        var ob = el('button', 'btn cxl', k === p.heads ? (p.heads > 1 ? 'כולם (' + k + ')' : 'כן, לא מגיע') : k + ' לא ' + (k === 1 ? 'מגיע' : 'מגיעים')); ob.type = 'button';
+        ob.onclick = function () { S.cx = null; save(p, { type: 'call_cancel', n: k, by: S.me || '' }, function () { p.heads -= k; }, false, k === p.heads ? 'ההגעה בוטלה' : 'עודכן: ' + (p.heads - k) + ' מגיעים'); };
+        bx.appendChild(ob);
+      });
+      c.appendChild(bx);
+    }
+    if (p.row < 0) return c;
+  }
   if (p.row < 0) return c;
   var a = el('div', 'acts');
   if (digits(p.phone)) {
@@ -367,6 +385,7 @@ function card(p) {
     pb.onclick = function () { save(p, { type: 'call_set', field: 'pot', value: true }, function () { p.pot = true; }); };
     a.appendChild(pb);
   }
+  if (s === 'reg') a.appendChild(cb);
   var mb = el('button', 'btn ghost', S.open[p.row] ? 'סגירה ▴' : 'עוד ▾'); mb.type = 'button';
   mb.onclick = function () { if (S.open[p.row]) delete S.open[p.row]; else S.open[p.row] = 1; render(); };
   a.appendChild(mb);
