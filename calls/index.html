@@ -46,6 +46,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .kp>div{background:#F8F5EF;border-radius:12px;padding:10px 8px;text-align:center}
 .kp b{display:block;font-size:28px;font-weight:600;line-height:1.1}.kp span{font-size:13px;color:var(--muted);line-height:1.35}.kp em{font-style:normal;font-weight:600;color:var(--ink)}
 .kp .warn{background:#FBEDEC}.kp .warn b{color:#A03A2E}
+.k2{grid-template-columns:repeat(2,1fr)}.k2 .y b{color:#9A7A3A}.k2 .r b{color:#B4533F}.cxn{font-size:13px;color:var(--muted);margin:8px 2px 0}
 .k3 .g b{color:#2F7A46}.k3 .y b{color:#9A7A3A}.k3 .r b{color:#B4533F}
 .stk{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#EFEAE1;margin:12px 0 6px}.stk i{display:block;height:100%}
 .who{width:100%;border-collapse:collapse;font-size:14.5px}.who th{font-weight:500;color:var(--muted);font-size:12.5px;padding:4px 6px;text-align:center}.who th:first-child{text-align:right}
@@ -184,15 +185,19 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
         <div class="stk" id="stk"></div>
         <div class="lg" id="stkL"></div>
 
-        <h3 id="lstH">הרשימה של יואב</h3>
+        <h3>ההרשמות (בלי משפחה)</h3>
         <div class="kp k3">
-          <div class="g"><b id="lReg">–</b><span>נרשמו ✓</span></div>
-          <div class="y"><b id="lInv">–</b><span>הוזמנו, עוד לא נרשמו<br><em>לחזור אליהם</em></span></div>
+          <div class="g"><b id="rRegs">–</b><span>טפסי הרשמה</span></div>
+          <div><b id="rCpl">–</b><span>זוגות</span></div>
+          <div><b id="rSgl">–</b><span>מגיעים לבד</span></div>
+        </div>
+        <p class="cxn" id="rCx" hidden></p>
+
+        <h3>מה עוד פתוח</h3>
+        <div class="kp k2">
+          <div class="y"><b id="lInv">–</b><span>הוזמנו ועוד לא נרשמו<br><em>לחזור אליהם</em></span></div>
           <div class="r"><b id="lNo">–</b><span>עוד לא הוזמנו<br><em>להזמין</em></span></div>
         </div>
-
-        <h3>מי מטפל במה</h3>
-        <table class="who"><thead><tr><th></th><th>נרשמו</th><th>לחזור אליהם</th><th>להזמין</th></tr></thead><tbody id="byc"></tbody></table>
       </div>
     </details>
 
@@ -319,22 +324,17 @@ function snap(P, inv, regP, heads) {
   $('kOver').textContent = Math.abs(free); $('kOverL').textContent = free < 0 ? 'מעל המקומות ⚠️' : 'מקומות פנויים';
   $('kOverW').className = free < 0 ? 'warn' : '';
   var tot = Math.max(T.heads, T.cap), K = $('stk'); K.textContent = '';
-  var segs = [['#2F7A46', inL, 'מהרשימה של יואב'], ['#7FC28F', outL, 'נרשמו לבד (לא מהרשימה)'], ['#6B4FA0', famH, 'משפחה']];
+  var cH = T.cHeads != null ? T.cHeads : Math.max(0, T.heads - famH);
+  var segs = [['#2F7A46', cH, 'לקוחות'], ['#6B4FA0', famH, 'משפחה']];
   segs.forEach(function (x) { var i = el('i'); i.style.width = (x[1] / tot * 100) + '%'; i.style.background = x[0]; K.appendChild(i); });
   var L = $('stkL'); L.textContent = '';
   segs.forEach(function (x) { var d = el('span'); var i = el('i'); i.style.background = x[0]; d.appendChild(i); d.appendChild(el('b', '', x[1] + ' ')); d.appendChild(document.createTextNode(x[2])); L.appendChild(d); });
-  var invOnly = inv - regP.length, no = P.length - inv;
-  $('lstH').textContent = 'הרשימה של יואב · ' + P.length + ' אנשים';
-  $('lReg').textContent = regP.length; $('lInv').textContent = Math.max(0, invOnly); $('lNo').textContent = no;
-  $('quick').textContent = ''; $('quick').appendChild(el('b', '', T.heads + '/' + T.cap)); $('quick').appendChild(document.createTextNode(' מגיעים · ' + Math.max(0, invOnly) + ' לחזור · ' + no + ' להזמין'));
-  var B = $('byc'); B.textContent = '';
-  PEOPLE.concat(['']).forEach(function (pp) {
-    var M = P.filter(function (x) { return (x.caller || '') === pp; }); if (!M.length) return;
-    var rg = M.filter(function (x) { return x.heads > 0; }).length, iv = M.filter(function (x) { return x.invited && !(x.heads > 0); }).length, n0 = M.length - rg - iv;
-    var tr = el('tr'); tr.appendChild(el('td', '', pp || 'לא שובץ'));
-    [rg, iv, n0].forEach(function (v) { tr.appendChild(el('td', v ? '' : 'z', String(v))); });
-    B.appendChild(tr);
-  });
+  var cR = T.cRegs != null ? T.cRegs : regP.filter(function (p) { return !p.fam; }).length, cp = T.couples != null ? T.couples : 0;
+  $('rRegs').textContent = cR; $('rCpl').textContent = cp; $('rSgl').textContent = Math.max(0, cR - cp);
+  if (T.cancelled) { $('rCx').hidden = false; $('rCx').textContent = T.cancelled + ' הרשמות בוטלו (לא נספרות)'; } else $('rCx').hidden = true;
+  var invOnly = Math.max(0, inv - regP.length), no = P.length - inv;
+  $('lInv').textContent = invOnly; $('lNo').textContent = no;
+  $('quick').textContent = ''; $('quick').appendChild(el('b', '', T.heads + '/' + T.cap)); $('quick').appendChild(document.createTextNode(' מגיעים · ' + invOnly + ' לחזור · ' + no + ' להזמין'));
 }
 
 function card(p) {
