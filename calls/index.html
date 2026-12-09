@@ -46,6 +46,8 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .kp>div{background:#F8F5EF;border-radius:12px;padding:10px 8px;text-align:center}
 .kp b{display:block;font-size:28px;font-weight:600;line-height:1.1}.kp span{font-size:13px;color:var(--muted);line-height:1.35}.kp em{font-style:normal;font-weight:600;color:var(--ink)}
 .kp .warn{background:#FBEDEC}.kp .warn b{color:#A03A2E}
+.k4{grid-template-columns:repeat(4,1fr)}.kp .upd{background:#E7F3EA;box-shadow:0 0 0 1.5px #2F7A46 inset}.kp .upd b{color:#2F7A46}.kp i{font-style:normal;font-size:12px;color:var(--muted)}
+@media(max-width:560px){.k4{grid-template-columns:repeat(2,1fr)}}
 .k2{grid-template-columns:repeat(2,1fr)}.k2 .y b{color:#9A7A3A}.k2 .r b{color:#B4533F}.cxn{font-size:13px;color:var(--muted);margin:8px 2px 0}
 .ab i{font-style:normal;font-size:12px;color:var(--muted)}
 .ab{cursor:pointer;transition:box-shadow .2s}.ab.on{box-shadow:0 0 0 2px var(--ink) inset}
@@ -184,8 +186,9 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
       <summary><h2>תמונת מצב</h2><span class="quick" id="quick"></span><span class="chev">▾</span></summary>
       <div class="snapbody">
         <h3>כמה מגיעים</h3>
-        <div class="kp">
-          <div><b id="kTot">–</b><span>מגיעים</span></div>
+        <div class="kp k4">
+          <div><b id="kTot">–</b><span>נרשמו</span></div>
+          <div class="upd"><b id="kUpd">–</b><span>מגיעים מעודכן<br><i id="kUpdL"></i></span></div>
           <div><b id="kCap">–</b><span>מקומות ביקב</span></div>
           <div id="kOverW"><b id="kOver">–</b><span id="kOverL">מקומות פנויים</span></div>
         </div>
@@ -335,7 +338,9 @@ function snap(P, inv, regP, heads) {
   var famH = T.fam || 0;
   var inL = Math.min(regP.reduce(function (a, p) { return a + (p.fam ? 0 : p.heads); }, 0), T.heads);
   var outL = Math.max(0, T.heads - inL - famH);
-  var free = T.cap - T.heads;
+  var upd = T.heads - (T.rNoH || 0);
+  var free = T.cap - upd;
+  $('kUpd').textContent = upd; $('kUpdL').textContent = T.rNoH ? 'אחרי ' + T.rNoH + ' שביטלו' : 'אין ביטולים';
   $('kTot').textContent = T.heads; $('kCap').textContent = T.cap;
   $('kOver').textContent = Math.abs(free); $('kOverL').textContent = free < 0 ? 'מעל המקומות ⚠️' : 'מקומות פנויים';
   $('kOverW').className = free < 0 ? 'warn' : '';
@@ -367,7 +372,7 @@ function snap(P, inv, regP, heads) {
   }
   var invOnly = Math.max(0, inv - regP.length), no = P.length - inv;
   $('lInv').textContent = invOnly; $('lNo').textContent = no;
-  $('quick').textContent = ''; $('quick').appendChild(el('b', '', T.heads + '/' + T.cap)); $('quick').appendChild(document.createTextNode(' מגיעים · ' + invOnly + ' לחזור · ' + no + ' להזמין'));
+  $('quick').textContent = ''; $('quick').appendChild(el('b', '', (T.heads - (T.rNoH || 0)) + '/' + T.cap)); $('quick').appendChild(document.createTextNode(' מגיעים · ' + invOnly + ' לחזור · ' + no + ' להזמין'));
 }
 
 function card(p) {
