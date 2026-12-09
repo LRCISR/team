@@ -47,6 +47,10 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .kp b{display:block;font-size:28px;font-weight:600;line-height:1.1}.kp span{font-size:13px;color:var(--muted);line-height:1.35}.kp em{font-style:normal;font-weight:600;color:var(--ink)}
 .kp .warn{background:#FBEDEC}.kp .warn b{color:#A03A2E}
 .k2{grid-template-columns:repeat(2,1fr)}.k2 .y b{color:#9A7A3A}.k2 .r b{color:#B4533F}.cxn{font-size:13px;color:var(--muted);margin:8px 2px 0}
+.ab{cursor:pointer;transition:box-shadow .2s}.ab.on{box-shadow:0 0 0 2px var(--ink) inset}
+.alist{margin-top:10px;border:1px solid var(--line);border-radius:12px;max-height:320px;overflow:auto}
+.alist div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--line);font-size:14.5px}.alist div:first-child{border-top:0}
+.alist small{color:var(--muted);white-space:nowrap}.alist a{color:#2F7A46;text-decoration:none;font-weight:500;white-space:nowrap}
 .k3 .r2 b{color:#B4533F}
 .k3 .g b{color:#2F7A46}.k3 .y b{color:#9A7A3A}.k3 .r b{color:#B4533F}
 .stk{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#EFEAE1;margin:12px 0 6px}.stk i{display:block;height:100%}
@@ -197,10 +201,11 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 
         <h3>אישור הגעה (בלי משפחה)</h3>
         <div class="kp k3">
-          <div class="g"><b id="aYes">–</b><span>אישרו הגעה</span></div>
-          <div class="r2"><b id="aNo">–</b><span>הודיעו שלא מגיעים</span></div>
-          <div><b id="aNone">–</b><span>טרם אישרו</span></div>
+          <div class="g ab" data-a="y"><b id="aYes">–</b><span>אישרו הגעה ▾</span></div>
+          <div class="r2 ab" data-a="n"><b id="aNo">–</b><span>הודיעו שלא מגיעים ▾</span></div>
+          <div class="ab" data-a="w"><b id="aNone">–</b><span>טרם אישרו ▾</span></div>
         </div>
+        <div class="alist" id="alist" hidden></div>
 
         <h3>מה עוד פתוח</h3>
         <div class="kp k2">
@@ -265,7 +270,7 @@ function load(silent) {
   return api({ type: 'call_list' }).then(function (r) {
     if (r.status === 'pin') { logout(); return; }
     if (r.status !== 'ok') throw new Error('x');
-    S.list = r.list; S.tot = r.totals || S.tot; render();
+    S.list = r.list; S.tot = r.totals || S.tot; if (r.rsvpList) S.rl = r.rsvpList; render();
     $('foot').textContent = 'עודכן ' + new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) + ' · מתעדכן לבד כל דקה';
   }).catch(function () { if (!silent) toast('אין חיבור כרגע, מנסה שוב…'); });
 }
@@ -323,6 +328,7 @@ function render() {
 }
 
 function bar(w, cls) { var i = el('i', cls); i.style.width = Math.max(0, w) + '%'; return i; }
+document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.ab'); if (!b) return; S.al = S.al === b.dataset.a ? null : b.dataset.a; render(); });
 function snap(P, inv, regP, heads) {
   var T = S.tot || { heads: heads, regs: regP.length, cap: 100 };
   var famH = T.fam || 0;
@@ -342,6 +348,18 @@ function snap(P, inv, regP, heads) {
   $('rRegs').textContent = cR; $('rCpl').textContent = cp; $('rSgl').textContent = Math.max(0, cR - cp);
   if (T.cancelled) { $('rCx').hidden = false; $('rCx').textContent = T.cancelled + ' הרשמות בוטלו (לא נספרות)'; } else $('rCx').hidden = true;
   $('aYes').textContent = T.rYes != null ? T.rYes : '–'; $('aNo').textContent = T.rNo != null ? T.rNo : '–'; $('aNone').textContent = T.rNone != null ? T.rNone : '–';
+  [].forEach.call(document.querySelectorAll('.ab'), function (b) { b.classList.toggle('on', S.al === b.dataset.a); });
+  var AL = $('alist'); AL.textContent = ''; AL.hidden = !S.al;
+  if (S.al) {
+    var want = { y: ['yes', 'cal'], n: ['no'], w: [''] }[S.al];
+    var rows = (S.rl || []).filter(function (x) { return want.indexOf(x.s) > -1; }).sort(function (a, b) { return a.n.localeCompare(b.n, 'he'); });
+    if (!rows.length) AL.appendChild(el('div', '', 'אין אף אחד ברשימה הזו'));
+    rows.forEach(function (x) {
+      var d = el('div'); var l = el('span'); l.appendChild(document.createTextNode(x.n + ' ')); l.appendChild(el('small', '', (x.h > 1 ? x.h + ' אנשים' : 'אדם 1') + (x.s === 'cal' ? ' · אישר בזימון' : x.s === 'yes' ? ' · אישר במייל' : ''))); d.appendChild(l);
+      if (x.p && S.al === 'w') { var a = el('a', '', 'וואטסאפ'); a.href = 'https://wa.me/972' + x.p.replace(/^0/, ''); a.target = '_blank'; a.rel = 'noopener'; a.onclick = function (e) { e.stopPropagation(); }; d.appendChild(a); }
+      AL.appendChild(d);
+    });
+  }
   var invOnly = Math.max(0, inv - regP.length), no = P.length - inv;
   $('lInv').textContent = invOnly; $('lNo').textContent = no;
   $('quick').textContent = ''; $('quick').appendChild(el('b', '', T.heads + '/' + T.cap)); $('quick').appendChild(document.createTextNode(' מגיעים · ' + invOnly + ' לחזור · ' + no + ' להזמין'));
@@ -452,7 +470,7 @@ function save(p, body, optimistic, quiet, msg) {
     if (r.status === 'pin') { logout(); return; }
     if (r.status === 'stale') { toast('הרשימה השתנתה, מרענן…'); return load(true); }
     if (r.status !== 'ok') throw new Error('x');
-    S.list = r.list; S.tot = r.totals || S.tot; render();
+    S.list = r.list; S.tot = r.totals || S.tot; if (r.rsvpList) S.rl = r.rsvpList; render();
     if (!quiet) toast(msg || 'נשמר ✓');
   }).catch(function () { delete S.busy[p.row]; toast('לא נשמר, נסה/י שוב'); load(true); });
 }
@@ -480,7 +498,7 @@ $('addForm').onsubmit = function (e) {
     $('aSave').disabled = false; $('aSave').textContent = 'הוספה';
     if (r.status === 'dup') { err.textContent = 'כבר קיים ברשימה: ' + r.name; err.hidden = false; return; }
     if (r.status !== 'ok') throw new Error('x');
-    S.list = r.list; S.tot = r.totals || S.tot; $('addView').hidden = true;
+    S.list = r.list; S.tot = r.totals || S.tot; if (r.rsvpList) S.rl = r.rsvpList; $('addView').hidden = true;
     S.all = false; S.q = ''; $('q').value = ''; S.tab = $('aInv').checked ? 'inv' : 'no'; if (S.me && A.caller !== S.me) S.scope = 'all';
     render(); toast(name + ' נוסף לרשימה ✓');
   }).catch(function () { $('aSave').disabled = false; $('aSave').textContent = 'הוספה'; err.textContent = 'לא נשמר, נסה/י שוב'; err.hidden = false; });
@@ -490,7 +508,7 @@ $('pinForm').onsubmit = function (e) {
   e.preventDefault(); S.pin = $('pin').value.trim(); $('pinErr').hidden = true;
   api({ type: 'call_list' }).then(function (r) {
     if (r.status !== 'ok') { $('pinErr').hidden = false; return; }
-    ls('lrc_calls_pin', S.pin); S.tot = r.totals; start(r.list);
+    ls('lrc_calls_pin', S.pin); S.tot = r.totals; if (r.rsvpList) S.rl = r.rsvpList; start(r.list);
   }).catch(function () { $('pinErr').textContent = 'אין חיבור, נסה/י שוב'; $('pinErr').hidden = false; });
 };
 
