@@ -31,6 +31,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:36px;line-height:1.2;margi
 .ql .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--night);color:var(--gold);font-family:var(--serif);font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opt{position:relative}
+.opts.o3{grid-template-columns:repeat(3,1fr)}
 .opt input{position:absolute;opacity:0;pointer-events:none}
 .opt span{display:inline-block;border:1.5px solid var(--line);border-radius:12px;padding:10px 18px;font-size:16px;cursor:pointer;background:#fff;transition:all .12s}
 .opt span:hover{border-color:var(--gold)}
@@ -76,7 +77,8 @@ footer{color:#8F889C;font-size:12.5px;text-align:center;padding:26px 20px 34px;m
       <div class="sec" style="margin-top:4px"><b>חמש שאלות קצרות</b>, כדי שנדע שזה מתאים לכם ונגיע לזום מוכנים 📝 כדאי לענות יחד, כי זו תוכנית של המשפחה.</div>
       <div class="q" data-q="home" style="border-top:0">
         <div class="ql"><span class="n">1</span>יש לכם דירה בישראל?</div>
-        <div class="opts"><label class="opt"><input type="radio" name="home" value="יש"><span>יש</span></label><label class="opt"><input type="radio" name="home" value="אין"><span>אין</span></label></div>
+        <div class="qh">אפשר לסמן שתי תשובות</div>
+        <div class="opts o3"><label class="opt"><input type="checkbox" name="homeX" value="למגורים"><span>למגורים</span></label><label class="opt"><input type="checkbox" name="homeX" value="להשקעה"><span>להשקעה</span></label><label class="opt"><input type="checkbox" name="homeX" value="אין כרגע"><span>אין כרגע</span></label></div>
       </div>
       <div class="q" data-q="save">
         <div class="ql"><span class="n">2</span>אתם חוסכים מעל 3,000 ₪ בחודש?</div>
@@ -136,11 +138,15 @@ var COMMUNITY = 'https://pod.link/1795302568';
   if (/^https?:/.test(COMMUNITY)) comm.href = COMMUNITY; else comm.hidden = true;
   document.getElementById('pvLink').onclick = function (e) { e.preventDefault(); var d = document.getElementById('pv'); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
   function val(n) { var e = f.elements[n]; if (!e) return ''; if (e.length && e[0] && e[0].type === 'radio') { for (var i = 0; i < e.length; i++) if (e[i].checked) return e[i].value; return ''; } return e.type === 'checkbox' ? e.checked : String(e.value || '').trim(); }
+  function homeVal() { return [].filter.call(f.querySelectorAll('input[name=homeX]'), function (x) { return x.checked; }).map(function (x) { return x.value; }).join(', '); }
+  f.addEventListener('change', function (e) {
+    if (e.target.name === 'homeX' && e.target.checked) { [].forEach.call(f.querySelectorAll('input[name=homeX]'), function (x) { if (x !== e.target && ((e.target.value === 'אין כרגע') !== (x.value === 'אין כרגע'))) x.checked = false; }); }
+  });
   f.addEventListener('change', function (e) { var q = e.target.closest('[data-q]'); if (q) q.classList.remove('bad'); });
   f.addEventListener('input', function (e) { var q = e.target.closest('[data-q]'); if (q) q.classList.remove('bad'); });
   f.onsubmit = function (e) {
     e.preventDefault(); err.hidden = true;
-    var d = { type: 'apply', v: 2, home: val('home'), save: val('save'), cap: val('cap'), seen: val('seen'), ready: val('ready'), name: val('name'), phone: val('phone').replace(/\D/g, '').replace(/^972/, '0'), email: val('email'), consent: val('consent') === true, src: location.search.replace(/^\?/, '').slice(0, 120) || document.referrer.slice(0, 120) };
+    var d = { type: 'apply', v: 3, home: homeVal(), save: val('save'), cap: val('cap'), seen: val('seen'), ready: val('ready'), name: val('name'), phone: val('phone').replace(/\D/g, '').replace(/^972/, '0'), email: val('email'), consent: val('consent') === true, src: location.search.replace(/^\?/, '').slice(0, 120) || document.referrer.slice(0, 120) };
     var bad = [];
     ['home', 'save', 'cap', 'seen', 'ready'].forEach(function (k) { if (!d[k]) bad.push(k); });
     if (d.name.length < 2) bad.push('name'); if (!/^05\d{8}$/.test(d.phone)) bad.push('phone'); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) bad.push('email'); if (!d.consent) bad.push('consent');
