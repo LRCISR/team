@@ -47,6 +47,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .kp b{display:block;font-size:28px;font-weight:600;line-height:1.1}.kp span{font-size:13px;color:var(--muted);line-height:1.35}.kp em{font-style:normal;font-weight:600;color:var(--ink)}
 .kp .warn{background:#FBEDEC}.kp .warn b{color:#A03A2E}
 .k2{grid-template-columns:repeat(2,1fr)}.k2 .y b{color:#9A7A3A}.k2 .r b{color:#B4533F}.cxn{font-size:13px;color:var(--muted);margin:8px 2px 0}
+.k3 .r2 b{color:#B4533F}
 .k3 .g b{color:#2F7A46}.k3 .y b{color:#9A7A3A}.k3 .r b{color:#B4533F}
 .stk{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#EFEAE1;margin:12px 0 6px}.stk i{display:block;height:100%}
 .who{width:100%;border-collapse:collapse;font-size:14.5px}.who th{font-weight:500;color:var(--muted);font-size:12.5px;padding:4px 6px;text-align:center}.who th:first-child{text-align:right}
@@ -86,6 +87,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .btn.cxl{background:#FBEDEC;border-color:#E9C3BF;color:#A03A2E}.cxbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;padding:10px;border:1px dashed #E9C3BF;border-radius:10px;background:#FFF8F7;font-size:14px}.cxbox b{width:100%;font-weight:600;color:#A03A2E}
 .btn.tobl{background:#EAF1FB;border-color:#B9CDEA;color:#1F4E8C}
 .card.imp{background:#EAF1FB;border-color:#B9CDEA;border-right:4px solid #2F5FA8}
+.rsv{display:inline-block;font-size:12px;font-weight:500;border-radius:20px;padding:2px 9px;margin-top:4px;margin-left:4px}.rsv.y{background:#DDF1E3;color:#2F7A46}.rsv.n{background:#FBEDEC;color:#A03A2E}.rsv.w{background:#F3EFE6;color:#8A7A55}
 .impt{display:inline-block;font-size:12px;font-weight:500;color:#fff;background:#2F5FA8;border-radius:20px;padding:2px 9px;margin-top:4px}
 .row1{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .nm{font-size:17px;font-weight:500;line-height:1.3}
@@ -192,6 +194,13 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
           <div><b id="rSgl">–</b><span>מגיעים לבד</span></div>
         </div>
         <p class="cxn" id="rCx" hidden></p>
+
+        <h3>אישור הגעה (בלי משפחה)</h3>
+        <div class="kp k3">
+          <div class="g"><b id="aYes">–</b><span>אישרו הגעה</span></div>
+          <div class="r2"><b id="aNo">–</b><span>הודיעו שלא מגיעים</span></div>
+          <div><b id="aNone">–</b><span>טרם אישרו</span></div>
+        </div>
 
         <h3>מה עוד פתוח</h3>
         <div class="kp k2">
@@ -332,6 +341,7 @@ function snap(P, inv, regP, heads) {
   var cR = T.cRegs != null ? T.cRegs : regP.filter(function (p) { return !p.fam; }).length, cp = T.couples != null ? T.couples : 0;
   $('rRegs').textContent = cR; $('rCpl').textContent = cp; $('rSgl').textContent = Math.max(0, cR - cp);
   if (T.cancelled) { $('rCx').hidden = false; $('rCx').textContent = T.cancelled + ' הרשמות בוטלו (לא נספרות)'; } else $('rCx').hidden = true;
+  $('aYes').textContent = T.rYes != null ? T.rYes : '–'; $('aNo').textContent = T.rNo != null ? T.rNo : '–'; $('aNone').textContent = T.rNone != null ? T.rNone : '–';
   var invOnly = Math.max(0, inv - regP.length), no = P.length - inv;
   $('lInv').textContent = invOnly; $('lNo').textContent = no;
   $('quick').textContent = ''; $('quick').appendChild(el('b', '', T.heads + '/' + T.cap)); $('quick').appendChild(document.createTextNode(' מגיעים · ' + invOnly + ' לחזור · ' + no + ' להזמין'));
@@ -346,6 +356,7 @@ function card(p) {
   info.appendChild(el('div', 'meta', meta));
   if (p.fam) info.appendChild(el('span', 'famt', '👪 משפחה'));
   if (p.imp) info.appendChild(el('span', 'impt', '🔔 תזכורת חשובה'));
+  if (p.heads > 0) info.appendChild(p.rsvp === 'yes' ? el('span', 'rsv y', '✓ אישר הגעה במייל') : p.rsvp === 'cal' ? el('span', 'rsv y', '✓ אישר בזימון') : p.rsvp === 'no' ? el('span', 'rsv n', '✗ ביטל במייל') : el('span', 'rsv w', '⏳ טרם אישר הגעה'));
   r1.appendChild(info);
   var bt = s === 'reg' ? ['b-reg', 'נרשם' + (p.heads > 1 ? ' · ' + p.heads : '')] : s === 'skip' ? ['b-out', 'לא רלוונטי'] : !p.pot ? ['b-out', 'לא ברשימה'] : s === 'inv' ? ['b-inv', 'הוזמן' + (p.by ? ' ע״י ' + p.by : '')] : ['b-no', 'לא הוזמן'];
   r1.appendChild(el('span', 'badge ' + bt[0], bt[1]));
