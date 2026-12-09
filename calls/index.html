@@ -47,6 +47,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .kp b{display:block;font-size:28px;font-weight:600;line-height:1.1}.kp span{font-size:13px;color:var(--muted);line-height:1.35}.kp em{font-style:normal;font-weight:600;color:var(--ink)}
 .kp .warn{background:#FBEDEC}.kp .warn b{color:#A03A2E}
 .k2{grid-template-columns:repeat(2,1fr)}.k2 .y b{color:#9A7A3A}.k2 .r b{color:#B4533F}.cxn{font-size:13px;color:var(--muted);margin:8px 2px 0}
+.ab i{font-style:normal;font-size:12px;color:var(--muted)}
 .ab{cursor:pointer;transition:box-shadow .2s}.ab.on{box-shadow:0 0 0 2px var(--ink) inset}
 .alist{margin-top:10px;border:1px solid var(--line);border-radius:12px;max-height:320px;overflow:auto}
 .alist div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--line);font-size:14.5px}.alist div:first-child{border-top:0}
@@ -201,9 +202,9 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 
         <h3>אישור הגעה (בלי משפחה)</h3>
         <div class="kp k3">
-          <div class="g ab" data-a="y"><b id="aYes">–</b><span>אישרו הגעה ▾</span></div>
-          <div class="r2 ab" data-a="n"><b id="aNo">–</b><span>הודיעו שלא מגיעים ▾</span></div>
-          <div class="ab" data-a="w"><b id="aNone">–</b><span>טרם אישרו ▾</span></div>
+          <div class="g ab" data-a="y"><b id="aYes">–</b><span>אנשים אישרו הגעה<br><i id="aYesR"></i> ▾</span></div>
+          <div class="r2 ab" data-a="n"><b id="aNo">–</b><span>אנשים לא מגיעים<br><i id="aNoR"></i> ▾</span></div>
+          <div class="ab" data-a="w"><b id="aNone">–</b><span>אנשים טרם אישרו<br><i id="aNoneR"></i> ▾</span></div>
         </div>
         <div class="alist" id="alist" hidden></div>
 
@@ -347,7 +348,11 @@ function snap(P, inv, regP, heads) {
   var cR = T.cRegs != null ? T.cRegs : regP.filter(function (p) { return !p.fam; }).length, cp = T.couples != null ? T.couples : 0;
   $('rRegs').textContent = cR; $('rCpl').textContent = cp; $('rSgl').textContent = Math.max(0, cR - cp);
   if (T.cancelled) { $('rCx').hidden = false; $('rCx').textContent = T.cancelled + ' הרשמות בוטלו (לא נספרות)'; } else $('rCx').hidden = true;
-  $('aYes').textContent = T.rYes != null ? T.rYes : '–'; $('aNo').textContent = T.rNo != null ? T.rNo : '–'; $('aNone').textContent = T.rNone != null ? T.rNone : '–';
+  [['aYes', 'rYes'], ['aNo', 'rNo'], ['aNone', 'rNone']].forEach(function (k) {
+    var h = T[k[1] + 'H'], r = T[k[1]];
+    $(k[0]).textContent = h != null ? h : (r != null ? r : '–');
+    $(k[0] + 'R').textContent = r != null ? '(' + r + ' הרשמות)' : '';
+  });
   [].forEach.call(document.querySelectorAll('.ab'), function (b) { b.classList.toggle('on', S.al === b.dataset.a); });
   var AL = $('alist'); AL.textContent = ''; AL.hidden = !S.al;
   if (S.al) {
