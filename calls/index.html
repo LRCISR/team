@@ -46,6 +46,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .kp>div{background:#F8F5EF;border-radius:12px;padding:10px 8px;text-align:center}
 .kp b{display:block;font-size:28px;font-weight:600;line-height:1.1}.kp span{font-size:13px;color:var(--muted);line-height:1.35}.kp em{font-style:normal;font-weight:600;color:var(--ink)}
 .kp .warn{background:#FBEDEC}.kp .warn b{color:#A03A2E}
+.cert{margin-top:12px;background:#F8F5EF;border-radius:12px;padding:12px 14px}.cert .ct{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.cert b{font-size:16px;font-weight:500}.cert b span{font-size:22px;color:#2F7A46;margin-right:4px}.cert small{font-size:13px;color:var(--muted)}.cert .cb{height:10px;border-radius:6px;background:#E6DFD1;margin-top:8px;overflow:hidden}.cert .cb i{display:block;height:100%;background:linear-gradient(90deg,#7FC28F,#2F7A46);border-radius:6px;transition:width .6s}
 .k4{grid-template-columns:repeat(4,1fr)}.kp .upd{background:#E7F3EA;box-shadow:0 0 0 1.5px #2F7A46 inset}.kp .upd b{color:#2F7A46}.kp i{font-style:normal;font-size:12px;color:var(--muted)}
 @media(max-width:560px){.k4{grid-template-columns:repeat(2,1fr)}}
 .k2{grid-template-columns:repeat(2,1fr)}.k2 .y b{color:#9A7A3A}.k2 .r b{color:#B4533F}.cxn{font-size:13px;color:var(--muted);margin:8px 2px 0}
@@ -192,6 +193,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
           <div><b id="kCap">–</b><span>מקומות ביקב</span></div>
           <div id="kOverW"><b id="kOver">–</b><span id="kOverL">מקומות פנויים</span></div>
         </div>
+        <div class="cert"><div class="ct"><b>ודאות הגעה <span id="cPct">–</span></b><small id="cTxt"></small></div><div class="cb"><i id="cBar"></i></div></div>
         <div class="stk" id="stk"></div>
         <div class="lg" id="stkL"></div>
 
@@ -340,6 +342,9 @@ function snap(P, inv, regP, heads) {
   var outL = Math.max(0, T.heads - inL - famH);
   var upd = T.heads - (T.rNoH || 0);
   var free = T.cap - upd;
+  var sure = (T.rYesH || 0) + famH, pct = upd > 0 ? Math.round(sure / upd * 100) : 0;
+  $('cPct').textContent = pct + '%'; $('cBar').style.width = Math.min(100, pct) + '%';
+  $('cTxt').textContent = sure + ' מתוך ' + upd + ' אישרו הגעה (' + (T.rYesH || 0) + ' לקוחות + ' + famH + ' משפחה)';
   $('kUpd').textContent = upd; $('kUpdL').textContent = T.rNoH ? 'אחרי ' + T.rNoH + ' שביטלו' : 'אין ביטולים';
   $('kTot').textContent = T.heads; $('kCap').textContent = T.cap;
   $('kOver').textContent = Math.abs(free); $('kOverL').textContent = free < 0 ? 'מעל המקומות ⚠️' : 'מקומות פנויים';
