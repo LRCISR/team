@@ -23,6 +23,14 @@ html,body{height:100%;background:#0E0D14;overflow:hidden;font-family:var(--sans)
 .kick{position:absolute;top:44px;width:100%;text-align:center;font-size:15px;letter-spacing:.18em;color:var(--gold)}
 h1{position:absolute;top:66px;width:100%;text-align:center;font-family:var(--serif);font-size:56px;font-weight:500}
 h1 .g{color:var(--gold2)} h1 .r{color:var(--red2)}
+h1{z-index:30;transition:transform 1s ease,opacity 1s ease}
+h1 .q{position:relative;display:inline-block}
+#q1 .q:after{content:"";position:absolute;right:-12px;top:54%;height:5px;width:0;background:var(--red);border-radius:3px;box-shadow:0 0 12px rgba(224,138,118,.6);transition:width .9s ease}
+#q1.struck .q:after{width:calc(100% + 24px)}
+#q1.up{transform:translateY(-26px) scale(.62);opacity:.8}
+#q2{opacity:0;transform:translateY(24px);font-size:66px;font-weight:700;transition:opacity 1s ease 1.3s,transform 1s ease 1.3s}
+#q2.on{opacity:1;transform:translateY(22px)}
+.kick{transition:opacity .6s}.kick.off{opacity:0}
 .sub{position:absolute;top:140px;width:100%;text-align:center;font-size:20px;color:var(--soft)}
 #post{position:absolute;left:794px;top:262px;width:12px;height:500px;background:linear-gradient(90deg,#9C8355,#E3CFA2,#9C8355);border-radius:6px}
 #base{position:absolute;left:670px;top:752px;width:260px;height:20px;background:linear-gradient(#E3CFA2,#9C8355);border-radius:12px 12px 4px 4px}
@@ -50,16 +58,16 @@ h1 .g{color:var(--gold2)} h1 .r{color:var(--red2)}
 .wt .w s{font-size:18px;color:var(--muted)}
 .wt small{font-size:16px;color:var(--soft);margin-top:6px;transition:opacity .6s}
 .wt.tiny small{opacity:0}
-#close{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(70% 70% at 50% 50%,rgba(22,21,30,.9),rgba(14,13,20,.97));backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .9s}
+#close{position:absolute;inset:0;padding-top:110px;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(60% 60% at 50% 55%,rgba(16,15,22,.96),rgba(10,9,14,.99));backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .9s}
 #close.on{opacity:1}
 #close .l{display:block;opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
 #close.on .l{opacity:1;transform:none}
 #close .l1{font-family:var(--serif);font-size:40px;color:var(--soft);transition-delay:.4s}
 #close .l1 s{text-decoration-color:var(--red);text-decoration-thickness:3px}
 #close .l2{font-family:var(--serif);font-size:62px;margin-top:34px;transition-delay:1.9s}
-#close .l3{font-family:var(--serif);font-size:128px;font-weight:700;color:var(--gold2);line-height:1.1;margin-top:6px;transition-delay:3.1s;text-shadow:0 0 0 rgba(227,207,162,0)}
-#close.on .l3{animation:glow 3s ease-in-out 4s infinite}
-@keyframes glow{0%,100%{text-shadow:0 0 0 rgba(227,207,162,0)}50%{text-shadow:0 0 42px rgba(227,207,162,.45)}}
+#close .l3{font-family:var(--serif);font-size:150px;font-weight:700;color:var(--gold2);line-height:1.1;margin-top:6px;transition-delay:3.1s;text-shadow:0 0 0 rgba(227,207,162,0)}
+#close.on .l3{text-shadow:0 0 30px rgba(227,207,162,.35);animation:glow 3s ease-in-out 4s infinite}
+@keyframes glow{0%,100%{text-shadow:0 0 24px rgba(227,207,162,.3)}50%{text-shadow:0 0 60px rgba(227,207,162,.6)}}
 #close .rule{width:0;height:1px;background:var(--gold);margin-top:40px;transition:width 1.2s ease 4s}
 #close.on .rule{width:260px}
 #note{position:absolute;top:34px;right:48px;font-size:13px;color:var(--muted)}
@@ -73,7 +81,8 @@ h1 .g{color:var(--gold2)} h1 .r{color:var(--red2)}
 <body>
 <div class="stage" id="st">
  <div class="kick">LRC · תוכנית כלכלית ליעד שלכם</div>
- <h1>כמה עולה <span class="g">תוכנית</span>, וכמה עולה <span class="r">בלי</span>?</h1>
+ <h1 id="q1"><span class="q">כמה עולה <span class="g">תוכנית</span>, וכמה עולה <span class="r">בלי</span>?</span></h1>
+ <h1 id="q2"><span class="q">כמה תעלה <span class="g">הטעות הבאה</span> שלכם?</span></h1>
  <div class="sub">הטעויות של יואב, לפני שהייתה לו תוכנית</div>
 
  <div id="base"></div><div id="post"></div>
@@ -102,7 +111,7 @@ h1 .g{color:var(--gold2)} h1 .r{color:var(--red2)}
 <script>
 const st=document.getElementById('st');
 const fit=()=>{const s=Math.min(innerWidth/1600,innerHeight/900);st.style.transform='translate(-50%,-50%) scale('+s+')'};addEventListener('resize',fit);fit();
-const M=[...document.querySelectorAll('#mS .ms')],PRICE=document.getElementById('price'),G=M.length,N=G+3;let k=0;
+const M=[...document.querySelectorAll('#mS .ms')],PRICE=document.getElementById('price'),G=M.length,N=G+4;let k=0;
 const CX=800,CY=262,HALF=440;
 function place(){
  const price=k>=1,m=Math.max(0,Math.min(G,k-1)),tiny=k>=G+2,close=k>=G+3;
@@ -114,6 +123,10 @@ function place(){
  M.forEach((e,i)=>e.classList.toggle('on',i<m));
  document.getElementById('tot').classList.toggle('on',m===G);
  document.getElementById('close').classList.toggle('on',close);
+ const strike=k>=G+4;const q1=document.getElementById('q1');q1.classList.toggle('struck',strike);
+ clearTimeout(window._qt);if(strike){window._qt=setTimeout(()=>q1.classList.add('up'),1000)}else q1.classList.remove('up');
+ document.getElementById('q2').classList.toggle('on',strike);
+ document.querySelector('.kick').classList.toggle('off',strike);
 }
 function go(d){k=Math.max(0,Math.min(N,k+d));place()}
 addEventListener('keydown',e=>{if(['ArrowLeft','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();go(1)}if(['ArrowRight','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();go(-1)}});
