@@ -20,16 +20,22 @@
 html,body{height:100%;background:#0E0D14;overflow:hidden;font-family:var(--sans);color:#fff}
 .stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:radial-gradient(90% 110% at 50% 30%,#1F1D2B 0%,#16151E 65%);overflow:hidden;cursor:pointer;user-select:none}
 .stage:before{content:"";position:absolute;inset:22px;border:1px solid rgba(201,173,120,.18);border-radius:6px;pointer-events:none}
-.kick{position:absolute;top:44px;width:100%;text-align:center;font-size:15px;letter-spacing:.18em;color:var(--gold)}
+.kick{position:absolute;top:22px;width:100%;text-align:center;font-size:15px;letter-spacing:.18em;color:var(--gold)}
 h1{position:absolute;top:66px;width:100%;text-align:center;font-family:var(--serif);font-size:56px;font-weight:500}
 h1 .g{color:var(--gold2)} h1 .r{color:var(--red2)}
 h1{z-index:30;transition:transform 1s ease,opacity 1s ease}
 h1 .q{position:relative;display:inline-block}
+#q1 .l1{font-size:52px;font-weight:700}
+#q1 .l2{font-size:40px;color:#E6E1EC}
+#q1{top:56px;line-height:1.25;transform-origin:50% 0}
+#q1 .l1,#q1 .l2{opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s}
+#q1.s1 .l1,#q1.s2 .l2{opacity:1;transform:none}
 #q1 .q:after{content:"";position:absolute;right:-12px;top:54%;height:5px;width:0;background:var(--red);border-radius:3px;box-shadow:0 0 12px rgba(224,138,118,.6);transition:width .9s ease}
 #q1.struck .q:after{width:calc(100% + 24px)}
-#q1.up{transform:translateY(-26px) scale(.62);opacity:.8}
+#q1.struck .l2:after{transition-delay:.35s}
+#q1.up{transform:translateY(-34px) scale(.55);opacity:.8}
 #q2{opacity:0;transform:translateY(24px);font-size:66px;font-weight:700;transition:opacity 1s ease 1.3s,transform 1s ease 1.3s}
-#q2.on{opacity:1;transform:translateY(22px)}
+#q2.on{opacity:1;transform:translateY(42px)}
 .kick,.sub{transition:opacity .6s}.kick.off,.sub.off{opacity:0}
 .sub{position:absolute;top:140px;width:100%;text-align:center;font-size:20px;color:var(--soft)}
 #post{position:absolute;left:794px;top:262px;width:12px;height:500px;background:linear-gradient(90deg,#9C8355,#E3CFA2,#9C8355);border-radius:6px}
@@ -93,9 +99,8 @@ body.emb.fin #beam,body.emb.fin #post,body.emb.fin #base,body.emb.fin #pivot,bod
 <body>
 <div class="stage" id="st">
  <div class="kick">LRC · תוכנית כלכלית ליעד שלכם</div>
- <h1 id="q1"><span class="q">כמה עולה <span class="g">תוכנית</span>, וכמה עולה <span class="r">בלי</span>?</span></h1>
+ <h1 id="q1"><span class="q l1">המחיר שאני שילמתי על <span class="r">הטעויות שלי</span>,</span><br><span class="q l2">כשלא הייתה לי <span class="g">תוכנית כלכלית ברורה</span></span></h1>
  <h1 id="q2"><span class="q">כמה תעלה <span class="g">הטעות הבאה</span> שלכם?</span></h1>
- <div class="sub">המחיר שאני שילמתי על הטעויות שלי, כשלא הייתה לי תוכנית כלכלית ברורה</div>
 
  <div id="base"></div><div id="post"></div>
  <div id="beam"></div><div id="pivot"></div>
@@ -123,27 +128,36 @@ body.emb.fin #beam,body.emb.fin #post,body.emb.fin #base,body.emb.fin #pivot,bod
 <script>
 const st=document.getElementById('st');
 const fit=()=>{const s=Math.min(innerWidth/1600,innerHeight/900);st.style.transform='translate(-50%,-50%) scale('+s+')'};addEventListener('resize',fit);fit();
-const M=[...document.querySelectorAll('#mS .ms')],PRICE=document.getElementById('price'),G=M.length;let N=G+3;let k=0;
+const M=[...document.querySelectorAll('#mS .ms')],PRICE=document.getElementById('price'),G=M.length;let N=4;let k=0;
 const CX=800,CY=262,HALF=440;
-function place(){
- const m=Math.max(0,Math.min(G,k)),price=k>=G+1,tiny=false,close=k>=G+3;
- const ang=(price?-4:0)+m*3.8;
+let mShown=0,TM=[];
+function beam(){
+ const price=k>=2;const ang=(price?-4:0)+mShown*3.8;
  document.getElementById('beam').style.transform=`rotate(${ang}deg)`;
  const r=ang*Math.PI/180,set=(id,s)=>{const h=document.getElementById(id);h.style.left=(CX+s*HALF*Math.cos(r))+'px';h.style.top=(CY+s*HALF*Math.sin(r))+'px'};
  set('hR',1);set('hL',-1);
- PRICE.classList.toggle('on',price);PRICE.classList.toggle('tiny',tiny);
- M.forEach((e,i)=>e.classList.toggle('on',i<m));
- document.getElementById('tot').classList.toggle('on',m===G);
+ M.forEach((e,i)=>e.classList.toggle('on',i<mShown));
+ document.getElementById('tot').classList.toggle('on',mShown===G);
+}
+function place(){
+ TM.forEach(clearTimeout);TM=[];
+ const want=k>=1?G:0;
+ if(want<mShown||k>=2){mShown=want;}
+ else{for(let i=mShown;i<want;i++)TM.push(setTimeout(()=>{mShown=i+1;beam()},900+(i-mShown)*650));}
+ beam();
+ const price=k>=2,close=k>=4,strike=k>=3;
+ PRICE.classList.toggle('on',price);
+ const q1=document.getElementById('q1');q1.classList.toggle('s1',k>=1);q1.classList.toggle('s2',k>=2);
  document.getElementById('close').classList.toggle('on',close);document.body.classList.toggle('fin',close);
- const strike=k>=G+2;const q1=document.getElementById('q1');q1.classList.toggle('struck',strike);
- clearTimeout(window._qt);if(strike){window._qt=setTimeout(()=>q1.classList.add('up'),1000)}else q1.classList.remove('up');
+ q1.classList.toggle('struck',strike);
+ clearTimeout(window._qt);if(strike){window._qt=setTimeout(()=>q1.classList.add('up'),1100)}else q1.classList.remove('up');
  document.getElementById('q2').classList.toggle('on',strike);
- document.querySelector('.kick').classList.toggle('off',strike);document.querySelector('.sub').classList.toggle('off',strike);
+ document.querySelector('.kick').classList.toggle('off',strike);
 }
 function go(d){const n=Math.max(0,Math.min(N,k+d));if(n===k)return false;k=n;place();return true}
-window.SK={next:()=>go(1),prev:()=>go(-1),reset:()=>{k=0;place()}};
+window.SK={next:()=>go(1),prev:()=>go(-1),reset:()=>{k=0;mShown=0;place()},k:()=>k};
 const PJ=window.parent!==window&&window.parent.J2?window.parent.J2:null;
-if(PJ){document.body.classList.add('emb');N=G+1;}
+if(PJ){document.body.classList.add('emb');N=2;}
 const F=d=>PJ?(d>0?PJ.next():PJ.prev()):go(d);
 addEventListener('keydown',e=>{if(['ArrowLeft','PageDown',' ','ArrowDown','Enter'].includes(e.key)){e.preventDefault();F(1)}else if(['ArrowRight','PageUp','ArrowUp','Backspace'].includes(e.key)){e.preventDefault();F(-1)}});
 st.addEventListener('click',()=>F(1));
