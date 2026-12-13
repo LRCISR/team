@@ -93,6 +93,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .card.fam{background:#F1ECF8;border-color:#CFC2E6;border-right:4px solid #6B4FA0}
 .famt{display:inline-block;font-size:12px;font-weight:500;color:#fff;background:#6B4FA0;border-radius:20px;padding:2px 9px;margin-top:4px;margin-left:4px}
 .rsv.ph{background:#E7F0FB;color:#1F4F8F;margin-inline-start:4px}
+.alact{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.btn.okph.sm{padding:5px 10px;font-size:13px;min-height:0;white-space:nowrap}
 .btn.okph{background:#EAF6EE;border-color:#B9DEC5;color:#1E7A43;font-weight:600}.phbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;padding:10px;border:1px dashed #B9DEC5;border-radius:10px;background:#F6FBF7;font-size:14px}.phbox b{width:100%;font-weight:600;color:#1E7A43}.phw{color:#A03A2E}
 .btn.cxl{background:#FBEDEC;border-color:#E9C3BF;color:#A03A2E}.cxbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;padding:10px;border:1px dashed #E9C3BF;border-radius:10px;background:#FFF8F7;font-size:14px}.cxbox b{width:100%;font-weight:600;color:#A03A2E}
 .btn.tobl{background:#EAF1FB;border-color:#B9CDEA;color:#1F4E8C}
@@ -375,7 +376,18 @@ function snap(P, inv, regP, heads) {
     if (!rows.length) AL.appendChild(el('div', '', 'אין אף אחד ברשימה הזו'));
     rows.forEach(function (x) {
       var d = el('div'); var l = el('span'); l.appendChild(document.createTextNode(x.n + ' ')); l.appendChild(el('small', '', (x.h > 1 ? x.h + ' אנשים' : 'אדם 1') + (x.s === 'cal' ? ' · אישר בזימון' : x.s === 'yes' ? ' · אישר במייל' : ''))); d.appendChild(l);
-      if (x.p && S.al === 'w') { var a = el('a', '', 'וואטסאפ'); a.href = 'https://wa.me/972' + x.p.replace(/^0/, ''); a.target = '_blank'; a.rel = 'noopener'; a.onclick = function (e) { e.stopPropagation(); }; d.appendChild(a); }
+      var ac = el('span', 'alact');
+      if (x.p && S.al === 'w') { var a = el('a', '', 'וואטסאפ'); a.href = 'https://wa.me/972' + x.p.replace(/^0/, ''); a.target = '_blank'; a.rel = 'noopener'; a.onclick = function (e) { e.stopPropagation(); }; ac.appendChild(a); }
+      if (x.v) ac.appendChild(el('span', 'rsv ph', '📞 אומת · ' + x.v));
+      else if (x.r) {
+        var cb2 = el('button', 'btn okph sm', S.busy[-x.r] ? 'שומר…' : '📞 אישר טלפונית'); cb2.type = 'button';
+        cb2.onclick = function (e) {
+          e.stopPropagation(); var who = S.me || '';
+          save({ row: -x.r, name: x.n }, { type: 'call_confirm', by: who }, function () { x.v = 'עכשיו' + (who ? ' · ' + who : ''); if (x.s !== 'cal') x.s = 'yes'; }, false, '📞 ' + x.n + ' אומת טלפונית');
+        };
+        ac.appendChild(cb2);
+      }
+      d.appendChild(ac);
       AL.appendChild(d);
     });
   }
