@@ -92,6 +92,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .card.prio{border-right:3px solid var(--gold)}
 .card.fam{background:#F1ECF8;border-color:#CFC2E6;border-right:4px solid #6B4FA0}
 .famt{display:inline-block;font-size:12px;font-weight:500;color:#fff;background:#6B4FA0;border-radius:20px;padding:2px 9px;margin-top:4px;margin-left:4px}
+.btn.okph{background:#EAF6EE;border-color:#B9DEC5;color:#1E7A43;font-weight:600}.phbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;padding:10px;border:1px dashed #B9DEC5;border-radius:10px;background:#F6FBF7;font-size:14px}.phbox b{width:100%;font-weight:600;color:#1E7A43}.phw{color:#A03A2E}
 .btn.cxl{background:#FBEDEC;border-color:#E9C3BF;color:#A03A2E}.cxbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;padding:10px;border:1px dashed #E9C3BF;border-radius:10px;background:#FFF8F7;font-size:14px}.cxbox b{width:100%;font-weight:600;color:#A03A2E}
 .btn.tobl{background:#EAF1FB;border-color:#B9CDEA;color:#1F4E8C}
 .card.imp{background:#EAF1FB;border-color:#B9CDEA;border-right:4px solid #2F5FA8}
@@ -389,7 +390,7 @@ function card(p) {
   info.appendChild(el('div', 'meta', meta));
   if (p.fam) info.appendChild(el('span', 'famt', '👪 משפחה'));
   if (p.imp) info.appendChild(el('span', 'impt', '🔔 תזכורת חשובה'));
-  if (p.heads > 0) info.appendChild(p.rsvp === 'yes' ? el('span', 'rsv y', '✓ אישר הגעה במייל') : p.rsvp === 'cal' ? el('span', 'rsv y', '✓ אישר בזימון') : p.rsvp === 'no' ? el('span', 'rsv n', '✗ ביטל במייל') : el('span', 'rsv w', '⏳ טרם אישר הגעה'));
+  if (p.heads > 0) info.appendChild(p.rsvp === 'yes' ? el('span', 'rsv y', '✓ אישר הגעה') : p.rsvp === 'cal' ? el('span', 'rsv y', '✓ אישר בזימון') : p.rsvp === 'no' ? el('span', 'rsv n', '✗ ביטל במייל') : el('span', 'rsv w', '⏳ טרם אישר הגעה'));
   r1.appendChild(info);
   var bt = s === 'reg' ? ['b-reg', 'נרשם' + (p.heads > 1 ? ' · ' + p.heads : '')] : s === 'skip' ? ['b-out', 'לא רלוונטי'] : !p.pot ? ['b-out', 'לא ברשימה'] : s === 'inv' ? ['b-inv', 'הוזמן' + (p.by ? ' ע״י ' + p.by : '')] : ['b-no', 'לא הוזמן'];
   r1.appendChild(el('span', 'badge ' + bt[0], bt[1]));
@@ -419,6 +420,11 @@ function card(p) {
     var t = el('a', 'btn', '📞 חיוג'); t.href = 'tel:' + digits(p.phone); a.appendChild(t);
     var w = el('a', 'btn wa', 'וואטסאפ'); w.href = waLink(p.phone); w.target = '_blank'; w.rel = 'noopener'; a.appendChild(w);
   } else a.appendChild(el('span', 'nophone', 'אין טלפון בתוכי'));
+  if (s !== 'reg' && digits(p.phone)) {
+    var pc = el('button', 'btn okph', S.ph === p.row ? 'סגירה' : '✓ אישר בטלפון'); pc.type = 'button';
+    pc.onclick = function () { S.ph = S.ph === p.row ? null : p.row; render(); };
+    a.appendChild(pc);
+  }
   if (s === 'no' && p.pot) {
     var ib = el('button', 'btn main', 'שלחתי הזמנה ✓'); ib.type = 'button';
     ib.onclick = function () {
@@ -472,6 +478,17 @@ function card(p) {
     var meta2 = [p.phone, p.src, p.owner ? 'שיוך בתוכי: ' + p.owner : '', p.id ? 'ליד ' + p.id : ''].filter(Boolean).join(' · ');
     ex.appendChild(el('div', 'meta', meta2));
     c.appendChild(ex);
+  }
+  if (S.ph === p.row && s !== 'reg') {
+    var px = el('div', 'phbox'); px.appendChild(el('b', '', 'כמה אנשים מגיעים? (' + p.name + ')'));
+    var who = S.me || p.caller;
+    if (!who) px.appendChild(el('span', 'phw', 'בחר/י קודם למעלה מי את/ה'));
+    else [1, 2, 3, 4].forEach(function (k) {
+      var ob = el('button', 'btn okph', k === 1 ? 'מגיע לבד' : k + ' מגיעים'); ob.type = 'button';
+      ob.onclick = function () { S.ph = null; save(p, { type: 'call_phone', n: k, by: who }, function () { p.heads = k; p.rsvp = 'yes'; }, false, '✓ נרשם כמגיע (' + k + ')'); };
+      px.appendChild(ob);
+    });
+    c.appendChild(px);
   }
   return c;
 }
