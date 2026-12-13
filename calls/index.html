@@ -93,6 +93,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .card.fam{background:#F1ECF8;border-color:#CFC2E6;border-right:4px solid #6B4FA0}
 .famt{display:inline-block;font-size:12px;font-weight:500;color:#fff;background:#6B4FA0;border-radius:20px;padding:2px 9px;margin-top:4px;margin-left:4px}
 .rsv.ph{background:#E7F0FB;color:#1F4F8F;margin-inline-start:4px}
+.pvb b{color:#1F4F8F!important}
 .alact{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.btn.okph.sm{padding:5px 10px;font-size:13px;min-height:0;white-space:nowrap}
 .btn.okph{background:#EAF6EE;border-color:#B9DEC5;color:#1E7A43;font-weight:600}.phbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;padding:10px;border:1px dashed #B9DEC5;border-radius:10px;background:#F6FBF7;font-size:14px}.phbox b{width:100%;font-weight:600;color:#1E7A43}.phw{color:#A03A2E}
 .btn.cxl{background:#FBEDEC;border-color:#E9C3BF;color:#A03A2E}.cxbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;padding:10px;border:1px dashed #E9C3BF;border-radius:10px;background:#FFF8F7;font-size:14px}.cxbox b{width:100%;font-weight:600;color:#A03A2E}
@@ -213,6 +214,11 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
           <div class="g ab" data-a="y"><b id="aYes">–</b><span>אנשים אישרו הגעה<br><i id="aYesR"></i> ▾</span></div>
           <div class="r2 ab" data-a="n"><b id="aNo">–</b><span>אנשים לא מגיעים<br><i id="aNoR"></i> ▾</span></div>
           <div class="ab" data-a="w"><b id="aNone">–</b><span>אנשים טרם אישרו<br><i id="aNoneR"></i> ▾</span></div>
+        </div>
+        <h3>אימות טלפוני (בלי משפחה, בלי מבטלים)</h3>
+        <div class="kp k2">
+          <div class="g ab pvb" data-a="pv"><b id="pVer">–</b><span>📞 אנשים אומתו טלפונית<br><i id="pVerR"></i> ▾</span></div>
+          <div class="ab" data-a="pn"><b id="pNot">–</b><span>אנשים טרם אומתו<br><i id="pNotR"></i> ▾</span></div>
         </div>
         <div class="alist" id="alist" hidden></div>
 
@@ -368,16 +374,21 @@ function snap(P, inv, regP, heads) {
     $(k[0]).textContent = h != null ? h : (r != null ? r : '–');
     $(k[0] + 'R').textContent = r != null ? '(' + r + ' הרשמות)' : '';
   });
+  var rlBase = (S.rl || []).filter(function (x) { return x.s !== 'no'; });
+  var sumH = function (a) { return a.reduce(function (t, x) { return t + (x.h || 0); }, 0); };
+  var pv = rlBase.filter(function (x) { return x.v; }), pn = rlBase.filter(function (x) { return !x.v; });
+  $('pVer').textContent = sumH(pv); $('pVerR').textContent = '(' + pv.length + ' הרשמות)';
+  $('pNot').textContent = sumH(pn); $('pNotR').textContent = '(' + pn.length + ' הרשמות)';
   [].forEach.call(document.querySelectorAll('.ab'), function (b) { b.classList.toggle('on', S.al === b.dataset.a); });
   var AL = $('alist'); AL.textContent = ''; AL.hidden = !S.al;
   if (S.al) {
     var want = { y: ['yes', 'cal'], n: ['no'], w: [''] }[S.al];
-    var rows = (S.rl || []).filter(function (x) { return want.indexOf(x.s) > -1; }).sort(function (a, b) { return a.n.localeCompare(b.n, 'he'); });
+    var rows = (S.rl || []).filter(function (x) { return S.al === 'pv' ? x.v && x.s !== 'no' : S.al === 'pn' ? !x.v && x.s !== 'no' : want.indexOf(x.s) > -1; }).sort(function (a, b) { return a.n.localeCompare(b.n, 'he'); });
     if (!rows.length) AL.appendChild(el('div', '', 'אין אף אחד ברשימה הזו'));
     rows.forEach(function (x) {
       var d = el('div'); var l = el('span'); l.appendChild(document.createTextNode(x.n + ' ')); l.appendChild(el('small', '', (x.h > 1 ? x.h + ' אנשים' : 'אדם 1') + (x.s === 'cal' ? ' · אישר בזימון' : x.s === 'yes' ? ' · אישר במייל' : ''))); d.appendChild(l);
       var ac = el('span', 'alact');
-      if (x.p && S.al === 'w') { var a = el('a', '', 'וואטסאפ'); a.href = 'https://wa.me/972' + x.p.replace(/^0/, ''); a.target = '_blank'; a.rel = 'noopener'; a.onclick = function (e) { e.stopPropagation(); }; ac.appendChild(a); }
+      if (x.p && (S.al === 'w' || S.al === 'pn')) { var a = el('a', '', 'וואטסאפ'); a.href = 'https://wa.me/972' + x.p.replace(/^0/, ''); a.target = '_blank'; a.rel = 'noopener'; a.onclick = function (e) { e.stopPropagation(); }; ac.appendChild(a); }
       if (x.v) ac.appendChild(el('span', 'rsv ph', '📞 אומת · ' + x.v));
       else if (x.r) {
         var cb2 = el('button', 'btn okph sm', S.busy[-x.r] ? 'שומר…' : '📞 אישר טלפונית'); cb2.type = 'button';
