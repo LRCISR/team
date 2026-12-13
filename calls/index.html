@@ -92,6 +92,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .card.prio{border-right:3px solid var(--gold)}
 .card.fam{background:#F1ECF8;border-color:#CFC2E6;border-right:4px solid #6B4FA0}
 .famt{display:inline-block;font-size:12px;font-weight:500;color:#fff;background:#6B4FA0;border-radius:20px;padding:2px 9px;margin-top:4px;margin-left:4px}
+.rsv.ph{background:#E7F0FB;color:#1F4F8F;margin-inline-start:4px}
 .btn.okph{background:#EAF6EE;border-color:#B9DEC5;color:#1E7A43;font-weight:600}.phbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;padding:10px;border:1px dashed #B9DEC5;border-radius:10px;background:#F6FBF7;font-size:14px}.phbox b{width:100%;font-weight:600;color:#1E7A43}.phw{color:#A03A2E}
 .btn.cxl{background:#FBEDEC;border-color:#E9C3BF;color:#A03A2E}.cxbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;padding:10px;border:1px dashed #E9C3BF;border-radius:10px;background:#FFF8F7;font-size:14px}.cxbox b{width:100%;font-weight:600;color:#A03A2E}
 .btn.tobl{background:#EAF1FB;border-color:#B9CDEA;color:#1F4E8C}
@@ -255,7 +256,7 @@ var TABS = [
   { k: 'no', t: 'להזמין', h: 'עוד לא קיבלו הזמנה. מתקשרים או שולחים וואטסאפ, ואז לוחצים "שלחתי הזמנה ✓".' },
   { k: 'inv', t: 'תזכורת', h: 'קיבלו הזמנה ועוד לא נרשמו בטופס. שיחת תזכורת קצרה. כשהם נרשמים הם עוברים ל"נרשמו" לבד.' },
   { k: 'imp', t: 'תזכורת חשובה', h: 'אנשים שחשוב לוודא שמגיעים. מכל כרטיס ב"תזכורת" אפשר להעביר לכאן. מי שנרשם עובר אוטומטית ל"נרשמו".' },
-  { k: 'reg', t: 'נרשמו', h: 'נרשמו בטופס ההרשמה. כל כרטיס הוא הרשמה אחת, ויכול לכלול גם בן/בת זוג. מי שמסומן "טרם אישר הגעה": מתקשרים, ואם מגיע לוחצים "✓ אישר הגעה בטלפון".' },
+  { k: 'reg', t: 'נרשמו', h: 'נרשמו בטופס ההרשמה. כל כרטיס הוא הרשמה אחת, ויכול לכלול גם בן/בת זוג. מוודאים טלפונית כל נרשם, גם מי שכבר אישר במייל: אחרי השיחה לוחצים "📞 אישר טלפונית". מי שעוד לא אומת מופיע ראשון.' },
   { k: 'skip', t: 'לא רלוונטי', h: 'סומנו כלא רלוונטיים לכנס. אפשר להחזיר מכאן.' },
   { k: 'fam', t: '👪 משפחה', h: 'בני משפחה. רשומים ונספרים במגיעים, אין צורך להתקשר.' }
 ];
@@ -311,7 +312,9 @@ function render() {
     tb.appendChild(b);
   });
   var cur = TABS.filter(function (t) { return t.k === S.tab; })[0];
-  $('hint').textContent = S.all ? 'כל 199 הלידים מזום ומעלה, כולל מי שלא ברשימה של יואב. בכרטיס אפשר "+ הוספה לרשימה".' : cur.h;
+  var hintTxt = S.all ? 'כל 199 הלידים מזום ומעלה, כולל מי שלא ברשימה של יואב. בכרטיס אפשר "+ הוספה לרשימה".' : cur.h;
+  if (!S.all && S.tab === 'reg') { var rg = S.list.filter(function (p) { return inTab(p, 'reg'); }); hintTxt += ' · 📞 אומתו: ' + rg.filter(function (p) { return p.phv; }).length + ' מתוך ' + rg.length; }
+  $('hint').textContent = hintTxt;
   $('allLeads').textContent = S.all ? 'חזרה' : 'כל הלידים';
 
   var P = S.list.filter(function (p) { return p.pot && !p.skip || p.heads > 0 && p.pot; });
@@ -327,7 +330,7 @@ function render() {
     return true;
   }).sort(function (a, b) {
     var x = ST_ORDER.indexOf(a.status), y = ST_ORDER.indexOf(b.status);
-    return (b.imp ? 1 : 0) - (a.imp ? 1 : 0) || (b.prio ? 1 : 0) - (a.prio ? 1 : 0) || (x < 0 ? 9 : x) - (y < 0 ? 9 : y) || a.name.localeCompare(b.name, 'he');
+    return (S.tab === 'reg' && !S.all ? (a.phv ? 1 : 0) - (b.phv ? 1 : 0) : 0) || (b.imp ? 1 : 0) - (a.imp ? 1 : 0) || (b.prio ? 1 : 0) - (a.prio ? 1 : 0) || (x < 0 ? 9 : x) - (y < 0 ? 9 : y) || a.name.localeCompare(b.name, 'he');
   });
   var L = $('list'); L.textContent = '';
   if (!rows.length) { L.appendChild(el('div', 'empty', S.tab === 'no' && !S.all ? 'אין כאן אף אחד. כל הכבוד 👌' : 'אין כאן אף אחד')); return; }
@@ -391,6 +394,7 @@ function card(p) {
   if (p.fam) info.appendChild(el('span', 'famt', '👪 משפחה'));
   if (p.imp) info.appendChild(el('span', 'impt', '🔔 תזכורת חשובה'));
   if (p.heads > 0) info.appendChild(p.rsvp === 'yes' ? el('span', 'rsv y', '✓ אישר הגעה') : p.rsvp === 'cal' ? el('span', 'rsv y', '✓ אישר בזימון') : p.rsvp === 'no' ? el('span', 'rsv n', '✗ ביטל במייל') : el('span', 'rsv w', '⏳ טרם אישר הגעה'));
+  if (p.heads > 0 && p.phv) info.appendChild(el('span', 'rsv ph', '📞 אומת טלפונית · ' + p.phv));
   r1.appendChild(info);
   var bt = s === 'reg' ? ['b-reg', 'נרשם' + (p.heads > 1 ? ' · ' + p.heads : '')] : s === 'skip' ? ['b-out', 'לא רלוונטי'] : !p.pot ? ['b-out', 'לא ברשימה'] : s === 'inv' ? ['b-inv', 'הוזמן' + (p.by ? ' ע״י ' + p.by : '')] : ['b-no', 'לא הוזמן'];
   r1.appendChild(el('span', 'badge ' + bt[0], bt[1]));
@@ -402,11 +406,11 @@ function card(p) {
     var cb = el('button', 'btn cxl', S.cx === p.row ? 'סגירה' : '✕ לא מגיע'); cb.type = 'button';
     cb.onclick = function () { S.cx = S.cx === p.row ? null : p.row; render(); };
     var cfb = null;
-    if (p.rsvp !== 'yes' && p.rsvp !== 'cal') {
-      cfb = el('button', 'btn okph', '✓ אישר הגעה בטלפון'); cfb.type = 'button';
+    if (!p.phv) {
+      cfb = el('button', 'btn okph', '📞 אישר טלפונית'); cfb.type = 'button';
       cfb.onclick = function () {
         var who = S.me || p.caller || '';
-        save(p, { type: 'call_confirm', by: who }, function () { p.rsvp = 'yes'; }, false, '✓ ' + p.name + ' אישר הגעה');
+        save(p, { type: 'call_confirm', by: who }, function () { p.phv = 'עכשיו' + (who ? ' · ' + who : ''); if (p.rsvp !== 'cal') p.rsvp = 'yes'; }, false, '📞 ' + p.name + ' אומת טלפונית');
       };
     }
     if (p.row < 0) { if (cfb) cx.appendChild(cfb); cx.appendChild(cb); c.appendChild(cx); }
@@ -493,7 +497,7 @@ function card(p) {
     if (!who) px.appendChild(el('span', 'phw', 'בחר/י קודם למעלה מי את/ה'));
     else [1, 2, 3, 4].forEach(function (k) {
       var ob = el('button', 'btn okph', k === 1 ? 'מגיע לבד' : k + ' מגיעים'); ob.type = 'button';
-      ob.onclick = function () { S.ph = null; save(p, { type: 'call_phone', n: k, by: who }, function () { p.heads = k; p.rsvp = 'yes'; }, false, '✓ נרשם כמגיע (' + k + ')'); };
+      ob.onclick = function () { S.ph = null; save(p, { type: 'call_phone', n: k, by: who }, function () { p.heads = k; p.rsvp = 'yes'; p.phv = 'עכשיו' + (who ? ' · ' + who : ''); }, false, '✓ נרשם כמגיע (' + k + ')'); };
       px.appendChild(ob);
     });
     c.appendChild(px);
