@@ -258,7 +258,7 @@ footer{color:#8F889C;font-size:12.5px;text-align:center;padding:26px 20px 34px;m
 <footer>LRC · Long Range Capital · הנדסת עושר<br>הפרטים נשמרים אצל הון לטווח ארוך בע״מ ומשמשים רק לבניית התוכנית שלכם.</footer>
 
 <script>
-var API = '%%API%%';
+var API = 'https://script.google.com/macros/s/AKfycbyBjAt-8aPLUgvjepzzOVy2zyyenBJy-Q6-rrdiKEVUx34_ANlHUm4SJbxlIA7m0fNg5g/exec';
 (function () {
   var f = document.getElementById('f'), err = document.getElementById('err'), go = document.getElementById('go');
   var Y0 = 2027, YEARS = [2027, 2028, 2029, 2030, 2031];
@@ -335,7 +335,7 @@ var API = '%%API%%';
     if (bad.length) { err.textContent = 'חסר משהו: סימנו באדום את מה שצריך להשלים.'; err.hidden = false; var b = document.querySelector('.bad'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     go.disabled = true; go.textContent = 'שולח…';
     var done = function () { f.hidden = true; document.getElementById('ok').hidden = false; window.scrollTo({ top: 0, behavior: 'smooth' }); };
-    if (!/^https?:/.test(API)) { console.log(d); return setTimeout(done, 500); } // draft mode
+    if (!/^https?:/.test(API)) { console.log(d); return setTimeout(done, 500); } 
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), credentials: 'omit' })
       .then(function (r) { return r.json(); })
       .then(function (r) { if (r.status !== 'ok') throw new Error(r.status); done(); })
