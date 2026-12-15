@@ -148,6 +148,23 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .gbtn.alt{background:transparent;border:1px solid rgba(255,255,255,.25);color:#DCD6E4!important;font-weight:400;font-size:15px}
 .gbox .e{color:#F2A797;font-size:14px;margin-top:10px}
 @media (max-width:560px){.snapgrid{grid-template-columns:1fr}.cap{margin:0 auto}h1{font-size:23px}.snap summary .quick{font-size:12.5px}}
+.tab.t-ver{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;background:#FBF3E3;border-color:#E2C994;color:#7A5A1E;font-weight:500;padding:8px}.tab.t-ver b{display:inline;font-size:18px;color:#7A5A1E}.tab.t-ver.on{background:#F5E6C6;border-color:#B8892F;box-shadow:inset 0 0 0 1px #B8892F}
+.vsum{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.vsum button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}
+.vsum button.on{background:var(--night,#16151E);color:#fff;border-color:transparent}
+.vr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.vr.iv{border-color:#E2C994;background:#FFFBF2}
+.vr.sv{opacity:.6}
+.ivb{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:#C9C2D3}
+.ivb.on{background:#B8892F;border-color:#B8892F;color:#fff}
+.vn{font-weight:600;font-size:15.5px}.vn small{font-weight:400;color:var(--muted);font-size:12.5px;margin-inline-start:6px}
+.vt{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}
+.vt span{font-size:11.5px;border-radius:20px;padding:2px 8px;background:#F3EFE6;color:#5E5670}
+.vt .gh{background:#E7F0FB;color:#1F4F8F}.vt .gh.none{background:#F4F4F6;color:#8F889C}
+.cs{display:inline-grid;grid-template-columns:repeat(3,auto);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.cs button{border:0;border-left:1px solid var(--line);background:#fff;font:inherit;font-size:12.5px;padding:5px 10px;cursor:pointer}
+.cs button:last-child{border-left:0}
+.cs button.on.c1{background:#2F7A46;color:#fff}.cs button.on.c2{background:#C9A227;color:#fff}.cs button.on.c3{background:#A8321F;color:#fff}
 </style>
 </head>
 <body>
@@ -265,7 +282,8 @@ var TABS = [
   { k: 'imp', t: 'תזכורת חשובה', h: 'אנשים שחשוב לוודא שמגיעים. מכל כרטיס ב"תזכורת" אפשר להעביר לכאן. מי שנרשם עובר אוטומטית ל"נרשמו".' },
   { k: 'reg', t: 'נרשמו', h: 'נרשמו בטופס ההרשמה. כל כרטיס הוא הרשמה אחת, ויכול לכלול גם בן/בת זוג. מוודאים טלפונית כל נרשם, גם מי שכבר אישר במייל: אחרי השיחה לוחצים "📞 אישר טלפונית". מי שעוד לא אומת מופיע ראשון.' },
   { k: 'skip', t: 'לא רלוונטי', h: 'סומנו כלא רלוונטיים לכנס. אפשר להחזיר מכאן.' },
-  { k: 'fam', t: '👪 משפחה', h: 'בני משפחה. רשומים ונספרים במגיעים, אין צורך להתקשר.' }
+  { k: 'fam', t: '👪 משפחה', h: 'בני משפחה. רשומים ונספרים במגיעים, אין צורך להתקשר.' },
+  { k: 'ver', t: '🎥 אומתו טלפונית · ודאות וראיונות', h: 'כל מי שאומת טלפונית (בלי מבטלים). מסמנים ודאות הגעה, ו-✓ למי שמתאים לצילום ראיון בערב. סטטוס GHL נכון ל-15/12 (פייפליין מסלול לקוח).' }
 ];
 var S = { tot: null, pin: '', list: [], tab: 'no', scope: 'me', q: '', me: '', busy: {}, open: {}, all: false };
 
@@ -312,7 +330,7 @@ function render() {
 
   var tb = $('tabs'); tb.textContent = '';
   TABS.forEach(function (t) {
-    var n = S.list.filter(function (p) { return inScope(p, true) && (t.k === 'imp' ? p.imp && state(p) !== 'reg' : t.k === 'fam' ? p.fam : t.k === 'inv' ? state(p) === 'inv' && !p.imp : state(p) === t.k); }).length;
+    var n = t.k === 'ver' ? verRows().length : S.list.filter(function (p) { return inScope(p, true) && (t.k === 'imp' ? p.imp && state(p) !== 'reg' : t.k === 'fam' ? p.fam : t.k === 'inv' ? state(p) === 'inv' && !p.imp : state(p) === t.k); }).length;
     var b = el('button', 'tab t-' + t.k + (S.tab === t.k && !S.all ? ' on' : '')); b.type = 'button';
     b.appendChild(el('b', '', n)); var hs = t.k === 'reg' ? S.list.filter(function (p) { return inScope(p, true) && state(p) === 'reg'; }).reduce(function (x, p) { return x + p.heads; }, 0) : 0; b.appendChild(document.createTextNode(t.t));
     b.onclick = function () { S.tab = t.k; S.all = false; render(); };
@@ -330,6 +348,7 @@ function render() {
   var heads = regP.reduce(function (a, p) { return a + p.heads; }, 0);
   snap(P, inv, regP, heads);
 
+  if (S.tab === 'ver' && !S.all) { renderVer(); return; }
   var q = S.q.trim(), qd = digits(q);
   var rows = S.list.filter(function (p) {
     if (!inTab(p, S.tab)) return false;
@@ -342,6 +361,57 @@ function render() {
   var L = $('list'); L.textContent = '';
   if (!rows.length) { L.appendChild(el('div', 'empty', S.tab === 'no' && !S.all ? 'אין כאן אף אחד. כל הכבוד 👌' : 'אין כאן אף אחד')); return; }
   rows.forEach(function (p) { L.appendChild(card(p)); });
+}
+
+var CERT = [['גבוהה', 'c1'], ['בינונית', 'c2'], ['נמוכה', 'c3']];
+function verRows() { return (S.rl || []).filter(function (x) { return x.v && x.s !== 'no'; }); }
+function tukiOf(x) { var d = digits(x.p).slice(-9); if (!d) return ''; var p = S.list.filter(function (p) { return digits(p.phone).slice(-9) === d; })[0]; return p ? p.status || '' : ''; }
+function mark(x, field, value) {
+  var k = 'm' + x.r; if (S.busy[k]) return;
+  var old = x[field]; x[field] = value; S.busy[k] = 1; render();
+  api({ type: 'call_mark', r: x.r, p: x.p, field: field, value: value, row: -x.r, name: x.n }).then(function (r) {
+    delete S.busy[k];
+    if (r.status === 'pin') { logout(); return; }
+    if (r.status !== 'ok') throw new Error(r.status);
+    S.list = r.list; S.tot = r.totals || S.tot; if (r.rsvpList) S.rl = r.rsvpList; render();
+    toast(field === 'iv' ? (value ? '🎥 ' + x.n + ' סומן לראיון' : 'הסימון הוסר') : 'ודאות: ' + (value || 'לא סומן'));
+  }).catch(function () { delete S.busy[k]; x[field] = old; render(); toast('לא נשמר, נסה/י שוב'); });
+}
+function renderVer() {
+  var all = verRows(), q = S.q.trim(), qd = digits(q);
+  var L = $('list'); L.textContent = '';
+  var cnt = function (f) { return all.filter(f).length; };
+  var heads = function (f) { return all.filter(f).reduce(function (t, x) { return t + (x.h || 0); }, 0); };
+  var F = [['all', 'הכול · ' + all.length], ['iv', '🎥 לראיון · ' + cnt(function (x) { return x.iv; })],
+    ['גבוהה', 'ודאות גבוהה · ' + heads(function (x) { return x.c === 'גבוהה'; }) + ' אנשים'], ['בינונית', 'בינונית · ' + heads(function (x) { return x.c === 'בינונית'; })],
+    ['נמוכה', 'נמוכה · ' + heads(function (x) { return x.c === 'נמוכה'; })], ['', 'טרם סומן · ' + cnt(function (x) { return !x.c; })]];
+  var sm = el('div', 'vsum'); S.vf = S.vf == null ? 'all' : S.vf;
+  F.forEach(function (f) { var b = el('button', S.vf === f[0] ? 'on' : '', f[1]); b.type = 'button'; b.onclick = function () { S.vf = f[0]; render(); }; sm.appendChild(b); });
+  L.appendChild(sm);
+  var rows = all.filter(function (x) {
+    if (S.vf === 'iv' && !x.iv) return false;
+    if (S.vf !== 'all' && S.vf !== 'iv' && (x.c || '') !== S.vf) return false;
+    if (q && x.n.indexOf(q) < 0 && !(qd.length >= 3 && digits(x.p).indexOf(qd) > -1)) return false;
+    return true;
+  }).sort(function (a, b) { return (b.iv ? 1 : 0) - (a.iv ? 1 : 0) || a.n.localeCompare(b.n, 'he'); });
+  if (!rows.length) { L.appendChild(el('div', 'empty', 'אין כאן אף אחד')); return; }
+  rows.forEach(function (x) {
+    var d = el('div', 'vr' + (x.iv ? ' iv' : '') + (S.busy['m' + x.r] ? ' sv' : ''));
+    var ib = el('button', 'ivb' + (x.iv ? ' on' : ''), '✓'); ib.type = 'button'; ib.title = 'פוטנציאל לראיון';
+    ib.onclick = function () { mark(x, 'iv', x.iv ? '' : 'כן'); };
+    d.appendChild(ib);
+    var bd = el('div');
+    var nm = el('div', 'vn', x.n); nm.appendChild(el('small', '', x.h > 1 ? x.h + ' אנשים' : 'אדם 1')); bd.appendChild(nm);
+    var t = el('div', 'vt'); var tk = tukiOf(x);
+    t.appendChild(el('span', '', 'תוכי: ' + (tk || '—')));
+    var g = x.g || 'אין עסקה ב-GHL'; t.appendChild(el('span', 'gh' + (/אין/.test(g) ? ' none' : ''), 'GHL: ' + g));
+    if (x.iv) t.appendChild(el('span', '', '🎥 פוטנציאל לראיון'));
+    bd.appendChild(t);
+    var cs = el('div', 'cs');
+    CERT.forEach(function (c) { var b = el('button', c[1] + (x.c === c[0] ? ' on' : ''), c[0]); b.type = 'button'; b.onclick = function () { mark(x, 'c', x.c === c[0] ? '' : c[0]); }; cs.appendChild(b); });
+    bd.appendChild(cs);
+    d.appendChild(bd); L.appendChild(d);
+  });
 }
 
 function bar(w, cls) { var i = el('i', cls); i.style.width = Math.max(0, w) + '%'; return i; }
