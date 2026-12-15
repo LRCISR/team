@@ -64,6 +64,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);bo
 .loan .x{position:absolute;left:6px;top:4px}
 .pct{position:relative}.pct input{padding-left:30px;direction:ltr;text-align:right}.pct:after{content:'%';position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#8F889C}
 .yrs{position:relative}.yrs input{padding-left:46px;direction:ltr;text-align:right}.yrs:after{content:'שנים';position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#8F889C;font-size:14.5px}
+.sec2{margin:26px 0 0;padding:14px 16px;background:var(--night);color:var(--gold-soft);border-radius:14px;font-family:var(--serif);font-size:20px;font-weight:500}
+.sec2 small{font-family:var(--sans);font-size:13.5px;color:#B9B2C6;margin-right:8px}
 /* priorities */
 .prio{display:grid;gap:10px}
 .prow{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center}
@@ -103,7 +105,7 @@ footer{color:#8F889C;font-size:12.5px;text-align:center;padding:26px 20px 34px;m
     <span class="logo"><svg><use href="#lf"/></svg><b>LRC</b></span>
     <h1>תיאום ציפיות לקראת התוכנית הכלכלית שלכם</h1>
     <p class="subl">כמה שאלות קצרות שיעזרו לנו לבנות תוכנית שמתאימה בדיוק לכם. אין תשובות נכונות או לא נכונות, ומספר מוערך זה בסדר גמור.</p>
-    <div class="pill">👫 כל אחד מבני הזוג ממלא בנפרד · כ-5 דקות</div>
+    <div class="pill">👫 כל אחד מבני הזוג ממלא בנפרד · כ-6 דקות</div>
   </div>
 </header>
 
@@ -212,9 +214,32 @@ footer{color:#8F889C;font-size:12.5px;text-align:center;padding:26px 20px 34px;m
         </div>
       </div>
 
-      <!-- 8 free -->
+      <div class="sec2">עוד קצת עליך 💭 <small>לחיצה אחת לכל שאלה</small></div>
+
+      <div class="q" data-q="risk">
+        <div class="ql"><span class="n">8</span>ההשקעה שלך ירדה ב-20% תוך חצי שנה. מה תעשה?</div>
+        <div class="body"><div class="opts"><label class="opt"><input type="radio" name="risk" value="מוכר הכול"><span>מוכר הכול</span></label><label class="opt"><input type="radio" name="risk" value="מוכר חלק"><span>מוכר חלק</span></label><label class="opt"><input type="radio" name="risk" value="מחכה בשקט"><span>מחכה בשקט</span></label><label class="opt"><input type="radio" name="risk" value="קונה עוד"><span>קונה עוד</span></label></div></div>
+      </div>
+
+      <div class="q" data-q="money">
+        <div class="ql"><span class="n">9</span>כסף בשבילי זה בעיקר…</div>
+        <div class="body"><div class="opts"><label class="opt"><input type="radio" name="money" value="ביטחון"><span>ביטחון</span></label><label class="opt"><input type="radio" name="money" value="חופש"><span>חופש</span></label><label class="opt"><input type="radio" name="money" value="הצלחה"><span>הצלחה</span></label><label class="opt"><input type="radio" name="money" value="דאגה לילדים"><span>דאגה לילדים</span></label><label class="opt"><input type="radio" name="money" value="חוויות"><span>חוויות</span></label></div></div>
+      </div>
+
+      <div class="q" data-q="worry">
+        <div class="ql"><span class="n">10</span>מה הכי מדאיג אותך כשאתה חושב על הכסף שלכם?</div>
+        <div class="body"><div class="opts"><label class="opt"><input type="radio" name="worry" value="לא להספיק לפרישה"><span>לא להספיק לפרישה</span></label><label class="opt"><input type="radio" name="worry" value="לאבד את מה שחסכנו"><span>לאבד את מה שחסכנו</span></label><label class="opt"><input type="radio" name="worry" value="לא לעזור מספיק לילדים"><span>לא לעזור מספיק לילדים</span></label><label class="opt"><input type="radio" name="worry" value="שלא נדע מה לעשות"><span>שלא נדע מה לעשות</span></label></div>
+          <input type="text" id="worryTxt" maxlength="300" placeholder="משהו אחר? אפשר לכתוב כאן (לא חובה)" style="margin-top:10px"></div>
+      </div>
+
+      <div class="q" data-q="decide">
+        <div class="ql"><span class="n">11</span>איך אתם בדרך כלל מחליטים על כסף?</div>
+        <div class="body"><div class="opts"><label class="opt"><input type="radio" name="decide" value="אני מחליט/ה"><span>אני מחליט/ה</span></label><label class="opt"><input type="radio" name="decide" value="בן/בת הזוג מחליט/ה"><span>בן/בת הזוג מחליט/ה</span></label><label class="opt"><input type="radio" name="decide" value="ביחד"><span>ביחד</span></label><label class="opt"><input type="radio" name="decide" value="דוחים, כי קשה להחליט"><span>דוחים, כי קשה להחליט</span></label></div></div>
+      </div>
+
+      <!-- 12 free -->
       <div class="q" data-q="note">
-        <div class="ql"><span class="n">8</span>משהו נוסף שחשוב לך שנדע?</div>
+        <div class="ql"><span class="n">12</span>משהו נוסף שחשוב לך שנדע?</div>
         <div class="body"><textarea id="note" maxlength="800" placeholder="לא חובה"></textarea></div>
       </div>
 
@@ -292,7 +317,8 @@ var API = '%%API%%';
       annualAmt: num(V('annualAmt')), annualWhat: V('annualWhat'),
       emerg: radio('emerg'), emergAmt: num(V('emergAmt')),
       loans: radio('loans'), loanList: radio('loans') === 'כן' ? [].map.call(loanList.children, function (r) { var q = function (c) { return r.querySelector(c).value.trim(); }; return { what: q('.lw'), bal: num(q('.lb')), pay: num(q('.lp')), rate: q('.lr').replace(/[^\d.]/g, ''), years: q('.lt').replace(/[^\d.]/g, '') }; }).filter(function (l) { return l.what || l.bal || l.pay || l.rate || l.left; }) : [],
-      p5: radio('p5'), p10: radio('p10'), p15: radio('p15'), note: V('note'),
+      p5: radio('p5'), p10: radio('p10'), p15: radio('p15'),
+      risk: radio('risk'), money: radio('money'), worry: radio('worry'), worryTxt: V('worryTxt'), decide: radio('decide'), note: V('note'),
       src: location.search.replace(/^\?/, '').slice(0, 120)
     };
     var bad = [];
@@ -304,6 +330,7 @@ var API = '%%API%%';
     if (!d.emerg) bad.push('emerg');
     if (!d.loans) bad.push('loans');
     if (!d.p5 || !d.p10 || !d.p15) bad.push('prio');
+    if (!d.risk) bad.push('risk'); if (!d.money) bad.push('money'); if (!d.worry && !d.worryTxt) bad.push('worry'); if (!d.decide) bad.push('decide');
     document.querySelectorAll('[data-q]').forEach(function (q) { q.classList.toggle('bad', bad.indexOf(q.getAttribute('data-q')) > -1); });
     if (bad.length) { err.textContent = 'חסר משהו: סימנו באדום את מה שצריך להשלים.'; err.hidden = false; var b = document.querySelector('.bad'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     go.disabled = true; go.textContent = 'שולח…';
