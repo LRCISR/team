@@ -58,6 +58,12 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);bo
 .none input{width:18px;height:18px;accent-color:var(--night)}
 .sub{margin-top:12px;padding:12px;background:#FBF9F5;border-radius:12px;border:1px solid #EEE8DD;display:grid;gap:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.loans{display:grid;gap:10px}
+.loan{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#fff;border:1px solid #EEE8DD;border-radius:12px;padding:10px;position:relative}
+.loan .full{grid-column:1/-1}
+.loan .x{position:absolute;left:6px;top:4px}
+.pct{position:relative}.pct input{padding-left:30px;direction:ltr;text-align:right}.pct:after{content:'%';position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#8F889C}
+.yrs{position:relative}.yrs input{padding-left:46px;direction:ltr;text-align:right}.yrs:after{content:'שנים';position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#8F889C;font-size:14.5px}
 /* priorities */
 .prio{display:grid;gap:10px}
 .prow{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center}
@@ -180,11 +186,8 @@ footer{color:#8F889C;font-size:12.5px;text-align:center;padding:26px 20px 34px;m
             <label class="opt"><input type="radio" name="loans" value="לא"><span>לא</span></label>
           </div>
           <div class="sub" id="loanSub" hidden>
-            <div class="two">
-              <div><label class="l">יתרה לסילוק (בערך)</label><div class="money"><input type="text" inputmode="numeric" data-money id="loanBal"></div></div>
-              <div><label class="l">החזר חודשי</label><div class="money"><input type="text" inputmode="numeric" data-money id="loanPay"></div></div>
-            </div>
-            <div><label class="l">פירוט קצר</label><input type="text" id="loanWhat" placeholder="למשל הלוואת רכב עד 2028"></div>
+            <div class="loans" id="loanList"></div>
+            <button type="button" class="qa" id="addLoan">+ הלוואה נוספת</button>
           </div>
         </div>
       </div>
@@ -245,7 +248,20 @@ var API = '%%API%%';
   // toggles
   function radio(n) { var c = f.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : ''; }
   f.querySelectorAll('input[name=emerg]').forEach(function (r) { r.onchange = function () { document.getElementById('emergSub').hidden = radio('emerg') === 'כן'; }; });
-  f.querySelectorAll('input[name=loans]').forEach(function (r) { r.onchange = function () { document.getElementById('loanSub').hidden = radio('loans') !== 'כן'; }; });
+  var loanList = document.getElementById('loanList');
+  function addLoan() {
+    var n = loanList.children.length + 1, r = document.createElement('div'); r.className = 'loan';
+    r.innerHTML = '<div class="full"><label class="l">איזו הלוואה' + (n > 1 ? ' (' + n + ')' : '') + '</label><input type="text" class="lw" placeholder="למשל הלוואת רכב, הלוואה מהבנק"></div>' +
+      '<div><label class="l">יתרה לסילוק</label><div class="money"><input type="text" inputmode="numeric" data-money class="lb"></div></div>' +
+      '<div><label class="l">החזר חודשי</label><div class="money"><input type="text" inputmode="numeric" data-money class="lp"></div></div>' +
+      '<div><label class="l">ריבית שנתית</label><div class="pct"><input type="text" inputmode="decimal" class="lr" placeholder="למשל 6.5"></div></div>' +
+      '<div><label class="l">כמה זמן נשאר</label><div class="yrs"><input type="text" inputmode="decimal" class="lt" placeholder="למשל 3"></div></div>' +
+      (n > 1 ? '<button type="button" class="x" aria-label="הסרה">×</button>' : '');
+    var x = r.querySelector('.x'); if (x) x.onclick = function () { r.remove(); };
+    loanList.appendChild(r);
+  }
+  document.getElementById('addLoan').onclick = function () { addLoan(); loanList.lastChild.querySelector('.lw').focus(); };
+  f.querySelectorAll('input[name=loans]').forEach(function (r) { r.onchange = function () { var y = radio('loans') === 'כן'; document.getElementById('loanSub').hidden = !y; if (y && !loanList.children.length) addLoan(); }; });
 
   // expenses rows
   var exps = document.getElementById('exps'), noBig = document.getElementById('noBig');
@@ -275,7 +291,7 @@ var API = '%%API%%';
       income: num(V('income')), goals: goals, big: big, noBig: noBig.checked,
       annualAmt: num(V('annualAmt')), annualWhat: V('annualWhat'),
       emerg: radio('emerg'), emergAmt: num(V('emergAmt')),
-      loans: radio('loans'), loanBal: num(V('loanBal')), loanPay: num(V('loanPay')), loanWhat: V('loanWhat'),
+      loans: radio('loans'), loanList: radio('loans') === 'כן' ? [].map.call(loanList.children, function (r) { var q = function (c) { return r.querySelector(c).value.trim(); }; return { what: q('.lw'), bal: num(q('.lb')), pay: num(q('.lp')), rate: q('.lr').replace(/[^\d.]/g, ''), years: q('.lt').replace(/[^\d.]/g, '') }; }).filter(function (l) { return l.what || l.bal || l.pay || l.rate || l.left; }) : [],
       p5: radio('p5'), p10: radio('p10'), p15: radio('p15'), note: V('note'),
       src: location.search.replace(/^\?/, '').slice(0, 120)
     };
