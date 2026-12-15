@@ -283,7 +283,7 @@ var TABS = [
   { k: 'reg', t: 'נרשמו', h: 'נרשמו בטופס ההרשמה. כל כרטיס הוא הרשמה אחת, ויכול לכלול גם בן/בת זוג. מוודאים טלפונית כל נרשם, גם מי שכבר אישר במייל: אחרי השיחה לוחצים "📞 אישר טלפונית". מי שעוד לא אומת מופיע ראשון.' },
   { k: 'skip', t: 'לא רלוונטי', h: 'סומנו כלא רלוונטיים לכנס. אפשר להחזיר מכאן.' },
   { k: 'fam', t: '👪 משפחה', h: 'בני משפחה. רשומים ונספרים במגיעים, אין צורך להתקשר.' },
-  { k: 'ver', t: '🎥 אומתו טלפונית · ודאות וראיונות', h: 'כל מי שאומת טלפונית (בלי מבטלים). מסמנים ודאות הגעה, ו-✓ למי שמתאים לצילום ראיון בערב. סטטוס GHL נכון ל-15/12 (פייפליין מסלול לקוח).' }
+  { k: 'ver', t: '🎥 אומתו טלפונית · ראיונות', h: 'כל מי שאומת טלפונית (בלי מבטלים), מגיעים בוודאות. מסמנים ✓ למי שמתאים לצילום ראיון בערב. סטטוס GHL נכון ל-15/12 (פייפליין מסלול לקוח).' }
 ];
 var S = { tot: null, pin: '', list: [], tab: 'no', scope: 'me', q: '', me: '', busy: {}, open: {}, all: false };
 
@@ -382,15 +382,12 @@ function renderVer() {
   var L = $('list'); L.textContent = '';
   var cnt = function (f) { return all.filter(f).length; };
   var heads = function (f) { return all.filter(f).reduce(function (t, x) { return t + (x.h || 0); }, 0); };
-  var F = [['all', 'הכול · ' + all.length], ['iv', '🎥 לראיון · ' + cnt(function (x) { return x.iv; })],
-    ['גבוהה', 'ודאות גבוהה · ' + heads(function (x) { return x.c === 'גבוהה'; }) + ' אנשים'], ['בינונית', 'בינונית · ' + heads(function (x) { return x.c === 'בינונית'; })],
-    ['נמוכה', 'נמוכה · ' + heads(function (x) { return x.c === 'נמוכה'; })], ['', 'טרם סומן · ' + cnt(function (x) { return !x.c; })]];
-  var sm = el('div', 'vsum'); S.vf = S.vf == null ? 'all' : S.vf;
+  var F = [['all', 'הכול · ' + all.length + ' הרשמות · ' + heads(function () { return true; }) + ' אנשים'], ['iv', '🎥 לראיון · ' + cnt(function (x) { return x.iv; })]];
+  var sm = el('div', 'vsum'); if (S.vf !== 'iv') S.vf = 'all';
   F.forEach(function (f) { var b = el('button', S.vf === f[0] ? 'on' : '', f[1]); b.type = 'button'; b.onclick = function () { S.vf = f[0]; render(); }; sm.appendChild(b); });
   L.appendChild(sm);
   var rows = all.filter(function (x) {
     if (S.vf === 'iv' && !x.iv) return false;
-    if (S.vf !== 'all' && S.vf !== 'iv' && (x.c || '') !== S.vf) return false;
     if (q && x.n.indexOf(q) < 0 && !(qd.length >= 3 && digits(x.p).indexOf(qd) > -1)) return false;
     return true;
   }).sort(function (a, b) { return (b.iv ? 1 : 0) - (a.iv ? 1 : 0) || a.n.localeCompare(b.n, 'he'); });
@@ -407,9 +404,6 @@ function renderVer() {
     var g = x.g || 'אין עסקה ב-GHL'; t.appendChild(el('span', 'gh' + (/אין/.test(g) ? ' none' : ''), 'GHL: ' + g));
     if (x.iv) t.appendChild(el('span', '', '🎥 פוטנציאל לראיון'));
     bd.appendChild(t);
-    var cs = el('div', 'cs');
-    CERT.forEach(function (c) { var b = el('button', c[1] + (x.c === c[0] ? ' on' : ''), c[0]); b.type = 'button'; b.onclick = function () { mark(x, 'c', x.c === c[0] ? '' : c[0]); }; cs.appendChild(b); });
-    bd.appendChild(cs);
     d.appendChild(bd); L.appendChild(d);
   });
 }
