@@ -364,7 +364,7 @@ function render() {
 }
 
 var CERT = [['גבוהה', 'c1'], ['בינונית', 'c2'], ['נמוכה', 'c3']];
-function verRows() { return (S.rl || []).filter(function (x) { return x.v && x.s !== 'no'; }); }
+function verRows() { return (S.rl || []).filter(function (x) { return x.v && x.s !== 'no' && x.s !== 'cx'; }); }
 function tukiOf(x) { var d = digits(x.p).slice(-9); if (!d) return ''; var p = S.list.filter(function (p) { return digits(p.phone).slice(-9) === d; })[0]; return p ? p.status || '' : ''; }
 function mark(x, field, value) {
   var k = 'm' + x.r; if (S.busy[k]) return;
@@ -435,10 +435,11 @@ function snap(P, inv, regP, heads) {
   if (T.cancelled) { $('rCx').hidden = false; $('rCx').textContent = T.cancelled + ' הרשמות בוטלו (לא נספרות)'; } else $('rCx').hidden = true;
   [['aYes', 'rYes'], ['aNo', 'rNo'], ['aNone', 'rNone']].forEach(function (k) {
     var h = T[k[1] + 'H'], r = T[k[1]];
+    if (k[1] === 'rNo' && T.cx != null) { h = (h || 0) + (T.cxH || 0); r = (r || 0) + T.cx; }
     $(k[0]).textContent = h != null ? h : (r != null ? r : '–');
     $(k[0] + 'R').textContent = r != null ? '(' + r + ' הרשמות)' : '';
   });
-  var rlBase = (S.rl || []).filter(function (x) { return x.s !== 'no'; });
+  var rlBase = (S.rl || []).filter(function (x) { return x.s !== 'no' && x.s !== 'cx'; });
   var sumH = function (a) { return a.reduce(function (t, x) { return t + (x.h || 0); }, 0); };
   var pv = rlBase.filter(function (x) { return x.v; }), pn = rlBase.filter(function (x) { return !x.v; });
   $('pVer').textContent = sumH(pv); $('pVerR').textContent = '(' + pv.length + ' הרשמות)';
@@ -446,15 +447,15 @@ function snap(P, inv, regP, heads) {
   [].forEach.call(document.querySelectorAll('.ab'), function (b) { b.classList.toggle('on', S.al === b.dataset.a); });
   var AL = $('alist'); AL.textContent = ''; AL.hidden = !S.al;
   if (S.al) {
-    var want = { y: ['yes', 'cal'], n: ['no'], w: [''] }[S.al];
-    var rows = (S.rl || []).filter(function (x) { return S.al === 'pv' ? x.v && x.s !== 'no' : S.al === 'pn' ? !x.v && x.s !== 'no' : want.indexOf(x.s) > -1; }).sort(function (a, b) { return a.n.localeCompare(b.n, 'he'); });
+    var want = { y: ['yes', 'cal'], n: ['no', 'cx'], w: [''] }[S.al];
+    var rows = (S.rl || []).filter(function (x) { return S.al === 'pv' ? x.v && x.s !== 'no' && x.s !== 'cx' : S.al === 'pn' ? !x.v && x.s !== 'no' && x.s !== 'cx' : want.indexOf(x.s) > -1; }).sort(function (a, b) { return a.n.localeCompare(b.n, 'he'); });
     if (!rows.length) AL.appendChild(el('div', '', 'אין אף אחד ברשימה הזו'));
     rows.forEach(function (x) {
-      var d = el('div'); var l = el('span'); l.appendChild(document.createTextNode(x.n + ' ')); l.appendChild(el('small', '', (x.h > 1 ? x.h + ' אנשים' : 'אדם 1') + (x.s === 'cal' ? ' · אישר בזימון' : x.s === 'yes' ? ' · אישר במייל' : ''))); d.appendChild(l);
+      var d = el('div'); var l = el('span'); l.appendChild(document.createTextNode(x.n + ' ')); l.appendChild(el('small', '', (x.h > 1 ? x.h + ' אנשים' : 'אדם 1') + (x.s === 'cal' ? ' · אישר בזימון' : x.s === 'yes' ? ' · אישר במייל' : x.s === 'cx' ? ' · בוטל' : x.s === 'no' ? ' · ביטל במייל' : ''))); d.appendChild(l);
       var ac = el('span', 'alact');
       if (x.p && (S.al === 'w' || S.al === 'pn')) { var a = el('a', '', 'וואטסאפ'); a.href = 'https://wa.me/972' + x.p.replace(/^0/, ''); a.target = '_blank'; a.rel = 'noopener'; a.onclick = function (e) { e.stopPropagation(); }; ac.appendChild(a); }
       if (x.v) ac.appendChild(el('span', 'rsv ph', '📞 אומת · ' + x.v));
-      else if (x.r) {
+      else if (x.r && x.s !== 'cx' && x.s !== 'no') {
         var cb2 = el('button', 'btn okph sm', S.busy[-x.r] ? 'שומר…' : '📞 אישר טלפונית'); cb2.type = 'button';
         cb2.onclick = function (e) {
           e.stopPropagation(); var who = S.me || '';
