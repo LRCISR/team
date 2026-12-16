@@ -104,8 +104,8 @@ footer{color:#8F889C;font-size:12.5px;text-align:center;padding:26px 20px 34px;m
   <div class="wrap">
     <span class="logo"><svg><use href="#lf"/></svg><b>LRC</b></span>
     <h1>תיאום ציפיות לקראת התוכנית הכלכלית שלכם</h1>
-    <p class="subl">כמה שאלות קצרות שיעזרו לנו לבנות תוכנית שמתאימה בדיוק לכם. אין תשובות נכונות או לא נכונות, ומספר מוערך זה בסדר גמור.</p>
-    <div class="pill">👫 כל אחד מבני הזוג ממלא בנפרד · כ-6 דקות</div>
+    <p class="subl">שבו יחד, תתייעצו ותענו תשובה אחת משותפת. כמה שאלות קצרות שיעזרו לנו לבנות תוכנית שמתאימה בדיוק לכם. אין תשובות נכונות או לא נכונות, ומספר מוערך זה בסדר גמור.</p>
+    <div class="pill">👫 טופס אחד למשפחה, ממלאים יחד · כ-6 דקות</div>
   </div>
 </header>
 
@@ -113,15 +113,15 @@ footer{color:#8F889C;font-size:12.5px;text-align:center;padding:26px 20px 34px;m
   <div class="box">
     <form id="f" novalidate>
       <div class="who">
-        <div data-q="name"><label class="l" for="name">שם מלא</label><input id="name" type="text" autocomplete="name"></div>
-        <div data-q="phone"><label class="l" for="phone">טלפון</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" dir="ltr" style="text-align:right"></div>
+        <div data-q="name"><label class="l" for="name">שמות בני הזוג</label><input id="name" type="text" autocomplete="name" placeholder="למשל רונית ואבי כהן"></div>
+        <div data-q="phone"><label class="l" for="phone">טלפון ליצירת קשר</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" dir="ltr" style="text-align:right"></div>
       </div>
 
       <!-- 1 income -->
       <div class="q" data-q="income">
-        <div class="ql"><span class="n">1</span>מה ההכנסה החודשית שלך?</div>
-        <p class="hint">נטו, בחודש רגיל. רק שלך, בלי בן/בת הזוג.</p>
-        <div class="body"><div class="money"><input type="text" inputmode="numeric" data-money id="income" placeholder="למשל 14,000"></div></div>
+        <div class="ql"><span class="n">1</span>מה ההכנסה החודשית של כל אחד מכם?</div>
+        <p class="hint">נטו, בחודש רגיל. לקוח/ה יחיד/ה? השאירו את השדה השני ריק.</p>
+        <div class="body two"><div><label class="l">בן/בת זוג א׳</label><div class="money"><input type="text" inputmode="numeric" data-money id="income" placeholder="למשל 14,000"></div></div><div><label class="l">בן/בת זוג ב׳</label><div class="money"><input type="text" inputmode="numeric" data-money id="income2" placeholder="למשל 11,000"></div></div></div>
       </div>
 
       <!-- 2 passive goals -->
@@ -173,7 +173,7 @@ footer{color:#8F889C;font-size:12.5px;text-align:center;padding:26px 20px 34px;m
             <label class="opt"><input type="radio" name="emerg" value="לא"><span>לא</span></label>
           </div>
           <div class="sub" id="emergSub" hidden>
-            <div><label class="l">איזה סכום בצד ייתן לך שקט להתחיל להשקיע בשוק ההון?</label><div class="money"><input type="text" inputmode="numeric" data-money id="emergAmt" placeholder="למשל 60,000"></div></div>
+            <div><label class="l">איזה סכום בצד ייתן לכם שקט להתחיל להשקיע בשוק ההון?</label><div class="money"><input type="text" inputmode="numeric" data-money id="emergAmt" placeholder="למשל 60,000"></div></div>
           </div>
         </div>
       </div>
@@ -196,8 +196,8 @@ footer{color:#8F889C;font-size:12.5px;text-align:center;padding:26px 20px 34px;m
 
       <!-- 7 priorities -->
       <div class="q" data-q="prio">
-        <div class="ql"><span class="n">7</span>מה חשוב לך יותר, בכל טווח זמן?</div>
-        <p class="hint">אין פה נכון או לא נכון. זה עוזר לנו להבין את סדרי העדיפויות שלך.</p>
+        <div class="ql"><span class="n">7</span>מה חשוב לכם יותר, בכל טווח זמן?</div>
+        <p class="hint">אין פה נכון או לא נכון. זה עוזר לנו להבין את סדרי העדיפויות שלכם.</p>
         <div class="body prio">
           <div class="prow"><div class="ph">5 שנים<small>2031</small></div><div class="seg">
             <label><input type="radio" name="p5" value="הכנסה פסיבית"><span>הכנסה פסיבית</span></label>
@@ -214,32 +214,32 @@ footer{color:#8F889C;font-size:12.5px;text-align:center;padding:26px 20px 34px;m
         </div>
       </div>
 
-      <div class="sec2">עוד קצת עליך 💭 <small>לחיצה אחת לכל שאלה</small></div>
+      <div class="sec2">עוד קצת עליכם 💭 <small>לחיצה אחת לכל שאלה</small></div>
 
       <div class="q" data-q="risk">
-        <div class="ql"><span class="n">8</span>ההשקעה שלך ירדה ב-20% תוך חצי שנה. מה תעשה?</div>
+        <div class="ql"><span class="n">8</span>ההשקעה שלכם ירדה ב-20% תוך חצי שנה. מה תעשו?</div>
         <div class="body"><div class="opts"><label class="opt"><input type="radio" name="risk" value="מוכר הכול"><span>מוכר הכול</span></label><label class="opt"><input type="radio" name="risk" value="מוכר חלק"><span>מוכר חלק</span></label><label class="opt"><input type="radio" name="risk" value="מחכה בשקט"><span>מחכה בשקט</span></label><label class="opt"><input type="radio" name="risk" value="קונה עוד"><span>קונה עוד</span></label></div></div>
       </div>
 
       <div class="q" data-q="money">
-        <div class="ql"><span class="n">9</span>כסף בשבילי זה בעיקר…</div>
+        <div class="ql"><span class="n">9</span>כסף בשבילנו זה בעיקר…</div>
         <div class="body"><div class="opts"><label class="opt"><input type="radio" name="money" value="ביטחון"><span>ביטחון</span></label><label class="opt"><input type="radio" name="money" value="חופש"><span>חופש</span></label><label class="opt"><input type="radio" name="money" value="הצלחה"><span>הצלחה</span></label><label class="opt"><input type="radio" name="money" value="דאגה לילדים"><span>דאגה לילדים</span></label><label class="opt"><input type="radio" name="money" value="חוויות"><span>חוויות</span></label></div></div>
       </div>
 
       <div class="q" data-q="worry">
-        <div class="ql"><span class="n">10</span>מה הכי מדאיג אותך כשאתה חושב על הכסף שלכם?</div>
+        <div class="ql"><span class="n">10</span>מה הכי מדאיג אתכם כשאתם חושבים על הכסף שלכם?</div>
         <div class="body"><div class="opts"><label class="opt"><input type="radio" name="worry" value="לא להספיק לפרישה"><span>לא להספיק לפרישה</span></label><label class="opt"><input type="radio" name="worry" value="לאבד את מה שחסכנו"><span>לאבד את מה שחסכנו</span></label><label class="opt"><input type="radio" name="worry" value="לא לעזור מספיק לילדים"><span>לא לעזור מספיק לילדים</span></label><label class="opt"><input type="radio" name="worry" value="שלא נדע מה לעשות"><span>שלא נדע מה לעשות</span></label></div>
           <input type="text" id="worryTxt" maxlength="300" placeholder="משהו אחר? אפשר לכתוב כאן (לא חובה)" style="margin-top:10px"></div>
       </div>
 
       <div class="q" data-q="decide">
         <div class="ql"><span class="n">11</span>איך אתם בדרך כלל מחליטים על כסף?</div>
-        <div class="body"><div class="opts"><label class="opt"><input type="radio" name="decide" value="אני מחליט/ה"><span>אני מחליט/ה</span></label><label class="opt"><input type="radio" name="decide" value="בן/בת הזוג מחליט/ה"><span>בן/בת הזוג מחליט/ה</span></label><label class="opt"><input type="radio" name="decide" value="ביחד"><span>ביחד</span></label><label class="opt"><input type="radio" name="decide" value="דוחים, כי קשה להחליט"><span>דוחים, כי קשה להחליט</span></label></div></div>
+        <div class="body"><div class="opts"><label class="opt"><input type="radio" name="decide" value="אחד מאיתנו מוביל"><span>אחד מאיתנו מוביל</span></label><label class="opt"><input type="radio" name="decide" value="יושבים ומחליטים יחד"><span>יושבים ומחליטים יחד</span></label><label class="opt"><input type="radio" name="decide" value="דוחים, כי קשה להחליט"><span>דוחים, כי קשה להחליט</span></label></div></div>
       </div>
 
       <!-- 12 free -->
       <div class="q" data-q="note">
-        <div class="ql"><span class="n">12</span>משהו נוסף שחשוב לך שנדע?</div>
+        <div class="ql"><span class="n">12</span>משהו נוסף שחשוב לכם שנדע?</div>
         <div class="body"><textarea id="note" maxlength="800" placeholder="לא חובה"></textarea></div>
       </div>
 
@@ -250,8 +250,8 @@ footer{color:#8F889C;font-size:12.5px;text-align:center;padding:26px 20px 34px;m
     <div class="done" id="ok" hidden>
       <div class="ic">✅</div>
       <h2>תודה, קיבלנו!</h2>
-      <p>התשובות שלך יעזרו לנו לדייק את התוכנית.</p>
-      <p id="partner">אם בן/בת הזוג עוד לא מילא/ה,<br>שלחו גם לו/לה את הקישור 🙏</p>
+      <p>התשובות שלכם יעזרו לנו לדייק את התוכנית.</p>
+      <p>נתראה בפגישה 🙏</p>
     </div>
   </div>
 </main>
@@ -313,7 +313,7 @@ var API = 'https://script.google.com/macros/s/AKfycbyBjAt-8aPLUgvjepzzOVy2zyyenB
     });
     var d = {
       type: 'expect', name: V('name'), phone: num(V('phone')).replace(/^972/, '0'),
-      income: num(V('income')), goals: goals, big: big, noBig: noBig.checked,
+      income: num(V('income')), income2: num(V('income2')), goals: goals, big: big, noBig: noBig.checked,
       annualAmt: num(V('annualAmt')), annualWhat: V('annualWhat'),
       emerg: radio('emerg'), emergAmt: num(V('emergAmt')),
       loans: radio('loans'), loanList: radio('loans') === 'כן' ? [].map.call(loanList.children, function (r) { var q = function (c) { return r.querySelector(c).value.trim(); }; return { what: q('.lw'), bal: num(q('.lb')), pay: num(q('.lp')), rate: q('.lr').replace(/[^\d.]/g, ''), years: q('.lt').replace(/[^\d.]/g, '') }; }).filter(function (l) { return l.what || l.bal || l.pay || l.rate || l.left; }) : [],
