@@ -79,6 +79,11 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .tab.t-imp{background:#EAF1FB;border-color:#B9CDEA;color:#1F4E8C}.tab.t-imp b{color:#1F4E8C}.tab.t-imp.on{background:#D6E4F7;border-color:#2F5FA8;box-shadow:inset 0 0 0 1px #2F5FA8}
 .tab.t-fam{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;background:#F1ECF8;border-color:#CFC2E6;color:#6B4FA0;font-weight:500;padding:8px}
 .tab.t-fam{display:flex;align-items:center;justify-content:center;gap:8px;background:#F1ECF8;border-color:#CFC2E6;color:#6B4FA0;font-weight:500;padding:8px}.tab.t-fam b{display:inline;font-size:18px;color:#6B4FA0}.tab.t-fam.on{background:#E4DAF3;border-color:#6B4FA0;box-shadow:inset 0 0 0 1px #6B4FA0}
+.tab.t-here{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;background:#EEF7F0;border-color:#9CCBA8;color:#2F7A46;font-weight:700;padding:10px;order:-1}.tab.t-here b{display:inline;font-size:20px;color:#2F7A46}.tab.t-here.on{background:#2F7A46;color:#fff}.tab.t-here.on b{color:#fff}
+body.hm #snap,body.hm #scope,body.hm #tabs,body.hm #hint,body.hm #allLeads,body.hm #addOpen,body.hm #mePill,body.hm .sub{display:none!important}
+body.hm header h1{font-size:22px;margin-top:8px}
+body.hm .ctrl{position:sticky;top:0;z-index:6;background:var(--paper);padding-bottom:8px;margin-top:0}
+body.hm #q{font-size:18px;padding:12px 14px}
 .tab.t-no b{color:var(--err)}.tab.t-inv b{color:var(--waitink)}.tab.t-reg b{color:var(--ok)}.tab.t-skip b{color:var(--muted)}
 .hint{font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-right:3px solid var(--gold);border-radius:8px;padding:8px 12px;margin:10px 0 0}
 .search{display:flex;gap:8px;margin-top:8px}
@@ -157,6 +162,37 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 .vr.sv{opacity:.6}
 .ivb{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:#C9C2D3}
 .ivb.on{background:#B8892F;border-color:#B8892F;color:#fff}
+.hbox{background:#16151E;color:#fff;border-radius:16px;padding:12px 16px 10px;margin:10px 0 8px;text-align:center}
+.hbox .pend{font-size:13px;margin-top:4px;color:#E2C994}
+.hbox.go .pend{color:#fff}
+.hf{margin:0 0 4px}.hf button{font-size:14px;padding:7px 13px}
+.tundo{background:#E2C994;color:#16151E;border:0;border-radius:8px;padding:5px 12px;font:inherit;font-weight:700;margin-right:8px;cursor:pointer}
+.hsub{font-size:13px;color:#7A7488;margin-top:1px}
+.hr{cursor:pointer;-webkit-tap-highlight-color:transparent}.hr.pd{border-style:dashed}
+.hs button.on{background:#B8892F;border-color:#B8892F}
+.hbox.go{background:#2F7A46}
+.hbox .big{font-family:Georgia,serif;font-size:40px;line-height:1;font-weight:700}
+.hbox .big small{font-size:20px;opacity:.75;font-weight:400}
+.hbox .pc{font-size:15px;margin-top:4px;opacity:.9}
+.hbar{position:relative;height:12px;background:rgba(255,255,255,.18);border-radius:8px;margin:12px 0 6px;overflow:visible}
+.hbar i{display:block;height:100%;border-radius:8px;background:#E2C994;transition:width .4s}
+.hbox.go .hbar i{background:#fff}
+.hbar u{position:absolute;top:-4px;bottom:-4px;right:80%;width:2px;background:#fff;opacity:.85}
+.hbox .msg{font-size:15px;margin-top:6px}
+.hbox.go .msg{font-size:22px;font-weight:700}
+.hr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.hr.in{background:#EEF7F0;border-color:#9CCBA8}
+.hr.part{background:#FFF8E8;border-color:#E2C994}
+.hr.out{opacity:.65}
+.hr.sv{opacity:.55}
+.hb{width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:24px;cursor:pointer;color:#C9C2D3}
+.hr.in .hb{background:#2F7A46;border-color:#2F7A46;color:#fff}
+.hr.part .hb{background:#B8892F;border-color:#B8892F;color:#fff;font-size:17px;font-weight:700}
+.hn{font-size:18px;font-weight:600;line-height:1.3}
+.hn small{font-weight:400;color:#7A7488;font-size:13px;margin-right:6px}
+.hs{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.hs button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:3px 10px;font:inherit;font-size:13px;cursor:pointer}
+.hs button.on{background:#2F7A46;color:#fff;border-color:#2F7A46}
 .vn{font-weight:600;font-size:15.5px}.vn small{font-weight:400;color:var(--muted);font-size:12.5px;margin-inline-start:6px}
 .vt{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}
 .vt span{font-size:11.5px;border-radius:20px;padding:2px 8px;background:#F3EFE6;color:#5E5670}
@@ -251,6 +287,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
       <div class="scope" id="scope"></div>
       <div class="tabs" id="tabs"></div>
       <div class="hint" id="hint"></div>
+      <div id="hcount" hidden></div>
       <div class="search"><input id="q" type="search" placeholder="חיפוש שם או טלפון" aria-label="חיפוש"><button class="more-link" type="button" id="allLeads">כל הלידים</button><button class="btn addbtn" type="button" id="addOpen">+ לקוח חדש</button></div>
     </div>
     <div class="list" id="list"></div>
@@ -283,6 +320,7 @@ var TABS = [
   { k: 'reg', t: 'נרשמו', h: 'נרשמו בטופס ההרשמה. כל כרטיס הוא הרשמה אחת, ויכול לכלול גם בן/בת זוג. מוודאים טלפונית כל נרשם, גם מי שכבר אישר במייל: אחרי השיחה לוחצים "📞 אישר טלפונית". מי שעוד לא אומת מופיע ראשון.' },
   { k: 'skip', t: 'לא רלוונטי', h: 'סומנו כלא רלוונטיים לכנס. אפשר להחזיר מכאן.' },
   { k: 'fam', t: '👪 משפחה', h: 'בני משפחה. רשומים ונספרים במגיעים, אין צורך להתקשר.' },
+  { k: 'here', t: '✅ נוכחות בערב', h: 'מסמנים מי שהגיע. לחיצה על הכפתור מסמנת את כל ההרשמה, ואצל זוג אפשר לבחור כמה הגיעו. נשמר מיד ומסונכרן בין כל הטלפונים. יעד להתחלה: 80% מהלקוחות (בלי משפחה).' },
   { k: 'ver', t: '🎥 אומתו טלפונית · ראיונות', h: 'כל מי שאומת טלפונית (בלי מבטלים), מגיעים בוודאות. מסמנים ✓ למי שמתאים לצילום ראיון בערב. סטטוס GHL נכון ל-15/12 (פייפליין מסלול לקוח).' }
 ];
 var S = { tot: null, pin: '', list: [], tab: 'no', scope: 'me', q: '', me: '', busy: {}, open: {}, all: false };
@@ -330,7 +368,7 @@ function render() {
 
   var tb = $('tabs'); tb.textContent = '';
   TABS.forEach(function (t) {
-    var n = t.k === 'ver' ? verRows().length : S.list.filter(function (p) { return inScope(p, true) && (t.k === 'imp' ? p.imp && state(p) !== 'reg' : t.k === 'fam' ? p.fam : t.k === 'inv' ? state(p) === 'inv' && !p.imp : state(p) === t.k); }).length;
+    var n = t.k === 'here' ? hereStat().inH : t.k === 'ver' ? verRows().length : S.list.filter(function (p) { return inScope(p, true) && (t.k === 'imp' ? p.imp && state(p) !== 'reg' : t.k === 'fam' ? p.fam : t.k === 'inv' ? state(p) === 'inv' && !p.imp : state(p) === t.k); }).length;
     var b = el('button', 'tab t-' + t.k + (S.tab === t.k && !S.all ? ' on' : '')); b.type = 'button';
     b.appendChild(el('b', '', n)); var hs = t.k === 'reg' ? S.list.filter(function (p) { return inScope(p, true) && state(p) === 'reg'; }).reduce(function (x, p) { return x + p.heads; }, 0) : 0; b.appendChild(document.createTextNode(t.t));
     b.onclick = function () { S.tab = t.k; S.all = false; render(); };
@@ -349,6 +387,8 @@ function render() {
   snap(P, inv, regP, heads);
 
   if (S.tab === 'ver' && !S.all) { renderVer(); return; }
+  if (S.tab === 'here' && !S.all) { renderHere(); return; }
+  $('hcount').hidden = true;
   var q = S.q.trim(), qd = digits(q);
   var rows = S.list.filter(function (p) {
     if (!inTab(p, S.tab)) return false;
@@ -374,8 +414,80 @@ function mark(x, field, value) {
     if (r.status === 'pin') { logout(); return; }
     if (r.status !== 'ok') throw new Error(r.status);
     S.list = r.list; S.tot = r.totals || S.tot; if (r.rsvpList) S.rl = r.rsvpList; render();
-    toast(field === 'iv' ? (value ? '🎥 ' + x.n + ' סומן לראיון' : 'הסימון הוסר') : 'ודאות: ' + (value || 'לא סומן'));
+    toast(field === 'a' ? (Number(value) ? '✅ ' + x.n + ' · הגיעו ' + value : 'סימון ההגעה הוסר · ' + x.n) : field === 'iv' ? (value ? '🎥 ' + x.n + ' סומן לראיון' : 'הסימון הוסר') : 'ודאות: ' + (value || 'לא סומן'));
   }).catch(function () { delete S.busy[k]; x[field] = old; render(); toast('לא נשמר, נסה/י שוב'); });
+}
+function hereRows() { return (S.rl || []).filter(function (x) { return x.s !== 'no' && x.s !== 'cx'; }); }
+S.pend = {};
+function aOf(x) { return Number(S.pend[x.r] ? S.pend[x.r].v : x.a) || 0; }
+function hereStat() {
+  var R = hereRows(), tot = 0, inH = 0;
+  R.forEach(function (x) { tot += x.h || 0; inH += Math.min(aOf(x), x.h || 0); });
+  (S.rl || []).forEach(function (x) { if (x.s === 'no' || x.s === 'cx') inH += aOf(x); });
+  return { tot: tot, inH: inH, need: Math.ceil(tot * 0.8) };
+}
+function markA(x, v, quiet) {
+  var prev = String(aOf(x) || '');
+  S.pend[x.r] = { v: v, x: x }; 
+  if (S.q) { S.q = ''; $('q').value = ''; }
+  render(); flushA();
+  if (!quiet) toastU(Number(v) ? '✅ ' + x.n + (x.h > 1 ? ' · ' + v + ' מתוך ' + x.h : '') : '↩ הסימון הוסר · ' + x.n, function () { markA(x, prev, true); });
+}
+function flushA() {
+  Object.keys(S.pend).forEach(function (r) {
+    var it = S.pend[r]; if (it.fly) return; it.fly = 1; var v = it.v;
+    api({ type: 'call_mark', r: it.x.r, p: it.x.p, field: 'a', value: v, row: -it.x.r, name: it.x.n }).then(function (res) {
+      if (res.status === 'pin') { logout(); return; }
+      if (res.status !== 'ok') throw new Error(res.status);
+      if (S.pend[r] === it && it.v === v) delete S.pend[r]; else it.fly = 0;
+      S.list = res.list; S.tot = res.totals || S.tot; if (res.rsvpList) S.rl = res.rsvpList; render();
+      if (Object.keys(S.pend).length) flushA();
+    }).catch(function () { it.fly = 0; render(); clearTimeout(flushA.t); flushA.t = setTimeout(flushA, 3000); });
+  });
+}
+function toastU(t, undo) {
+  var x = $('toast'); x.textContent = ''; x.appendChild(document.createTextNode(t + '  '));
+  if (undo) { var b = el('button', 'tundo', 'ביטול'); b.type = 'button'; b.onclick = function () { x.hidden = true; undo(); }; x.appendChild(b); }
+  x.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { x.hidden = true; }, 5000);
+}
+function renderHere() {
+  var st = hereStat(), q = S.q.trim(), qd = digits(q);
+  var L = $('list'); L.textContent = '';
+  var C = $('hcount'); C.textContent = ''; C.hidden = false;
+  var pct = st.tot ? Math.round(st.inH / st.tot * 100) : 0, go = st.inH >= st.need && st.tot > 0;
+  var bx = el('div', 'hbox' + (go ? ' go' : ''));
+  var bg = el('div', 'big'); bg.appendChild(el('span', '', st.inH)); bg.appendChild(el('small', '', ' מתוך ' + st.tot + ' הגיעו')); bx.appendChild(bg);
+  var hb = el('div', 'hbar'); var fi = el('i'); fi.style.width = Math.min(100, pct) + '%'; hb.appendChild(fi); hb.appendChild(el('u')); bx.appendChild(hb);
+  bx.appendChild(el('div', 'msg', go ? pct + '% · אפשר להתחיל 🎤' : pct + '% · עוד ' + (st.need - st.inH) + ' אנשים ל-80%'));
+  var pn = Object.keys(S.pend).length; if (pn) bx.appendChild(el('div', 'pend', '⏳ ' + pn + ' סימונים נשמרים…'));
+  C.appendChild(bx);
+  if (S.hf !== 'in' && S.hf !== 'all') S.hf = 'wait';
+  var R = hereRows(), sm = el('div', 'vsum hf');
+  var waitN = R.filter(function (x) { return aOf(x) < x.h; }).length, inN = R.filter(function (x) { return aOf(x) > 0; }).length;
+  [['wait', 'עוד לא הגיעו · ' + waitN], ['in', 'הגיעו · ' + inN], ['all', 'כולם · ' + R.length]].forEach(function (f) { var b = el('button', S.hf === f[0] ? 'on' : '', f[1]); b.type = 'button'; b.onclick = function () { S.hf = f[0]; render(); }; sm.appendChild(b); });
+  C.appendChild(sm);
+  var pool = q ? (S.rl || []) : R;
+  var rows = pool.filter(function (x) {
+    var a = aOf(x);
+    if (q) return x.n.indexOf(q) > -1 || (qd.length >= 3 && digits(x.p).indexOf(qd) > -1);
+    if (S.hf === 'wait' && a >= x.h) return false;
+    if (S.hf === 'in' && !a) return false;
+    return true;
+  }).sort(function (a, b) { return a.n.localeCompare(b.n, 'he'); });
+  if (!S.rl) { L.appendChild(el('div', 'empty', 'טוען…')); return; }
+  if (!rows.length) { L.appendChild(el('div', 'empty', q ? 'לא נמצא "' + q + '"' : S.hf === 'wait' ? 'כולם כאן 🎉' : 'אין כאן אף אחד')); return; }
+  rows.forEach(function (x) {
+    var a = aOf(x), h = x.h || 1, off = x.s === 'no' || x.s === 'cx', pd = !!S.pend[x.r];
+    var d = el('div', 'hr' + (a >= h ? ' in' : a ? ' part' : '') + (off ? ' out' : '') + (pd ? ' pd' : ''));
+    var b = el('button', 'hb', a >= h ? '✓' : a ? a + '/' + h : ''); b.type = 'button'; b.setAttribute('aria-label', 'סימון הגעה');
+    d.onclick = function (e) { if (e.target.closest('.hs')) return; markA(x, a >= h ? '' : String(h)); };
+    d.appendChild(b);
+    var bd = el('div'); var nm = el('div', 'hn', x.n); bd.appendChild(nm);
+    var sub = el('div', 'hsub', (h > 1 ? h + ' אנשים' : 'אדם 1') + (off ? (x.s === 'cx' ? ' · ביטל הרשמה' : ' · אמר שלא מגיע') : '') + (a >= h ? ' · הגיע ✓' : a ? ' · הגיעו ' + a + ' מתוך ' + h : '') + (pd ? ' · ⏳ נשמר' : ''));
+    bd.appendChild(sub);
+    if (h > 1 && a < h) { var hs = el('div', 'hs'); var c = el('button', '', 'הגיע רק 1 מתוך ' + h); c.type = 'button'; c.onclick = function () { markA(x, a === 1 ? '' : '1'); }; if (a === 1) { c.className = 'on'; c.textContent = 'הגיע 1 · ביטול'; } hs.appendChild(c); bd.appendChild(hs); }
+    d.appendChild(bd); L.appendChild(d);
+  });
 }
 function renderVer() {
   var all = verRows(), q = S.q.trim(), qd = digits(q);
@@ -647,11 +759,15 @@ $('pinForm').onsubmit = function (e) {
 function start(list) {
   $('pinView').hidden = true;
   var m = ls('lrc_calls_me');
-  if (!m) { $('whoView').hidden = false; } else { S.me = m === '-' ? '' : m; S.scope = S.me ? (ls('lrc_calls_scope') || 'me') : 'all'; $('app').hidden = false; }
+  if (HM) { S.tab = 'here'; S.me = m && m !== '-' ? m : ''; S.scope = 'all'; $('app').hidden = false; }
+  else if (!m) { $('whoView').hidden = false; } else { S.me = m === '-' ? '' : m; S.scope = S.me ? (ls('lrc_calls_scope') || 'me') : 'all'; $('app').hidden = false; }
   if (window.innerWidth < 560) $('snap').open = false;
   if (list) { S.list = list; render(); $('foot').textContent = 'מתעדכן לבד כל דקה'; } else load();
   setInterval(function () { if (!document.hidden && !Object.keys(S.busy).length && document.activeElement.tagName !== 'TEXTAREA') load(true); }, 60000);
+  setInterval(function () { if (S.tab === 'here' && !S.all && !document.hidden && !Object.keys(S.pend).length) load(true); }, 8000);
 }
+var HM = /[?&]here\b/.test(location.search) || location.hash === '#here';
+if (HM) { document.body.classList.add('hm'); document.title = 'כניסה · ערב VIP'; document.querySelector('header h1').textContent = 'כניסה לערב ה-VIP'; }
 (function init() {
   var u = new URLSearchParams(location.search).get('pin');
   S.pin = u || ls('lrc_calls_pin');
