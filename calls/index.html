@@ -474,7 +474,7 @@ function renderHere() {
     if (S.hf === 'in' && !a) return false;
     return true;
   }).sort(function (a, b) { return a.n.localeCompare(b.n, 'he'); });
-  if (!S.rl) { L.appendChild(el('div', 'empty', 'טוען…')); return; }
+  if (!S.rl) { L.appendChild(el('div', 'empty', '⏳ טוען את רשימת המוזמנים…')); return; }
   if (!rows.length) { L.appendChild(el('div', 'empty', q ? 'לא נמצא "' + q + '"' : S.hf === 'wait' ? 'כולם כאן 🎉' : 'אין כאן אף אחד')); return; }
   rows.forEach(function (x) {
     var a = aOf(x), h = x.h || 1, off = x.s === 'no' || x.s === 'cx', pd = !!S.pend[x.r];
@@ -482,7 +482,7 @@ function renderHere() {
     var b = el('button', 'hb', a >= h ? '✓' : a ? a + '/' + h : ''); b.type = 'button'; b.setAttribute('aria-label', 'סימון הגעה');
     d.onclick = function (e) { if (e.target.closest('.hs')) return; markA(x, a >= h ? '' : String(h)); };
     d.appendChild(b);
-    var bd = el('div'); var nm = el('div', 'hn', x.n); bd.appendChild(nm);
+    var bd = el('div'); var nm = el('div', 'hn', String(x.n).replace(/\s*\+\s*#[A-Z\/0-9!?]+/g, '')); bd.appendChild(nm);
     var sub = el('div', 'hsub', (h > 1 ? h + ' אנשים' : 'אדם 1') + (off ? (x.s === 'cx' ? ' · ביטל הרשמה' : ' · אמר שלא מגיע') : '') + (a >= h ? ' · הגיע ✓' : a ? ' · הגיעו ' + a + ' מתוך ' + h : '') + (pd ? ' · ⏳ נשמר' : ''));
     bd.appendChild(sub);
     if (h > 1 && a < h) { var hs = el('div', 'hs'); var c = el('button', '', 'הגיע רק 1 מתוך ' + h); c.type = 'button'; c.onclick = function () { markA(x, a === 1 ? '' : '1'); }; if (a === 1) { c.className = 'on'; c.textContent = 'הגיע 1 · ביטול'; } hs.appendChild(c); bd.appendChild(hs); }
@@ -759,7 +759,7 @@ $('pinForm').onsubmit = function (e) {
 function start(list) {
   $('pinView').hidden = true;
   var m = ls('lrc_calls_me');
-  if (HM) { S.tab = 'here'; S.me = m && m !== '-' ? m : ''; S.scope = 'all'; $('app').hidden = false; }
+  if (HM) { S.tab = 'here'; S.me = m && m !== '-' ? m : ''; S.scope = 'all'; $('app').hidden = false; if (!list) renderHere(); }
   else if (!m) { $('whoView').hidden = false; } else { S.me = m === '-' ? '' : m; S.scope = S.me ? (ls('lrc_calls_scope') || 'me') : 'all'; $('app').hidden = false; }
   if (window.innerWidth < 560) $('snap').open = false;
   if (list) { S.list = list; render(); $('foot').textContent = 'מתעדכן לבד כל דקה'; } else load();
