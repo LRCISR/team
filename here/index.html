@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1B3266">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>כניסה · ערב VIP · LRC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700;800&display=swap">
+<style>
+:root{--navy:#1B3266;--navy2:#24407E;--gold:#C9A24E;--gold2:#F0CF8A;--paper:#F5F2EA;--ink:#1D2433;--mute:#6E7486;--line:#E3DED1;--ok:#2F7A46;--okbg:#E9F4EC}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:Heebo,Arial,sans-serif;font-size:16px;min-height:100vh;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto}
+
+/* top */
+.top{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 16px}
+.brand{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;direction:ltr}
+.logo svg{width:22px;height:26px}
+.logo b{font-family:'Frank Ruhl Libre',serif;font-size:21px;letter-spacing:.16em}
+.ev{font-size:13px;color:var(--gold2)}
+.count{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:14px}
+.num{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:64px;line-height:.9}
+.num small{font-family:Heebo,sans-serif;font-size:18px;font-weight:400;opacity:.75;margin-right:6px}
+.pct{text-align:left}
+.pct b{display:block;font-size:30px;font-weight:800;color:var(--gold2);line-height:1}
+.pct span{font-size:13px;opacity:.8}
+.bar{position:relative;height:14px;background:rgba(255,255,255,.16);border-radius:10px;margin-top:14px}
+.bar i{position:absolute;top:0;bottom:0;right:0;border-radius:10px;background:linear-gradient(90deg,#F0CF8A,#C9A24E);transition:width .5s}
+.bar u{position:absolute;top:-5px;bottom:-5px;right:80%;width:3px;border-radius:2px;background:#fff}
+.bar em{position:absolute;top:20px;right:80%;transform:translateX(50%);font-style:normal;font-size:11px;opacity:.85;white-space:nowrap}
+.goal{margin-top:24px;font-size:15px;text-align:center;opacity:.95}
+.top.go{background:var(--ok)}
+.top.go .bar i{background:#fff}
+.top.go .pct b{color:#fff}
+.top.go .goal{font-size:24px;font-weight:800;opacity:1}
+
+/* sticky tools */
+.tools{position:sticky;top:0;z-index:5;background:var(--paper);padding:12px 14px 8px;box-shadow:0 6px 10px -10px rgba(0,0,0,.25)}
+.q{position:relative}
+.q input{width:100%;font:inherit;font-size:18px;padding:13px 44px 13px 40px;border:1.5px solid var(--line);border-radius:14px;background:#fff;outline:none}
+.q input:focus{border-color:var(--navy)}
+.q svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;opacity:.45}
+.q .x{position:absolute;left:8px;top:50%;transform:translateY(-50%);border:0;background:#EEE9DD;border-radius:50%;width:28px;height:28px;font-size:16px;line-height:28px;cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#E9E4D7;border-radius:12px;padding:4px;margin-top:10px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:9px 4px;font-size:14px;font-weight:500;cursor:pointer;color:var(--mute)}
+.seg button.on{background:#fff;color:var(--navy);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.syncing{font-size:12px;color:var(--gold);text-align:center;margin-top:6px}
+
+/* list */
+.list{padding:6px 14px}
+.row{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 14px;margin-bottom:9px;cursor:pointer;user-select:none;transition:transform .08s}
+.row:active{transform:scale(.985)}
+.chk{flex:none;width:46px;height:46px;border-radius:50%;border:2.5px solid #CFC8B6;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:transparent;background:#fff}
+.body{flex:1;min-width:0}
+.nm{font-size:19px;font-weight:700;line-height:1.25}
+.meta{font-size:14px;color:var(--mute);margin-top:2px}
+.half{margin-top:8px;border:1.5px solid var(--line);background:#FBF9F4;border-radius:20px;padding:5px 12px;font-size:13px;font-weight:500;cursor:pointer}
+.row.in{background:var(--okbg);border-color:#A9D2B4}
+.row.in .chk{background:var(--ok);border-color:var(--ok);color:#fff}
+.row.part{background:#FFF8E6;border-color:#E8CF92}
+.row.part .chk{background:var(--gold);border-color:var(--gold);color:#fff;font-size:16px}
+.row.part .half{background:var(--gold);border-color:var(--gold);color:#fff}
+.row.off{opacity:.7}
+.row.pd{border-style:dashed}
+.empty{text-align:center;color:var(--mute);padding:40px 10px;font-size:17px}
+
+/* toast */
+.toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:536px;margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:20}
+.toast button{flex:none;border:0;background:var(--gold2);color:var(--ink);font-weight:800;border-radius:10px;padding:8px 14px;cursor:pointer}
+.err{background:#8E2B2B}
+
+/* pin */
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--navy);padding:24px}
+.gbox{background:#fff;border-radius:20px;padding:28px 22px;width:100%;max-width:340px;text-align:center}
+.gbox .logo{justify-content:center;color:var(--navy)}
+.gbox h1{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:26px;margin:14px 0 4px}
+.gbox p{color:var(--mute);margin:0 0 18px}
+.gbox input{width:100%;font:inherit;font-size:22px;text-align:center;letter-spacing:.3em;padding:12px;border:1.5px solid var(--line);border-radius:12px}
+.gbox button{width:100%;margin-top:12px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:17px;border-radius:12px;padding:13px;cursor:pointer}
+.gbox .e{color:#B33;margin-top:10px;font-size:14px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="lf" viewBox="170 60 240 275"><path fill="currentColor" d="M300,70 C 300,150 330,220 395,265 C 405,190 380,110 300,70 Z"/><path fill="#C9A24E" d="M175,240 C 260,215 340,245 380,305 C 300,335 220,310 175,240 Z"/></symbol></svg>
+
+<div class="gate" id="pinView" hidden>
+  <form class="gbox" id="pinForm" autocomplete="off">
+    <div class="logo"><svg><use href="#lf"/></svg><b>LRC</b></div>
+    <h1>כניסה לערב ה-VIP</h1>
+    <p>סימון נוכחות · יקב בנימינה</p>
+    <input id="pin" inputmode="numeric" maxlength="8" placeholder="קוד" aria-label="קוד כניסה">
+    <button type="submit">כניסה</button>
+    <div class="e" id="pinErr" hidden>הקוד לא נכון</div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <div class="top" id="top">
+    <div class="wrap">
+      <div class="brand"><div class="logo"><svg style="color:#fff"><use href="#lf"/></svg><b>LRC</b></div><div class="ev">ערב VIP · יקב בנימינה</div></div>
+      <div class="count">
+        <div class="num" id="num">–<small></small></div>
+        <div class="pct"><b id="pct">–</b><span>מהמוזמנים</span></div>
+      </div>
+      <div class="bar"><i id="fill" style="width:0"></i><u></u><em>80%</em></div>
+      <div class="goal" id="goal">טוען…</div>
+    </div>
+  </div>
+  <div class="tools">
+    <div class="wrap">
+      <div class="q">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" placeholder="חיפוש שם או טלפון" autocomplete="off" aria-label="חיפוש">
+        <button class="x" id="qx" type="button" hidden aria-label="ניקוי">×</button>
+      </div>
+      <div class="seg" id="seg">
+        <button type="button" data-f="wait" class="on">ממתינים</button>
+        <button type="button" data-f="in">הגיעו</button>
+        <button type="button" data-f="all">כולם</button>
+      </div>
+      <div class="syncing" id="sync" hidden></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="list" id="list"><div class="empty">⏳ טוען את רשימת המוזמנים…</div></div></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbztbhk3SdXdAMg2FH3XzDy31uJCX5M5ZHO1Q1BmmPXXaE3uNX2lu3usv7Ir0-8Dc8p6ag/exec';
+var S = { pin: '', rl: null, pend: {}, f: 'wait', q: '' };
+function $(id) { return document.getElementById(id); }
+function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
+function digits(s) { return String(s || '').replace(/\D/g, ''); }
+function clean(n) { return String(n || '').replace(/\s*\+\s*#[A-Z\/0-9!?]+/g, '').trim(); }
+function api(b) {
+  b.pin = S.pin;
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(b), redirect: 'follow', credentials: 'omit' }).then(function (r) { return r.json(); });
+}
+
+function guests() { return (S.rl || []).filter(function (x) { return x.s !== 'no' && x.s !== 'cx'; }); }
+function aOf(x) { return Number(S.pend[x.r] ? S.pend[x.r].v : x.a) || 0; }
+function stats() {
+  var tot = 0, inH = 0;
+  guests().forEach(function (x) { tot += x.h || 0; inH += Math.min(aOf(x), x.h || 0); });
+  (S.rl || []).forEach(function (x) { if (x.s === 'no' || x.s === 'cx') inH += aOf(x); });
+  return { tot: tot, inH: inH, need: Math.ceil(tot * 0.8) };
+}
+
+function render() {
+  if (!S.rl) return;
+  var st = stats(), pct = st.tot ? Math.round(st.inH / st.tot * 100) : 0, go = st.tot && st.inH >= st.need;
+  $('top').className = 'top' + (go ? ' go' : '');
+  $('num').firstChild.nodeValue = st.inH; $('num').lastChild.textContent = 'מתוך ' + st.tot;
+  $('pct').textContent = pct + '%';
+  $('fill').style.width = Math.min(100, pct) + '%';
+  $('goal').textContent = go ? 'אפשר להתחיל 🎤' : 'עוד ' + (st.need - st.inH) + ' אנשים ומתחילים (יעד: ' + st.need + ')';
+  var pn = Object.keys(S.pend).length;
+  $('sync').hidden = !pn; $('sync').textContent = '⏳ שומר ' + pn + ' סימונים…';
+
+  var G = guests();
+  var nW = G.filter(function (x) { return aOf(x) < x.h; }).length, nI = G.filter(function (x) { return aOf(x) > 0; }).length;
+  var lab = { wait: 'ממתינים · ' + nW, 'in': 'הגיעו · ' + nI, all: 'כולם · ' + G.length };
+  [].forEach.call($('seg').children, function (b) { b.textContent = lab[b.dataset.f]; b.className = S.f === b.dataset.f ? 'on' : ''; });
+
+  var q = S.q.trim(), qd = digits(q);
+  var rows = (q ? S.rl : G).filter(function (x) {
+    var a = aOf(x);
+    if (q) return clean(x.n).indexOf(q) > -1 || (qd.length >= 3 && digits(x.p).indexOf(qd) > -1);
+    if (S.f === 'wait') return a < x.h;
+    if (S.f === 'in') return a > 0;
+    return true;
+  }).sort(function (a, b) { return clean(a.n).localeCompare(clean(b.n), 'he'); });
+
+  var L = $('list'); L.textContent = '';
+  if (!rows.length) { L.appendChild(el('div', 'empty', q ? 'לא נמצא "' + q + '"' : S.f === 'wait' ? 'כולם כאן 🎉' : 'עוד אף אחד לא סומן')); return; }
+  rows.forEach(function (x) {
+    var a = aOf(x), h = x.h || 1, off = x.s === 'no' || x.s === 'cx';
+    var r = el('div', 'row' + (a >= h ? ' in' : a ? ' part' : '') + (off ? ' off' : '') + (S.pend[x.r] ? ' pd' : ''));
+    r.appendChild(el('div', 'chk', a >= h ? '✓' : a ? a + '/' + h : '✓'));
+    var b = el('div', 'body');
+    b.appendChild(el('div', 'nm', clean(x.n)));
+    var m = h > 1 ? h + ' אנשים' : 'אדם אחד';
+    if (off) m += x.s === 'cx' ? ' · ביטל הרשמה' : ' · אמר שלא מגיע';
+    if (a >= h) m += ' · הגיע ✓'; else if (a) m += ' · הגיע ' + a + ' מתוך ' + h;
+    b.appendChild(el('div', 'meta', m));
+    if (h > 1 && a < h) {
+      var hb = el('button', 'half', a === 1 ? 'הגיע רק אחד · ביטול' : 'הגיע רק אחד מתוך ' + h); hb.type = 'button';
+      hb.onclick = function (e) { e.stopPropagation(); mark(x, a === 1 ? '' : '1'); };
+      b.appendChild(hb);
+    }
+    r.appendChild(b);
+    r.onclick = function () { mark(x, a >= h ? '' : String(h)); };
+    L.appendChild(r);
+  });
+}
+
+function mark(x, v, quiet) {
+  var prev = String(aOf(x) || '');
+  S.pend[x.r] = { v: v, x: x };
+  if (S.q) { S.q = ''; $('q').value = ''; $('qx').hidden = true; }
+  render(); flush();
+  if (!quiet) toast(Number(v) ? '✅ ' + clean(x.n) + (x.h > 1 ? ' · ' + v + ' מתוך ' + x.h : '') : 'הסימון הוסר · ' + clean(x.n), function () { mark(x, prev, true); });
+}
+function flush() {
+  Object.keys(S.pend).forEach(function (k) {
+    var it = S.pend[k]; if (it.fly) return; it.fly = 1; var v = it.v;
+    api({ type: 'call_mark', r: it.x.r, p: it.x.p, field: 'a', value: v, row: -it.x.r, name: it.x.n }).then(function (res) {
+      if (res.status === 'pin') { logout(); return; }
+      if (res.status !== 'ok') throw new Error(res.status);
+      if (S.pend[k] === it && it.v === v) delete S.pend[k]; else it.fly = 0;
+      if (res.rsvpList) S.rl = res.rsvpList;
+      render(); if (Object.keys(S.pend).length) flush();
+    }).catch(function () { it.fly = 0; render(); clearTimeout(flush.t); flush.t = setTimeout(flush, 3000); });
+  });
+}
+function toast(t, undo) {
+  var x = $('toast'); x.textContent = ''; x.className = 'toast';
+  x.appendChild(el('span', '', t));
+  if (undo) { var b = el('button', '', 'ביטול'); b.type = 'button'; b.onclick = function () { x.hidden = true; undo(); }; x.appendChild(b); }
+  x.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { x.hidden = true; }, 5000);
+}
+function load() {
+  return api({ type: 'call_list' }).then(function (r) {
+    if (r.status === 'pin') { logout(); return; }
+    if (r.status !== 'ok') throw new Error('x');
+    if (r.rsvpList) S.rl = r.rsvpList; render();
+  }).catch(function () { if (!S.rl) { $('list').innerHTML = '<div class="empty">אין חיבור כרגע, מנסה שוב…</div>'; setTimeout(load, 3000); } });
+}
+function logout() { ls('lrc_calls_pin', ''); S.pin = ''; $('app').hidden = true; $('pinView').hidden = false; }
+function start() {
+  $('pinView').hidden = true; $('app').hidden = false; load();
+  setInterval(function () { if (!document.hidden && !Object.keys(S.pend).length) load(); }, 8000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+}
+
+$('q').oninput = function () { S.q = this.value; $('qx').hidden = !S.q; render(); };
+$('qx').onclick = function () { S.q = ''; $('q').value = ''; this.hidden = true; render(); $('q').focus(); };
+[].forEach.call($('seg').children, function (b) { b.onclick = function () { S.f = b.dataset.f; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }; });
+$('pinForm').onsubmit = function (e) {
+  e.preventDefault(); S.pin = $('pin').value.trim(); $('pinErr').hidden = true;
+  api({ type: 'call_list' }).then(function (r) {
+    if (r.status !== 'ok') { $('pinErr').hidden = false; return; }
+    ls('lrc_calls_pin', S.pin); S.rl = r.rsvpList; start(); render();
+  }).catch(function () { $('pinErr').textContent = 'אין חיבור, נסה שוב'; $('pinErr').hidden = false; });
+};
+(function () {
+  S.pin = new URLSearchParams(location.search).get('pin') || ls('lrc_calls_pin');
+  if (S.pin) { ls('lrc_calls_pin', S.pin); start(); } else { $('pinView').hidden = false; $('pin').focus(); }
+})();
+</script>
+</body>
+</html>
